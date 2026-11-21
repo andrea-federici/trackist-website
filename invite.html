@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    The page behind every Friends invite link, https://stridebuddy.app/invite/<code>
+    (FRIENDS-001). On an iPhone with StrideBuddy installed the link opens the app instead,
+    through .well-known/apple-app-site-association; this page is what everyone else sees.
+    `_redirects` serves it for every /invite/* path, so the code stays in the address.
+
+    It names no inviter: the site is static and never looks the code up. Its one script
+    picks the visitor's language and does nothing else: no request, no storage, no cookie.
+  -->
+  <title>StrideBuddy | An invite from a training partner</title>
+  <meta name="description" content="A training partner invited you to StrideBuddy, a training diary for track athletes.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F8F8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16120E">
+  <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
+  <link rel="stylesheet" href="/legal.css">
+  <link rel="stylesheet" href="/s/campaign.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a href="/" aria-label="StrideBuddy home"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/stridebuddy_lockup_dark.png"><img src="/assets/stridebuddy_lockup.png" alt="StrideBuddy"></picture></a></div>
+  </header>
+  <main>
+    <div class="wrap" lang="en" data-invite-lang="en">
+      <h1>A training partner invited you to StrideBuddy.</h1>
+      <p class="lede">Install StrideBuddy from the App Store, then open this link again on your iPhone.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Download on the App Store</a>
+      <a class="back" href="/">← Back to stridebuddy.app</a>
+    </div>
+    <div class="wrap" lang="it" data-invite-lang="it" hidden>
+      <h1>Un compagno di allenamento ti invita su StrideBuddy.</h1>
+      <p class="lede">Installa StrideBuddy dall'App Store, poi apri di nuovo questo link sull'iPhone.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Scarica su App Store</a>
+      <a class="back" href="/it">← Torna a stridebuddy.app</a>
+    </div>
+    <div class="wrap" lang="es" data-invite-lang="es" hidden>
+      <h1>Un compañero de entrenamiento te invita a StrideBuddy.</h1>
+      <p class="lede">Instala StrideBuddy desde el App Store y vuelve a abrir este enlace en tu iPhone.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Descargar en el App Store</a>
+      <a class="back" href="/es">← Volver a stridebuddy.app</a>
+    </div>
+    <div class="wrap" lang="fr" data-invite-lang="fr" hidden>
+      <h1>Un partenaire d'entraînement t'invite sur StrideBuddy.</h1>
+      <p class="lede">Installe StrideBuddy depuis l'App Store, puis ouvre de nouveau ce lien sur ton iPhone.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Télécharger sur l’App Store</a>
+      <a class="back" href="/fr">← Retour à stridebuddy.app</a>
+    </div>
+  </main>
+  <script>
+    // Shows the block in the visitor's language; English stays when none matches.
+    (function () {
+      var langs = navigator.languages || [navigator.language || "en"];
+      for (var i = 0; i < langs.length; i++) {
+        var code = String(langs[i]).slice(0, 2).toLowerCase();
+        var block = document.querySelector('[data-invite-lang="' + code + '"]');
+        if (!block) continue;
+        document.querySelectorAll("[data-invite-lang]").forEach(function (el) { el.hidden = el !== block; });
+        document.documentElement.lang = code;
+        return;
+      }
+    })();
+  </script>
+</body>
+</html>
