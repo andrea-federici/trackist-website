@@ -66,7 +66,7 @@
       <h2>2. Optional product analytics</h2>
       <p>Product analytics is part of the iPhone app only. The web app does not include product analytics and does not send events to PostHog.</p>
       <p>The iPhone app asks whether you want to share a small amount of product-usage data. Product analytics is off until you choose Share usage data. Choosing Not now does not limit the app, and you can change the separate Product Analytics setting at any time in Settings. This choice is independent from the AI setting.</p>
-      <p>If you enable product analytics, the iPhone app sends limited interaction events to PostHog’s EU Cloud service. These show app sessions and visits to main features, logging choices and saved workouts, diary and search use, Plan setup, generation and plan interactions, race predictions in Insights, account sign-in and diary-restoration outcomes, sync failures and recovery, planned-session and race saves, and opening or copying a workout sticker. Copying a sticker does not tell us where you share it. Search text, account identity, and the contents of your diary or Plan answers are never included.</p>
+      <p>If you enable product analytics, the iPhone app sends limited interaction events to PostHog’s EU Cloud service. These show app sessions and visits to main features, logging choices and saved workouts, diary and search use, Plan setup, generation and plan interactions, race predictions in Insights, account sign-in and diary-restoration outcomes, sync failures and recovery, planned-session and race saves, and opening or copying a workout sticker. Copying a sticker does not tell us where you share it. In Friends, they show when you open Friends, send or accept a follow request, cheer a session, send a training-partner invite or answer one, and block or report an athlete. Friends events never say who the other athlete is. Search text, account identity, and the contents of your diary or Plan answers are never included.</p>
       <p>Analytics events may include a random analytics-only identifier, app version and build, the language the app is shown in, the iOS version (major and minor number only, for example 26.1), development, TestFlight, or production environment, fixed feature and action categories, logging mode and entry source, a today, past, or future date category, logging-flow stage, broad count and elapsed-time buckets, and normalized operation outcomes or failure codes. They do not include exact workout dates, account or diary record IDs, or free-form error messages. The random identifier is separate from account and AI infrastructure identifiers. We do not use PostHog person profiles or identify you by name or contact details. A previous choice not to share remains respected.</p>
       <p>Product analytics never includes workout notes, Note text, athlete names, contact information, exact personal bests, workout times, splits, recoveries, distances, workout structures, RPE, feelings, injury information, body-signal tags, race results, venue or precise location, free-form error messages, AI prompts or outputs, security material, advertising identifiers, or IDFA. Session replay, tap autocapture, screen recording, crash capture, application-log capture, surveys, feature flags, and advertising tracking are disabled.</p>
       <p>PostHog receives normal network connection data, such as an IP address, while accepting a request. We have set up PostHog to discard client IP addresses and not to work out a location from them, so no location is added to the event record. PostHog processes analytics for us under its applicable terms, privacy commitments, and data-processing terms. You can read the <a href="https://posthog.com/privacy">PostHog Privacy Policy</a>.</p>
@@ -82,6 +82,7 @@
         <li>account and sign-in details, including an internal StrideBuddy user ID, Firebase user ID, Apple or Google provider subject, device-install or web-app installation ID, accepted policy versions, and account state;</li>
         <li>data required for an AI request, but only when AI features are enabled and need to make a request;</li>
         <li>the optional, limited product-interaction, fitness-category, identifier, and diagnostic data described in the Product Analytics section, but only after you enable it;</li>
+        <li>if you use Friends, your Friends name, profile picture and settings; the athletes you follow, the athletes who follow you and the athletes you blocked; your cheers, your training partners and your Friends activity; and the reports you send;</li>
         <li>technical and security information, including pseudonymous install identifiers, short-lived web-app sessions, request identifiers, source hashes, rate-limit counters, salted IP hashes, app version, locale, and policy-acceptance metadata; and</li>
         <li>messages you send us for support, feedback, privacy requests, or deletion requests, along with details such as your email address.</li>
       </ul>
@@ -128,12 +129,30 @@
       <p>An unfinished draft is kept on your device or in your browser until you clear it, send it, sign out, or delete the account. Submitted feedback is stored by the backend and forwarded through an email service to our support inbox. The forwarded message contains the internal account reference and technical details, rather than your account name or email address.</p>
       <p>Undelivered submissions remain stored for delivery retries and investigation. Backend copies are removed 30 days after successful email delivery, or sooner when you delete the account. Deleting the account does not automatically remove copies already delivered to the support inbox. Those copies follow the support-message handling below; contact support@stridebuddy.app to request deletion.</p>
 
-      <h2>8. How we use information</h2>
+      <h2>8. Friends</h2>
+      <p>Friends is optional. Other athletes can see you only after you choose a name in Friends.</p>
+      <p>When you set up Friends, our server stores the first and last name you choose and your profile picture. Your profile picture is a drawing that you build from a set of options, such as skin tone, hair, kit and bib number. It is not a photo. Our server checks every new name against a list of offensive words and refuses a name that matches.</p>
+      <p>Other athletes who use Friends see your name, your profile picture and your main event in these cases: when you send them a follow request, when they follow you, and when you appear in their search results or suggestions. Another athlete can find you by searching your name only while Find me by name is on. Find me by name stays off until you turn it on. While it is on, StrideBuddy may also suggest you to an athlete who follows someone who follows you, and show that athlete who that person is.</p>
+      <p>An athlete sees your sessions only after you accept their follow request, or after you follow each other through an invite link that one of you shared. While Share my sessions is on, the athletes you accepted see the sessions you log:</p>
+      <ul>
+        <li>the date, the type, name and category of the session, and its structure;</li>
+        <li>its distances, times, paces and recoveries, and any strength exercises;</li>
+        <li>race results, and your personal bests and best reps;</li>
+        <li>your upcoming races, with their date, event and meet name.</li>
+      </ul>
+      <p>They never see your notes, effort, feeling or session tags. They also never see the time of day you trained, where you raced, or your Plan. If you turn off Share my sessions, they no longer see your sessions.</p>
+      <p>When you cheer a session, the athlete who logged it and the athletes who follow them can see that you cheered it.</p>
+      <p>When you add a training partner to a session, StrideBuddy sends that athlete an invite. The invite lets them open that one session, as one of your followers would see it. If they log their own session from the invite, StrideBuddy copies only the session’s structure: its name, reps, distances and recoveries. It never copies your times, notes, effort or feeling. If they link one of their sessions, each of you can open the other’s session. Only the two of you can see who you trained with.</p>
+      <p>Our server keeps a list of your Friends activity, such as follow requests, cheers and invites, so the app can show it to you. StrideBuddy does not tell another athlete when you decline their request, unfollow them, remove them as a follower or block them.</p>
+      <p>If you report an athlete, our server stores the report. It holds a reference to your account and to theirs, the reason you chose, whether you also blocked them, and when you sent it. We send the report by email to our support inbox. The email contains the reported athlete’s name, profile picture and Friends identifier, but nothing about you. StrideBuddy never tells the reported athlete who reported them. We use reports to review names, profile pictures and accounts and to protect other athletes.</p>
+
+      <h2>9. How we use information</h2>
       <p>We process information for the following purposes:</p>
       <ul>
         <li>to provide logging, diary views, workout categorization, records, Plan, and app settings on iPhone and on the web;</li>
         <li>to create and secure your account, sync your diary, restore it on another device, and resolve competing offline changes without relying on device clocks;</li>
         <li>to generate Plan training weeks, Insights race predictions and session comparisons, and future AI features, and to fill in sessions you describe, when AI is enabled;</li>
+        <li>to run Friends: to show your name, profile picture and shared sessions to the athletes you allow, and to review reports;</li>
         <li>to remember whether you accepted the Terms, Privacy Policy, and AI disclosure;</li>
         <li>with your separate choice, to understand activation, repeated logging, reliability, historical-value discovery, and retention;</li>
         <li>to apply request limits, prevent abuse, investigate reliability problems, and protect the backend;</li>
@@ -141,52 +160,54 @@
         <li>to comply with the law, enforce the Terms, and protect rights, safety, and security.</li>
       </ul>
 
-      <h2>9. Retention</h2>
+      <h2>10. Retention</h2>
       <p>We keep the server diary, Plan content, and Insights predictions and comparisons while the account is active, except that older race predictions are removed after about six months. Deleted entries remain as limited deletion markers so an offline device cannot restore them by mistake. When you delete the account, the active server diary, Plan content, Insights data, and deletion markers are removed. The web app’s browser copy is removed when you sign out or delete the account in that browser.</p>
+      <p>We keep your Friends name, profile picture, follows, blocks, cheers, training partners and Friends activity while the account is active, and we delete them when you delete the account. We keep a report for 12 months. That period starts when the report is sent, and it starts again if either athlete deletes the account. When an athlete deletes the account, we remove that athlete’s account reference from the report at once.</p>
       <p>Render continuously backs up the paid account database for point-in-time recovery. The current recovery window is three days. Data deleted from the active database may remain in those recovery copies until that window expires. Recovery copies are used only to restore the service after data loss. A restored database must reapply any later account deletions before account access resumes.</p>
       <p>An older iCloud archive remains in your Apple Account until you remove StrideBuddy’s iCloud data through Apple’s settings. We do not automatically delete that private archive. Backend rate-limit records are usually kept for about 24 hours. We may keep limited security records longer when necessary to protect the service, investigate abuse, comply with the law, or resolve security problems.</p>
       <p>Optional PostHog analytics events are intended to be kept for no more than 12 months. We will configure that period where the service provides a retention control or use PostHog’s deletion process to enforce it. A consent record and the random analytics identifier remain on your device until the app or its data is deleted or the analytics identity is reset.</p>
 
-      <h2>10. Sharing</h2>
-      <p>We do not sell your personal information or share it for cross-context behavioral advertising. Apple or Google processes the sign-in authorization you choose, and Firebase Authentication processes account identity for us. Render hosts the backend and the account database in Frankfurt, Germany, and delivers the web app’s files. AI request data goes to Google Gemini and OpenAI only to provide AI features. If you enable product analytics, the limited events described above go to PostHog EU Cloud. An older iCloud archive is handled by Apple under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. These providers process data for us under their applicable terms and privacy commitments.</p>
+      <h2>11. Sharing</h2>
+      <p>We do not sell your personal information or share it for cross-context behavioral advertising. Apple or Google processes the sign-in authorization you choose, and Firebase Authentication processes account identity for us. Render hosts the backend and the account database in Frankfurt, Germany, and delivers the web app’s files. AI request data goes to Google Gemini and OpenAI only to provide AI features. If you enable product analytics, the limited events described above go to PostHog EU Cloud. An older iCloud archive is handled by Apple under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. These providers process data for us under their applicable terms and privacy commitments. In Friends, other athletes see only what the Friends section describes.</p>
       <p>We may disclose limited information when the law requires it, to enforce the Terms, to protect users or the service, or during a merger, acquisition, financing, reorganization, asset sale, or similar business transfer. In a business transfer, we will require the recipient to handle personal information in line with this policy unless you receive notice and any choices required by law.</p>
 
-      <h2>11. Your control</h2>
+      <h2>12. Your control</h2>
       <p>You control your diary through the app. In the iPhone app you can sign out, remove the diary copy downloaded to the device, or delete your account in Settings. In the web app you can sign out, which removes the browser copy, or delete your account in Settings. You control any older iCloud archive through your device’s iCloud settings. A master toggle in Settings controls all AI features. Turning it off stops future AI requests but leaves logging and diary viewing available.</p>
+      <p>In the app you can change your Friends name and profile picture, and you can turn Find me by name and Share my sessions on or off. You can also unfollow an athlete, remove a follower, block or report an athlete, and unblock athletes from Blocked athletes.</p>
       <p>Product Analytics has its own control in Settings. Turning it off stops future analytics transmission. It does not turn off AI, change local features, or delete analytics events that PostHog already received. You may also request deletion of those existing events by contacting us.</p>
       <p>Your location may give you privacy rights, including rights to access, correct, delete, or object to the processing of your data. We may still need your analytics identifier to delete optional PostHog events.</p>
       <p>We do not use product analytics for decisions that produce legal or similarly significant effects about you. The analytics only informs aggregate product and reliability decisions.</p>
 
-      <h2>12. Deletion and requests</h2>
-      <p>You can start account deletion at the bottom of Settings without emailing support. The app asks you to sign in again with the same Apple or Google account used by your current StrideBuddy account, then confirm the permanent action. The server diary, Plan content, Insights data, account mapping, registered installations, App Attest keys, sync records, and operational AI or security records linked to those installations are then removed. We also ask Firebase and the relevant sign-in provider to revoke or delete the related sign-in identity where their systems allow it.</p>
+      <h2>13. Deletion and requests</h2>
+      <p>You can start account deletion at the bottom of Settings without emailing support. The app asks you to sign in again with the same Apple or Google account used by your current StrideBuddy account, then confirm the permanent action. The server diary, Plan content, Insights data, Friends data, account mapping, registered installations, App Attest keys, sync records, and operational AI or security records linked to those installations are then removed. Other athletes then no longer see your name, profile picture, sessions or cheers. We also ask Firebase and the relevant sign-in provider to revoke or delete the related sign-in identity where their systems allow it.</p>
       <p>Deleting the account does not automatically delete an older private iCloud archive, iOS backup, or export that you control. You can remove iCloud data through Apple’s settings and remove downloaded account data from the device in the app. Database backups age out under the backup schedule. To request deletion of PostHog analytics events or support messages, contact us.</p>
       <p>We will answer privacy requests within the period required by applicable law. Some limited information may be kept when necessary for security, legal compliance, or dispute resolution.</p>
 
-      <h2>13. European, UK, and Swiss privacy rights</h2>
+      <h2>14. European, UK, and Swiss privacy rights</h2>
       <p>If you live in the European Economic Area, the United Kingdom, or Switzerland, laws such as the GDPR, UK GDPR, or Swiss data-protection law may give you rights over your personal data. Where applicable, we process data to provide the app and requested AI features based on contract, consent, legitimate interests such as security and abuse prevention, and legal obligations. Optional product analytics is based on your separate consent.</p>
       <p>You may have the right to access, correct, delete, restrict, object to, or receive a portable copy of your personal data. You may also be able to withdraw consent for future processing. You can stop future AI requests by turning off the master AI features toggle, and you can contact us with privacy requests. Withdrawing consent does not invalidate processing that was lawful when it occurred.</p>
       <p>You may be entitled to complain to your local data protection authority. In Italy, this is the Garante per la protezione dei dati personali. In the UK, it is the Information Commissioner’s Office. In Switzerland, it is the Federal Data Protection and Information Commissioner.</p>
 
-      <h2>14. Canadian privacy rights</h2>
+      <h2>15. Canadian privacy rights</h2>
       <p>If Canadian privacy law applies to you, you may ask to access or correct personal information we control and may withdraw consent for future optional processing, subject to legal limits. You can withdraw product-analytics consent in the app and contact us with a privacy request or complaint.</p>
 
-      <h2>15. California and US state privacy rights</h2>
+      <h2>16. California and US state privacy rights</h2>
       <p>We do not sell personal information, share it for cross-context behavioral advertising, use targeted advertising, or track people across third-party apps or websites. The optional PostHog SDK is used only for the limited first-party product analytics described above. Browser Do Not Track and Global Privacy Control signals do not control the iOS setting, but product analytics stays off until you enable it in the app. The web app has no product analytics.</p>
       <p>If California or another US state privacy law applies to you, you may have the right to request access, correction, deletion, a copy of your personal information, or details about certain disclosures. Subject to legal limits, we will not discriminate against you for exercising a privacy right.</p>
 
-      <h2>16. International transfers</h2>
+      <h2>17. International transfers</h2>
       <p>We and our providers, including Google, OpenAI, PostHog, and our infrastructure providers, may process data outside the country where you live. Product analytics is sent to PostHog’s EU Cloud region. When the law requires it, we rely on appropriate transfer safeguards, including contractual protections from the relevant service providers.</p>
 
-      <h2>17. Security</h2>
+      <h2>18. Security</h2>
       <p>We save changes on your device or in your browser first, use encrypted network connections, verify account tokens, verify genuine app installations on iPhone and short-lived sessions tied to the StrideBuddy web address on the web, restrict database access, and keep diary content out of application logs. Render encrypts managed database storage. No app or online service can promise complete security.</p>
 
-      <h2>18. Children and teens</h2>
+      <h2>19. Children and teens</h2>
       <p>StrideBuddy is intended for adults aged 18 or older, not for children or teenagers. Do not use the app if you are under 18. If you believe a child or teenager sent personal information to our backend, contact us. We will review the request and delete relevant backend records where possible.</p>
 
-      <h2>19. Changes</h2>
+      <h2>20. Changes</h2>
       <p>We may revise this policy when the app, its providers, or legal requirements change. If a revision materially changes required account storage or other core processing, the app will ask you to accept the updated Terms and Privacy Policy before you continue. If a revision materially changes the data, provider, purpose, or risk involved in AI processing, AI features will not run again until the required updated acceptance. If the optional analytics scope materially changes, the app will ask for a new analytics choice before collecting under the new scope.</p>
 
-      <h2>20. Questions</h2>
+      <h2>21. Questions</h2>
       <p>For privacy questions, contact:
         <a href="mailto:support@stridebuddy.app?subject=StrideBuddy%20privacy">support@stridebuddy.app</a>
       </p>
