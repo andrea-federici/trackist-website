@@ -23,6 +23,10 @@ no dependencies, no tracking) styled with the app's **StrideBuddy Design System*
 | `it/support.html` | Italian support page (`/it/support`). It says exactly what `support.html` says and changes in the same commit. Paths are absolute because it sits under `/it/`. |
 | `legal.css` | Shared paper/ink layout and typography for support, legal, and campaign pages. |
 | `s/community/index.html` | Campaign landing page for community links (`/s/community`). Carries `noindex, follow`. |
+| `invite.html` | The page behind every Friends invite link, `/invite/<code>` (`FRIENDS-001`), for a visitor without the app. Shows one block in the visitor's language with the App Store link. Carries `noindex, follow`, names no inviter and never looks the code up. |
+| `_redirects` | Serves `invite.html` for every `/invite/*` path, so the code stays in the address. |
+| `_headers` | Serves `.well-known/apple-app-site-association` as JSON. |
+| `.well-known/apple-app-site-association` | Universal links: tells iOS that `/invite/*` opens StrideBuddy (production and development app IDs). The app needs the Associated Domains capability for it to work. |
 | `s/campaign.css` | App Store call-to-action styles for the campaign pages. |
 | `tools.html` | The Track tools hub (`/tools`): a card for every tool, grouped by use. |
 | `it/strumenti.html` | The Italian hub (`/it/strumenti`). Same cards, Italian pages. |
