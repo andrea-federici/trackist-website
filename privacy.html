@@ -51,7 +51,7 @@
       </nav>
       <p class="eyebrow">Privacy</p>
       <h1>Privacy policy</h1>
-      <p class="muted">Last updated: November 24, 2026</p>
+      <p class="muted">Last updated: November 30, 2026</p>
 
       <p>This privacy policy applies to the StrideBuddy iPhone app, the web app at web.stridebuddy.app and this website. The policy explains what personal data StrideBuddy uses, why we use it, who receives it and what you can control. Our <a href="/terms">terms of use</a> set out the rules for using StrideBuddy, and we recommend that you read them together with this policy.</p>
       <p>Andrea Federici, an independent developer based in Norway, runs StrideBuddy and is responsible for your personal data. In this policy, “we” means Andrea Federici. You can contact us by email at <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a> or by post at Nygårdvegen 2, 9019 Tromsø, Norway.</p>
@@ -69,7 +69,20 @@
       <p>StrideBuddy stores what you add to the app, such as your athlete profile, the workouts and races you log, your personal bests, your notes and your plans. Your athlete profile includes your birth year and your competition category. StrideBuddy also stores your settings, the terms you accepted and the list of devices that use your account.</p>
       <p>The iPhone app and the web app keep a copy of your training data on your device so that they can work offline. When you sign out, the app removes this copy from your device.</p>
 
-      <h2>2. AI features</h2>
+      <h2 id="friends">2. Friends</h2>
+      <h3>Finding people</h3>
+      <p>You can use StrideBuddy without joining Friends. If you join, other athletes can see your Friends name, optional profile photo and main event when they open your invite link or code, receive your follow request or see you on another athlete’s list of followers or people they follow. The followers of that athlete can see those lists even if you keep name search off.</p>
+      <p>Name search is off when you join. If you turn on “Find me by name”, other athletes can search for you and StrideBuddy may suggest you to the followers of athletes who follow you. Suggestions use connections in Friends and can name athletes who follow you. You can turn name search off again in Friends settings.</p>
+      <h3>Sharing your training</h3>
+      <p>When you accept a follow request, that athlete can see completed sessions you logged before you accepted and those you log afterwards. Followers can see session dates, workout and race names, reps, splits, distances, weights and results. They can also see your personal bests, upcoming race details such as meet names and dates, and your lists of followers and people you follow. Friends leaves out the separate fields for notes, effort, feeling, venue and time of day, as well as your Plan. A name you give a session or meet can itself reveal where you train or something about your health.</p>
+      <p>When you comment on a session, its owner and their approved followers can see your name and read your comment, even if they do not follow you. When you cheer, your name may appear beside the session. Removing a follower ends their access through that follow. Unfollowing someone leaves earlier comments and cheers in place. You can delete your own comment while you still have access to the session. If you have lost access, you can ask us to remove it.</p>
+      <p>When you invite a training partner, that person can see the details of the session you selected, even before they accept and even if they do not follow you. If you link two sessions from the same day, each of you can open the other’s session. Your partner can use the workout name and structure to start their own entry. Ending the link or blocking the other athlete leaves each person’s saved entry in their own account.</p>
+      <p>StrideBuddy receives information about you from other athletes when they follow you, invite you, interact with your sessions or report a concern. You can block an athlete in Friends. Blocking ends follows and training-partner links between you. StrideBuddy also removes the cheers and comments you left on each other’s sessions.</p>
+      <h3>Notifications and reports</h3>
+      <p>If you allow notifications on your iPhone, StrideBuddy stores a device identifier from Apple. When StrideBuddy sends an alert, Apple receives the type of activity, the athlete’s first name and identifiers that let the alert open in the right place. The alert can show the first name and activity on your lock screen. The alert does not contain the text of a comment. You can turn off alerts in your iPhone notification settings. Clearing the list in Friends hides notifications from that list. The underlying activity stays on the server.</p>
+      <p>If you report an athlete or a comment, StrideBuddy records who sent the report, whom it concerns, your reason and whether you also blocked the athlete. The email we receive includes the reported athlete’s Friends name and profile identifier. If you report a profile, the email includes the profile photo if the athlete has one. If you report a comment, the email includes the comment and the session date. The email omits your identity as the reporter, and Friends does not show the reported athlete who sent the report.</p>
+
+      <h2>3. AI features</h2>
       <p>StrideBuddy uses AI to suggest a training week, to change a week, to estimate your performance and to log a workout from text, a photo or a recording. When you create an account, StrideBuddy asks whether you want to turn AI on. You can change this choice in Settings at any time, and every other feature stays available when AI is off. For each feature, StrideBuddy sends the AI provider only the information that the feature needs:</p>
       <ul>
         <li>To suggest or change a training week, StrideBuddy sends OpenAI or Google Gemini your events, your age group and your personal bests. StrideBuddy also sends your availability, your upcoming races and the training you logged in the last five weeks. Your notes are not sent.</li>
@@ -78,50 +91,52 @@
       </ul>
       <p>When you turn AI off, StrideBuddy stops sending new requests. StrideBuddy cannot recall information that a provider has already received. OpenAI and Google may keep requests for a limited time to detect abuse. The pages of <a href="https://platform.openai.com/docs/guides/your-data">OpenAI</a> and <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google</a> explain how long each company keeps requests.</p>
 
-      <h2>3. Usage statistics</h2>
-      <p>The iPhone app asks whether you want to share usage statistics. If you agree, PostHog receives information about how you use the app, such as which features you open, which kinds of workouts you log and whether syncing works. Each event carries a random ID that stays on your iPhone and is not linked to your account. The events never include your workout details, your notes or your results. PostHog is set up to discard your IP address. The web app does not collect usage statistics. You can change your choice in Settings at any time.</p>
+      <h2>4. Usage statistics</h2>
+      <p>The iPhone app asks whether you want to share usage statistics. If you agree, PostHog receives information about how you use the app, such as which features you open, which kinds of workouts you log and whether syncing works. Friends statistics can record that you sent a follow request or gave a cheer. They do not identify the other athlete. Each event carries a random ID that stays on your iPhone and is not linked to your account. The events never include your workout details, your notes or your results. PostHog is set up to discard your IP address. The web app does not collect usage statistics. You can change your choice in Settings at any time.</p>
 
-      <h2 id="support-mail">4. Support and feedback</h2>
+      <h2 id="support-mail">5. Support and feedback</h2>
       <p>When you email us or send feedback from the app, we receive your email address and your message. Feedback sent from the app also includes your account ID and some details about your device and your app version. The Resend service delivers this feedback to us by email. In your message, please include only the details we need to help you.</p>
 
-      <h2>5. Our website</h2>
+      <h2>6. Our website</h2>
       <p>Cloudflare hosts our website. When you visit the website, Cloudflare receives your IP address and the addresses of the pages on our website that you open. The website uses no cookies for analytics or advertising.</p>
 
-      <h2>6. Why we use your data</h2>
+      <h2>7. Why we use your data</h2>
       <p>In the European Economic Area and the UK, the law requires a legal basis for each use of personal data. These are our legal bases:</p>
       <ul>
-        <li>To provide StrideBuddy, including your account, your training data and the AI features you use, our legal basis is our contract with you.</li>
+        <li>To provide your account, store your training, carry out the Friends actions you request and deliver the AI features you use, our legal basis is our contract with you.</li>
         <li>To understand how people use the iPhone app, our legal basis is your consent.</li>
-        <li>To keep accounts secure, prevent abuse, fix errors and answer support requests, our legal basis is our legitimate interest in running a safe service that works well.</li>
+        <li>To keep accounts secure, prevent abuse, check Friends names, review reports and address harassment, fix errors and answer support requests, our legal basis is our legitimate interest in running a safe service that works well.</li>
         <li>To meet our legal obligations, such as answering a privacy request, our legal basis is the law itself. To defend a legal claim, or if StrideBuddy passes to a new owner, we may share the necessary data within the limits that the law allows.</li>
       </ul>
-      <p>Some of what you log can reveal information about your health, such as how you felt or a note about an injury. StrideBuddy uses this information only to provide its features to you. Where the law requires your consent for AI features, or your explicit consent for health information, we follow that requirement. You can leave such details out, delete them or ask us to remove them. Our <a href="/health-data">consumer health data privacy policy</a> explains this topic in more detail.</p>
+      <p>Some of what you log can reveal information about your health, such as how you felt or a note about an injury. If you include health information in a Friends comment or a workout name, the people who can read it can see that information too. Some uses require your consent. Where the law requires explicit consent to use or share health information, you can decline or withdraw it. You can leave such details out, delete them or ask us to remove them. Our <a href="/health-data">consumer health data privacy policy</a> explains this topic in more detail.</p>
 
-      <h2>7. Who processes your data and where</h2>
+      <h2>8. Who processes your data and where</h2>
       <ul>
         <li>Render runs our server and our database in Frankfurt, Germany, and serves the web app. Render also processes some data in the United States.</li>
         <li>Apple and Google handle sign-in, and Firebase Authentication processes sign-in data in the United States.</li>
+        <li>Apple delivers the notifications to your iPhone.</li>
         <li>OpenAI and Google provide the AI features and process data in the United States and in other countries.</li>
         <li>PostHog stores the iPhone app’s usage statistics in Frankfurt, Germany.</li>
-        <li>Resend delivers feedback sent from the app through Ireland and stores the emails in the United States.</li>
-        <li>Our email provider stores the support emails that you send us.</li>
+        <li>Resend delivers feedback and reports sent from the app through Ireland and stores the emails in the United States.</li>
+        <li>Our email providers receive and store support messages and Friends report emails, including any attachments.</li>
         <li>Cloudflare hosts our website.</li>
       </ul>
       <p>When a provider processes data outside the European Economic Area, we rely on one of the safeguards that the GDPR allows, such as an adequacy decision or standard contractual clauses. You can write to us to ask for more details or for a copy of these safeguards.</p>
 
-      <h2>8. How long we keep data</h2>
+      <h2>9. How long we keep data</h2>
       <p>We keep your training data and your plans for as long as you have an account. When you delete an entry, the entry disappears from the app. Older copies of the entry can remain in the records that keep your devices in sync and in the history of your plans. These records have no fixed deletion date. Deleted data also stays in our backups until the backups are replaced automatically. Most security and usage-limit records last a day or a week, and some installation records last longer.</p>
-      <p>We remove feedback from our database 30 days after it arrives, and we keep support emails for as long as we need them to help you and to follow up. Resend keeps its own copy of the feedback for 30 days. You can ask us at any time to delete your support emails. PostHog keeps usage statistics for 12 months.</p>
+      <p>StrideBuddy keeps your Friends profile, connections and interactions while your account exists, unless you remove them earlier or the corresponding session or account is deleted. We keep a report in our database for 12 months from the day we receive it. If either athlete deletes their account during that period, we remove the link to that account and keep the remaining report for 12 months from the deletion. While a report awaits email delivery, we keep the evidence for that report.</p>
+      <p>We remove feedback from our database 30 days after it arrives, and we keep support emails and report emails for as long as we need them to help you and to follow up. Resend keeps its own copy of feedback and reports for 30 days. You can ask us at any time to delete your support emails. PostHog keeps usage statistics for 12 months.</p>
 
-      <h2>9. Deleting your account</h2>
-      <p>You can delete your account in Settings. When you delete your account, we delete your training data, your plans, your estimates and your sync records from our server, and we ask Firebase to delete your sign-in data. Google says that it removes this data within 180 days. Our server keeps only a short record of the deletion, with your account identifiers and the dates, so that an old device cannot restore the account. If you delete the app from your phone, your account still exists.</p>
-      <p>Deleting your account does not delete your support emails or your usage statistics. You can ask us to delete your support emails. Your usage statistics are not linked to your account, so we can find them only with the random ID that the app keeps on your iPhone. To have your usage statistics deleted, tap “Request analytics deletion” in Settings before you remove the app. The email that opens contains this ID. If you used StrideBuddy before accounts existed, you can delete the old copy of your data in your iCloud settings.</p>
+      <h2>10. Deleting your account</h2>
+      <p>You can delete your account in Settings. When you delete your account, we delete your training data, your plans, your estimates, your Friends data and your sync records from our server, and we ask Firebase to delete your sign-in data. Google says that it removes this data within 180 days. Deleting your account removes your profile, sessions, comments and cheers from Friends. Other athletes may still have copies they saved. Our server also keeps a record of the deletion, with your account identifiers and the dates, so that an old device cannot restore the account. If you delete the app from your phone, your account still exists.</p>
+      <p>Deleting your account does not delete your support emails or your usage statistics. You can ask us to delete your support emails. We keep reports for the period that section 9 describes. Your usage statistics are not linked to your account, so we can find them only with the random ID that the app keeps on your iPhone. To have your usage statistics deleted, tap “Request analytics deletion” in Settings before you remove the app. The email that opens contains this ID. If you used StrideBuddy before accounts existed, you can delete the old copy of your data in your iCloud settings.</p>
 
-      <h2>10. Your rights</h2>
+      <h2>11. Your rights</h2>
       <p>You can ask us for a copy of your data, and you can ask us to correct or delete your data. You can also ask us to limit how we use your data, object to how we use it, or give it to you in a format that you can use elsewhere. Where our legal basis is your consent, you can withdraw your consent at any time. To make any of these requests, write to <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a>. We may ask you to confirm that the account is yours, but we will never ask for your password. If you are unhappy with our answer, you can complain to <a href="https://www.datatilsynet.no/">Datatilsynet</a>, the Norwegian Data Protection Authority, or to the data protection authority in the country where you live.</p>
       <p>In the United States, your privacy rights depend on the state where you live. You can use the same email address to make a request or to appeal one of our decisions. We will not treat you differently because you use your rights. Our <a href="/health-data">consumer health data privacy policy</a> explains which rights you have over your health data.</p>
 
-      <h2>11. Age and changes to this policy</h2>
+      <h2>12. Age and changes to this policy</h2>
       <p>StrideBuddy is for people aged 18 and over. If you think that someone younger has given us personal data, please contact us, and we will delete that data. When we change this policy, we update the date at the top of the page. StrideBuddy tells you about important changes in the app, and StrideBuddy asks for your permission first when a change needs it.</p>
 
       <a class="back" href="/">← Back to home</a>
