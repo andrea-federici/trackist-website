@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/support</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/support" />
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/privacy" />
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/it/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/privacy" />
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/terms" />
@@ -387,7 +387,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/es/support</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/support" />
@@ -398,7 +398,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/fr/support</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/support" />
@@ -409,7 +409,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/es/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/terms" />
@@ -420,7 +420,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/fr/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/terms" />
@@ -442,7 +442,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/it/support</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/support" />
@@ -453,7 +453,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/it/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/terms" />
@@ -464,7 +464,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/es/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/privacy" />
@@ -475,7 +475,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/fr/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/privacy" />
@@ -750,7 +750,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/health-data</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/health-data" />
@@ -761,7 +761,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/it/health-data</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/health-data" />
@@ -772,7 +772,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/es/health-data</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/health-data" />
@@ -783,7 +783,7 @@
   </url>
   <url>
     <loc>https://stridebuddy.app/fr/health-data</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://stridebuddy.app/health-data" />
