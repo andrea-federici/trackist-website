@@ -1,5 +1,7 @@
 # StrideBuddy Website Rules
 
+**Which version is released:** read `../Planning/RELEASES.json` before saying whether anything is released, shipped, live or still to come. It is the only place that records release state. Never write release state in this folder: write *Added <date>* or *From <version>* (the latter only once `RELEASES.json` lists that version), never *not yet in any build*, *unreleased* or *the next release*. The full rule is in `../AGENTS.md`, *Which Version Is Released*.
+
 ## Git Workflow
 
 - When the user asks to commit and push changes, do not create, switch to, or use a new branch. Commit and push only from the branch that was already checked out. If the worktree is not already on a named branch, ask before proceeding.
