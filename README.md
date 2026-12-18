@@ -47,7 +47,7 @@ no dependencies, no tracking) styled with the app's **StrideBuddy Design System*
 | `assets/og-image.png` | 1200×630 share card: `og:image` and `twitter:image` on every English page. See § Share image. |
 | `assets/og-image-it.png` | The Italian share card, on `/it`, `/it/faq`, `/it/support`, `/it/terms`, `/it/privacy` and `/it/strumenti`. |
 | `assets/screenshots/` | App screenshots used by the landing page. |
-| `assets/icons/` | The app's illustrated workout icons (`iOS/StrideBuddy/Assets.xcassets/IllustratedIcons/`), 120×120 and compressed, with `-dark` variants where the app has one. Used on the homepage's session cards. |
+| `assets/icons/` | The app's filled session marks (`mark-*.png`, from `iOS/StrideBuddy/Assets.xcassets/FilledMarks/`, white glyphs drawn on the mark colour in CSS) and the dark records illustration (`records.png`, from `IllustratedIcons/`), downsized and compressed. Used on the homepage's workout cards, which redraw the app's `WorkoutCard` in HTML and SVG. |
 | `assets/screenshots/it/` | Italian screenshots for `it.html`. See § App screenshots. |
 
 **Everything in this folder is published unless `.assetsignore` excludes it.**
@@ -410,18 +410,19 @@ The page uses real app screenshots exported with a transparent device frame:
 
 | File | Screen | Used in |
 | --- | --- | --- |
-| `assets/screenshots/today.png` | Training page (week circles, the Log card and the diary) | Hero front phone, and the iPhone and web section (layered inside `assets/iphone-17-black-bezel.png`) |
-| `assets/screenshots/review.png` | Plan / Season status and weekly plan | Hero cascade, Plan section (`#coach`) |
-| `assets/screenshots/predictions.png` | Insights / 800m performance prediction sheet | Hero cascade, Race predictions section |
+| `assets/screenshots/today.png` | Home (week strip, the picked day, Add session, Your qualities) | Hero front phone, Plan section (`#plan`), and the iPhone and web section (layered inside `assets/iphone-17-black-bezel.png`) |
+| `assets/screenshots/review.png` | Season (the Plan page): days to the next race and this week | Hero cascade, Plan section (`#coach`) |
+| `assets/screenshots/predictions.png` | 800m performance prediction sheet | Hero cascade, Race predictions section |
 | `assets/screenshots/records.png` | Records / personal bests and training records | Hero cascade, Records section |
 | `assets/screenshots/race_calendar.png` | Races page (upcoming races only) | Hero cascade, Races section |
-| `assets/screenshots/central_log.png` | Add a session tray, logging today | Features |
-| `assets/screenshots/log_structured.png` | Structured track-session logging. Still the pre-redesign capture: the 2026-11-01 set has no structured form | Features |
-| `assets/screenshots/log_strength.png` | Strength logging form, filled from the capture diary | Features |
-| `assets/screenshots/central_plan.png` | Add a session tray, planning for tomorrow | Plan section |
+| `assets/screenshots/session_track.png` | A logged 3x(300m + 200m) session | Features |
+| `assets/screenshots/session_hurdles.png` | A logged hurdle session, 6 reps over 5 hurdles | Features |
 | `assets/screenshots/coach_session.png` | Planned session detail | Session purpose section |
-| `assets/screenshots/volume.png` | Insights / volume and predictions | Volume section |
-| `assets/screenshots/periodization.png` | Plan setup periodization introduction | Unused on the page. Pre-redesign; the 2026-11-01 set has no such scene |
+
+The site is dark only since 2026-12-18, like the app, so every screenshot is a dark
+capture. The light captures that have no dark one yet (`central_log`, `central_plan`,
+`log_strength`, `log_structured`, `volume`, `periodization`) left the page that day
+and were moved to `assets/screenshots/old/2026-12-18-pre-dark/`.
 
 Every file above is the composite: the raw screen scaled into the device frame,
 with the area outside the phone transparent. `today.png` is the one exception.
@@ -444,8 +445,8 @@ screenshots retaken. Previous versions are archived
 under `assets/screenshots/old/`, which is gitignored.
 
 The captures come from the `AppStore/` workspace's capture simulator, using
-its fictional diary. The current set is `../AppStore/approved/screenshots/2026-11-01/`
-(run `20261101T110200Z-3af38b`), taken from the redesigned app; its `framed/`
+its fictional diary. The current set is the dark 1.5.0 set in `../AppStore/approved/<locale>/`
+(run `20261217T174320Z-7de2a4`, copied 2026-12-18); its `framed/`
 files are already in the bezel, so they only need the downsize and `pngquant`
 steps below. `capture --run RUN_ID --website` adds the planning tray and
 the strength form, which only the website uses. The frame is applied by

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StrideBuddy: Track &amp; field training log</title>
-  <meta name="description" content="Log track sessions without forcing them into a generic running app. StrideBuddy brings reps, splits, strength work, races, records, race predictions and weekly plans into one diary.">
+  <title>StrideBuddy: Track &amp; field training app</title>
+  <meta name="description" content="StrideBuddy is a training app for track and field athletes. Log your sessions, get a personalized training week, and see your predicted race times, your strengths and weaknesses and your records.">
   <!--
     Apex, no extension. That is what the host serves: the Cloudflare Worker
     (static assets) strips the extension, so /index.html 307s here and
@@ -28,9 +28,8 @@
     language: the visitor picks with the switch in the header and footer.
   -->
   <meta name="apple-itunes-app" content="app-id=6760190939">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
 
   <!--
     Open Graph / social. og:image must be an absolute URL — a relative path is
@@ -41,17 +40,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StrideBuddy">
   <meta property="og:url" content="https://stridebuddy.app/">
-  <meta property="og:title" content="StrideBuddy: Track &amp; field training log">
-  <meta property="og:description" content="Log track training and races in one diary. StrideBuddy plans your week around your event, recent training and season, and predicts your race times.">
+  <meta property="og:title" content="StrideBuddy: Track &amp; field training app">
+  <meta property="og:description" content="StrideBuddy is a training app for track and field athletes. Log your sessions, get a personalized training week, and see your predicted race times, your strengths and weaknesses and your records.">
   <meta property="og:image" content="https://stridebuddy.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="StrideBuddy on iPhone, showing the Today diary and the weekly Plan, beside the line A training diary for track and field athletes.">
+  <meta property="og:image:alt" content="StrideBuddy on iPhone, showing the training page and the weekly Plan, beside the line A training diary for track and field athletes.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="StrideBuddy: Track &amp; field training log">
-  <meta name="twitter:description" content="Log track training and races in one diary. StrideBuddy plans your week around your event, recent training and season, and predicts your race times.">
+  <meta name="twitter:title" content="StrideBuddy: Track &amp; field training app">
+  <meta name="twitter:description" content="StrideBuddy is a training app for track and field athletes. Log your sessions, get a personalized training week, and see your predicted race times, your strengths and weaknesses and your records.">
   <meta name="twitter:image" content="https://stridebuddy.app/assets/og-image.png">
-  <meta name="twitter:image:alt" content="StrideBuddy on iPhone, showing the Today diary and the weekly Plan, beside the line A training diary for track and field athletes.">
+  <meta name="twitter:image:alt" content="StrideBuddy on iPhone, showing the training page and the weekly Plan, beside the line A training diary for track and field athletes.">
 
   <link rel="icon" type="image/png" href="assets/stridebuddy_icon_track.png">
   <link rel="apple-touch-icon" href="assets/stridebuddy_icon.png">
@@ -78,7 +77,7 @@
     "name": "StrideBuddy",
     "alternateName": "StrideBuddy: Track & Field",
     "applicationCategory": "HealthAndFitnessApplication",
-    "applicationSubCategory": "Training diary for track and field athletes",
+    "applicationSubCategory": "Training app for track and field athletes",
     "operatingSystem": "iOS",
     "url": "https://stridebuddy.app/",
     "sameAs": [
@@ -90,14 +89,14 @@
     "image": "https://stridebuddy.app/assets/stridebuddy_icon.png",
     "screenshot": [
       "https://stridebuddy.app/assets/screenshots/today.png",
-      "https://stridebuddy.app/assets/screenshots/log_structured.png",
+      "https://stridebuddy.app/assets/screenshots/session_track.png",
       "https://stridebuddy.app/assets/screenshots/review.png",
       "https://stridebuddy.app/assets/screenshots/predictions.png",
       "https://stridebuddy.app/assets/screenshots/records.png",
       "https://stridebuddy.app/assets/screenshots/race_calendar.png",
-      "https://stridebuddy.app/assets/screenshots/volume.png"
+      "https://stridebuddy.app/assets/screenshots/session_hurdles.png"
     ],
-    "description": "A training diary for competitive track and field athletes. Log reps, recoveries, splits, strength work and races, get a weekly plan and race predictions, and keep personal bests and rep records in view.",
+    "description": "StrideBuddy is a training app for track and field athletes. Log your sessions, get a personalized training week, and see your predicted race times, your strengths and weaknesses and your records.",
     "featureList": [
       "Log a workout by text or voice, then review it before saving",
       "Structured track session logging with reps, recoveries and splits",
@@ -130,70 +129,61 @@
       StrideBuddy marketing site palette.
       Tokens mirror the app's Swift design tokens (iOS/StrideBuddy/DesignSystem/
       StrideBuddyColors.swift) and its raised surfaces (iOS/docs/
-      UI_DESIGN_LANGUAGE.md §2.2): white cards standing on a warm lip over a
-      neutral off-white page in light appearance, and in dark appearance a
-      black page with warm smoke cards, cream ink and the lifted red. Light is
-      the default; dark follows the visitor's device setting and nothing else.
+      UI_DESIGN_LANGUAGE.md §2.2): a black page with warm smoke cards, cream
+      ink and the lifted red. The site is dark only, like the app since
+      2026-12-15 (UI_DESIGN_LANGUAGE.md §23).
 
       it.html (the Italian homepage) carries a copy of this whole block.
       Change both together.
     */
     :root {
-      color-scheme: light;
+      color-scheme: dark;
 
       /* Paper + surfaces */
-      --paper:  #FAFAF9;
-      --paper-3: #F2F2F0;   /* banded sections */
-      --card:   #FFFFFF;
-      --card-2: #F2F2F0;    /* hover wash on a control */
-      --cell:   #F6F1EC;    /* a cell inside a card */
-      --key:    #FFFFFF;    /* chips and secondary buttons */
-      --stage:  #F2F2F0;    /* the rounded panel a phone sits on */
-      --icon-lactic: #FDE5DF; --icon-aerobic: #E6F4E7;
-      --icon-strength: #F0E9F5; --icon-race: #F8E1E3;
+      --paper: #000000;
+      --paper-3: #0E0D0C;   /* banded sections */
+      --card: #1C1A18;
+      --card-2: #2A2724;    /* hover wash on a control */
+      --cell: #2A2724;    /* a cell inside a card */
+      --key: #2A2724;    /* chips and secondary buttons */
+      --stage: #151413;    /* the rounded panel a phone sits on */
 
       /* Ink */
-      --ink:   #0C0B0A;
-      --ink-2: #524C46;
-      --ink-3: #6F655E;
-      --ink-4: #998D82;
-      --rule:  #E9DED6;
-      --edge:  rgba(12,11,10,.07);
-      --rim:   rgba(122,84,56,.09);   /* a card's hairline */
-      --control-edge: #E9DED6;
+      --ink: #F7F0E7;
+      --ink-2: #DCD1C3;
+      --ink-3: #B5A999;
+      --ink-4: #877B6D;
+      --rule: #3A3530;
+      --edge: rgba(255,247,235,.10);
+      --rim: rgba(255,247,235,.10);   /* a card's hairline */
+      --control-edge: rgba(255,247,235,.12);
 
       /* Raised surfaces: every card and control stands on a lip, the same
-         shape offset down. Cards 3px, chips 2px, a red primary 5px. */
-      --lip:     #EBE4DC;
-      --lip-key: #E6DDD4;
-      --raise-card: 0 3px 0 var(--lip), 0 8px 22px rgba(12,11,10,.07);
-      --raise-key:  0 3px 0 var(--lip-key);
-      --raise-chip: 0 2px 0 var(--lip);
+         shape offset down: 1px under cards and chips, none under buttons (the app's StrideBuddyLip). */
+      --lip:     #2C2824;
+      --lip-key: #3D3833;
+      --raise-card: 0 1px 0 var(--lip), inset 0 1px 0 rgba(255,247,235,.05);
+      --raise-key: none;
+      --raise-chip: 0 1px 0 var(--lip-key);
 
       /* Accent. The fill stays the brand red in both appearances so white
          button text keeps its contrast; red text lifts in dark. */
-      --accent:      #DB2412;
+      --accent: #F2463A;
       --accent-fill: #DB2412;
       --accent-hover: #C9200F;
-      --red-lip:     #A8231C;
-      --raise-red: 0 5px 0 var(--red-lip), 0 10px 22px rgba(219,36,18,.22);
+      --red-lip: #8C1A10;
+      --raise-red: inset 0 1px 0 rgba(255,255,255,.12);
 
       /* Semantic workout and season colors */
-      --moss:   #4F6B3A;
-      --slate:  #2A3D55;
-      --gold:   #C49A1F;
-      --purple: #825AA0;
-      --race:   #A8262D;
-      --rest:   #8A8170;
-
-      /* Final call to action: the training page's red Log card */
-      --cta-bg:   #DB2412;
-      --cta-lip:  #A8231C;
-      --cta-ink:  #FFFFFF;
-      --cta-ink-2: #FDE5DF;
+      --moss: #8CBD72;
+      --slate: #5F88B8;
+      --gold: #D1A83E;
+      --purple: #9E76BE;
+      --race: #CD5050;
+      --rest: #A8A29A;
 
       /* Chrome */
-      --header-bg: rgba(250,250,249,.86);
+      --header-bg: rgba(0,0,0,.82);
 
       /* Radius, from StrideBuddyRadius */
       --r-card:  32px;
@@ -205,53 +195,13 @@
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
       /* Elevation */
-      --phone-shadow: drop-shadow(0 22px 30px rgba(12,11,10,.18));
+      --phone-shadow: drop-shadow(0 28px 40px rgba(0,0,0,.7));
 
       /* Motion: a quick press, and a release with a small overshoot, never a bounce */
       --press: .08s ease-out;
       --release: .32s cubic-bezier(.34,1.32,.64,1);
 
       --gutter: 32px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --paper:  #000000;
-        --paper-3: #0E0D0C;
-        --card:   #1C1A18;
-        --card-2: #2A2724;
-        --cell:   #2A2724;
-        --key:    #2A2724;
-        --stage:  #151413;
-        --icon-lactic: #2A2724; --icon-aerobic: #2A2724;
-        --icon-strength: #2A2724; --icon-race: #2A2724;
-        --ink:   #F7F0E7;
-        --ink-2: #DCD1C3;
-        --ink-3: #B5A999;
-        --ink-4: #877B6D;
-        --rule:  #3A3530;
-        --edge:  rgba(255,247,235,.10);
-        --rim:   rgba(255,247,235,.10);
-        --control-edge: rgba(255,247,235,.12);
-        --lip:     #2C2824;
-        --lip-key: #3D3833;
-        --raise-card: 0 3px 0 var(--lip), inset 0 1px 0 rgba(255,247,235,.05);
-        --raise-key:  0 3px 0 var(--lip-key);
-        --raise-chip: 0 2px 0 var(--lip-key);
-        --accent: #F2463A;
-        --red-lip: #8C1A10;
-        --raise-red: 0 5px 0 var(--red-lip), 0 10px 22px rgba(219,36,18,.18), inset 0 1px 0 rgba(255,255,255,.12);
-        --cta-lip: #8C1A10;
-        --moss:   #8CBD72;
-        --slate:  #5F88B8;
-        --gold:   #D1A83E;
-        --purple: #9E76BE;
-        --race:   #CD5050;
-        --rest:   #A8A29A;
-        --header-bg: rgba(0,0,0,.82);
-        --phone-shadow: drop-shadow(0 28px 40px rgba(0,0,0,.7));
-      }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -276,30 +226,37 @@
     .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
     .num { font-variant-numeric: tabular-nums; }
     .cap { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-    .h2 { font-size: clamp(34px, 4.2vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; margin-top: 14px; }
+    .h2 { font-size: clamp(34px, 4.2vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; }
     .lead { font-size: 18px; color: var(--ink-2); margin-top: 18px; max-width: 34em; }
     .center { text-align: center; margin-left: auto; margin-right: auto; }
 
     /* ---------- Buttons ---------- */
-    /* Pressable, as in the app: the face sinks onto its lip while pressed. */
+    /* Flat, as in the app: no lip under a button; a press dims the face. */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       min-height: 54px; padding: 0 28px; border-radius: 999px;
       font-size: 17px; font-weight: 700; white-space: nowrap;
-      transition: transform var(--release), box-shadow var(--release), background .2s ease;
+      transition: filter var(--release), background .2s ease;
     }
     .btn svg { width: 20px; height: 20px; flex: none; }
-    .btn:active { transition: transform var(--press), box-shadow var(--press); }
+    .btn:active { transition: filter var(--press); }
     .btn-red { background: var(--accent-fill); color: #FFFFFF; box-shadow: var(--raise-red); }
     .btn-red:hover { background: var(--accent-hover); }
-    .btn-red:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--red-lip), 0 4px 10px rgba(219,36,18,.18); }
+    .btn-red:active { filter: brightness(.9); }
     .btn-smoke { background: var(--key); color: var(--ink); border: 1px solid var(--control-edge); box-shadow: var(--raise-key); }
     .btn-smoke:hover { background: var(--card-2); }
-    .btn-smoke:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip-key); }
+    .btn-smoke:active { filter: brightness(.9); }
+    /* The two download keys (Andrea, 2026-12-18, option D): dark cards like the
+       app's Add session card, each store's logo on a red disc. */
+    .btn-store { background: var(--card); color: var(--ink); border: 1px solid var(--rim); min-height: 64px; padding: 0 24px 0 12px; border-radius: 22px; box-shadow: var(--raise-card); gap: 12px; }
+    .btn-store:hover { background: var(--card-2); }
+    .btn-store:active { filter: brightness(.9); }
+    .final-card .btn-store { background: #2E2B28; }
+    .final-card .btn-store:hover { background: #38342F; }
+    .btn-store .disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-fill); color: #FFFFFF; flex: none; }
     .btn-small { min-height: 44px; padding: 0 20px; font-size: 15px; }
-    .btn-small.btn-red { box-shadow: 0 3px 0 var(--red-lip), 0 6px 14px rgba(219,36,18,.2); }
-    .btn-small.btn-red:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-lip); }
+    .btn-small.btn-red { box-shadow: var(--raise-red); }
+    .btn-small.btn-red:active { filter: brightness(.9); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
     /* ---------- Header ---------- */
@@ -316,7 +273,6 @@
     .navlinks a { padding: 8px 16px; border-radius: 13px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
     .navlinks a:hover { color: var(--ink); background: var(--card-2); }
     .nav-actions { display: flex; align-items: center; gap: 6px; }
-    .nav-web { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; }
     /* Language menu: a globe that opens the list of languages. */
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .lang-menu { position: relative; }
@@ -329,11 +285,6 @@
     .lang-list a:hover { color: var(--ink); background: var(--card-2); }
     .lang-list a[aria-current] { color: var(--ink); }
     .lang-list a[aria-current]::after { content: "✓"; color: var(--accent); font-weight: 700; }
-    .lockup-dark { display: none; }
-    @media (prefers-color-scheme: dark) {
-      .lockup-light { display: none; }
-      .lockup-dark { display: block; }
-    }
 
     /* ---------- Phones ----------
        Every framed screenshot is the 2015x4120 composite with the area outside
@@ -355,13 +306,10 @@
     .hero .lede { font-size: 20px; color: var(--ink-2); margin-top: 24px; max-width: 34em; }
     .hero .btn-row { justify-content: center; }
     .hero-note { font-size: 14px; color: var(--ink-3); margin-top: 16px; }
-    .notice {
-      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 32px;
-      padding: 6px 14px 6px 6px; border-radius: 999px;
-      background: var(--key); border: 1px solid var(--control-edge); box-shadow: var(--raise-chip);
-      font-size: 14px; font-weight: 600; color: var(--ink-2);
-    }
-    .notice .tag { font-size: 10px; padding: 4px 9px; border-radius: 999px; background: var(--accent-fill); color: #FFFFFF; }
+    /* Washington's My Health My Data Act asks for this link on the homepage (RCW 19.373.020). Kept quiet. */
+    .legal-link { margin-top: 28px; font-size: 13px; }
+    .legal-link a { color: var(--ink-4); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+    .legal-link a:hover { color: var(--ink-2); }
 
     /*
       The five-phone cascade. Positions are offsets from the centre so the
@@ -382,36 +330,38 @@
     section { position: relative; }
     .sec { padding: 112px 0; }
     .band { background: var(--paper-3); --stage: var(--card); }
-    @media (prefers-color-scheme: dark) { .band { --stage: #1C1A18; } }
+    .band { --stage: #1C1A18; }
 
     .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .tile-link { display: block; color: inherit; text-decoration: none; transition: filter .15s ease; }
+    .tile-link:hover { filter: brightness(1.12); }
+    .tile-link:active { filter: brightness(.9); }
+    .tile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .g4 .tile h3 { font-size: 19px; line-height: 1.3; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
     /* Raised cards: white on a warm lip, as in the app. */
-    .dcard, .tile, .pt, .season-card { background: var(--card); border: 1px solid var(--rim); box-shadow: var(--raise-card); }
+    .dcard, .tile, .pt { background: var(--card); border: 1px solid var(--rim); box-shadow: var(--raise-card); }
 
     /* Diary-style session cards, as in the app's Diary: the category's
        illustrated icon on its tinted square, then the entry. */
     /* A column like the app's diary, so each card keeps its own height. */
     .diary { display: grid; gap: 14px; width: 100%; max-width: 520px; justify-self: center; }
     .dcard { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; border-radius: 26px; padding: 18px 20px 20px; }
-    .dcard .icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; }
+    .dcard .icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
     .dcard .icon img { width: 38px; height: 38px; }
     .dcard .kind { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
     .dcard h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 4px; }
     .dcard p.detail { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
-    .i-lactic { background: var(--icon-lactic); } .i-aerobic { background: var(--icon-aerobic); }
-    .i-strength { background: var(--icon-strength); } .i-race { background: var(--icon-race); }
-    .icon-dark { display: none; }
-    @media (prefers-color-scheme: dark) {
-      .icon-light { display: none; }
-      .icon-dark { display: block; }
-    }
+    /* The app's filled session marks (iOS FilledMarks): a white glyph on a square in the mark colour, dark values. */
+    .i-lactic { background: #F2463A; } .i-aerobic { background: #7ABC7F; }
+    .i-strength { background: #9E76BE; } .i-race { background: #4A4540; }
 
     /* Feature cards with a cropped phone. */
     /* Each card spans two rows of the shared grid (subgrid), so the headings
        and the phones line up across the row however the headings wrap. */
     .shots { grid-auto-rows: auto minmax(380px, auto); }
-    .tiles { grid-auto-rows: auto auto; }
     .shotcard { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; background: var(--paper-3); border: 1px solid var(--edge); border-radius: var(--r-card); padding: 30px 28px 0; overflow: hidden; }
     .shotcard h3, .tile h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     /* align-items: flex-start keeps each phone at its own aspect ratio. The
@@ -421,23 +371,10 @@
     .crop .phone { width: 270px; flex: none; filter: none; }
     .tile { border-radius: var(--r-card); padding: 30px; }
     /* Like .shots: the drawings under the headings start on one line. */
-    .tiles .tile { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
     .tile h3 { font-size: 22px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px 8px; margin-top: 20px; }
-    .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 15px; border-radius: 999px; background: var(--key); border: 1px solid var(--control-edge); box-shadow: var(--raise-chip); font-size: 14px; font-weight: 600; color: var(--ink-2); }
-    .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
-    .times div { background: var(--cell); border-radius: 16px; padding: 10px 12px; }
-    .times .d { font-size: 12px; color: var(--ink-3); }
-    .times .t { font-size: 20px; font-weight: 700; }
 
     /* Season strip: the app's Coach season blocks (CoachSeasonOverviewCard). */
-    .season { display: grid; gap: 3px; align-items: end; }
-    .season span { height: 16px; border-radius: 4.5px; }
     /* This week, as in the app: its block ringed in red, standing off it. */
-    .season .now { height: 22px; background: var(--moss); outline: 2px solid var(--accent); outline-offset: 2px; }
-    .season .past { opacity: .35; }
-    .w-base { background: var(--slate); } .w-build { background: var(--moss); }
-    .w-sharpen { background: var(--gold); } .w-race { background: var(--race); } .w-rest { background: var(--rest); }
 
     /* Copy beside a phone. */
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
@@ -452,51 +389,34 @@
     .note { font-size: 15px; color: var(--ink-3); margin-top: 22px; max-width: 36em; }
 
     /* Large season card for the periodization section. */
-    .season-card { width: 100%; max-width: 480px; border-radius: var(--r-card); padding: 28px; }
-    .season-card .big { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
-    .season-card .season { grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 4px; margin-top: 24px; }
-    .season-card .season span { height: 56px; border-radius: 9px; }
     /* The small Plan card's strip: tall blocks and the season's dates fill it. */
-    .tiles .tile > :last-child { align-self: start; }
-    .tile .season { gap: 4px; }
-    .tile .season span { height: 44px; border-radius: 8px; }
-    .season-ends { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink-4); }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
-    .legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-    /* iPhone and web. */
-    .checks { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; font-size: 17px; color: var(--ink-2); }
-    .checks p { display: flex; gap: 12px; align-items: center; }
-    .checks svg { width: 20px; height: 20px; flex: none; }
-    .browser { border-radius: 22px; background: var(--card); border: 1px solid var(--edge); overflow: hidden; box-shadow: 0 30px 70px rgba(12,11,10,.14); }
-    .browser .bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--edge); }
-    .browser .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
-    .browser .url { margin: 0 auto; padding: 4px 16px; border-radius: 9px; background: var(--card-2); font-size: 12px; font-weight: 600; color: var(--ink-2); }
-    .browser .body { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 20px; height: 280px; }
-    .browser .side { display: flex; flex-direction: column; gap: 10px; }
-    .browser .side span { height: 10px; border-radius: 5px; background: var(--rule); }
-    .browser .side span:first-child { height: 26px; border-radius: 9px; background: var(--card-2); }
-    .browser .main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 70px 1fr; gap: 12px; }
-    .browser .main span { border-radius: 18px; background: var(--card-2); }
-    .browser .main span:first-child { grid-column: span 2; }
-    .devices { position: relative; padding-bottom: 44px; }
-    .devices .phone-layered { position: absolute; right: -8px; bottom: 0; width: 150px; }
 
-    /* Final call to action, drawn as the training page's red Log card. */
+    /* Final call to action, drawn as Home's Add session card: a dark raised card
+       since 2026-12-15 (UI_DESIGN_LANGUAGE.md §23), with red only on its key. */
     .final { padding: 112px 0; }
-    .final-card { background: var(--cta-bg); border-radius: var(--r-stage); padding: 80px 32px; text-align: center; box-shadow: 0 6px 0 var(--cta-lip), 0 18px 40px rgba(219,36,18,.22); }
-    .final-card img { width: 80px; height: 80px; border-radius: 18px; margin: 0 auto; box-shadow: 0 3px 0 rgba(90,10,4,.35); }
-    .final-card h2 { color: var(--cta-ink); margin: 28px auto 0; max-width: 12em; }
-    .final-card p { font-size: 18px; color: var(--cta-ink-2); margin: 18px auto 0; max-width: 34em; }
+    .final-card { background: var(--card); border: 1px solid var(--rim); border-radius: var(--r-stage); padding: 80px 32px; text-align: center; box-shadow: var(--raise-card); }
+    .final-card img { width: 80px; height: 80px; border-radius: 18px; margin: 0 auto; box-shadow: 0 0 0 1px var(--rim); }
+    .final-card h2 { color: var(--ink); margin: 28px auto 0; max-width: 12em; }
+    .final-card p { font-size: 18px; color: var(--ink-2); margin: 18px auto 0; max-width: 34em; }
     .final-card .btn-row { justify-content: center; }
-    /* White keys on the red card: the primary takes a red label. */
-    .final-card .btn-red { background: #FFFFFF; color: #DB2412; box-shadow: 0 5px 0 rgba(90,10,4,.4); }
-    .final-card .btn-red:hover { background: #FFF5F3; }
-    .final-card .btn-red:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(90,10,4,.4); }
-    .btn-on-dark { color: #FFFFFF; background: rgba(255,255,255,.16); box-shadow: 0 5px 0 rgba(90,10,4,.32); }
-    .btn-on-dark:hover { background: rgba(255,255,255,.22); }
-    .btn-on-dark:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(90,10,4,.32); }
+
+    /* The Android sheet: a native popover, so it opens and closes with no
+       script (Escape and a tap outside close it). It links to the Play closed
+       test until RELEASES.json records an Android release. */
+    .sheet[popover] { margin: auto; width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 28px 28px 24px; border-radius: var(--r-card); background: #211E1D; color: var(--ink); border: 1px solid var(--edge); }
+    .sheet::backdrop { background: rgba(0,0,0,.6); }
+    .sheet h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .sheet .intro { font-size: 16px; color: var(--ink-2); margin-top: 10px; }
+    .sheet ol { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+    .sheet li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 20px; background: #2E2B28; border: 1px solid var(--edge); }
+    .sheet li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-fill); color: #FFFFFF; font-weight: 700; font-size: 15px; }
+    .sheet li p { font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .sheet li .btn { margin-top: 12px; }
+    .sheet .note { font-size: 14px; color: var(--ink-3); margin-top: 16px; }
+    .sheet .close { margin-top: 20px; width: 100%; cursor: pointer; font-family: inherit; }
+    button.btn { border: 0; cursor: pointer; font-family: inherit; }
+    button.btn-store { border: 1px solid var(--rim); }
 
     /* Footer. */
     .site-footer { border-top: 1px solid var(--edge); padding: 40px 0 56px; }
@@ -504,18 +424,50 @@
     .footer-grid .brand img { height: 22px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
     .footer-links a:hover { color: var(--ink); }
-    .lang-links { display: flex; gap: 8px 18px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
-    .lang-links a:hover { color: var(--ink); }
-    .lang-links a[aria-current] { color: var(--ink); }
     .copyright { width: 100%; font-size: 13px; color: var(--ink-3); }
 
+    /* ---------- Workout cards, as the app draws them (iOS WorkoutCard) ---------- */
+    .wcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+    .wcard { background: var(--card); border: 1px solid var(--rim); box-shadow: var(--raise-card); border-radius: 22px; padding: 16px 16px 18px; display: flex; flex-direction: column; }
+    .whead { display: flex; gap: 14px; align-items: flex-start; }
+    .wmark { flex: none; width: 48px; height: 48px; border-radius: 15.6px; display: grid; place-items: center; }
+    .wmark img { width: 33px; height: 33px; }
+    .wname { min-height: 48px; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+    .wname h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .wwords { font-size: 15px; font-weight: 600; color: var(--ink-2); line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .wbody { margin-top: 18px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .wb-bars { align-items: center; }
+    .wbars { display: block; max-width: 100%; height: auto; overflow: visible; }
+    .wbars .wt { font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+    .wbars .ww { font-size: 13px; font-weight: 600; fill: var(--ink-3); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+    .wstrip { display: flex; gap: 4px; }
+    .wstrip i { flex: 1; height: 10px; border-radius: 3px; background: #7ABC7F; }
+    .wvals { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .wvals div { display: flex; flex-direction: column; gap: 3px; }
+    .wvals div:nth-child(2) { align-items: center; }
+    .wvals div:last-child { align-items: flex-end; }
+    .wvals dd, .wvals dt { margin: 0; }
+    .wvals dd { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
+    .wvals dt { font-size: 13px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+    .wb-fig { margin-top: 10px; flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
+    .wfig { width: 46px; height: 96px; }
+    .wfig { display: block; }
+    .wb-race { margin-top: 12px; text-align: center; }
+    .wresult { font-size: 38px; font-weight: 800; letter-spacing: -0.024em; line-height: 1.1; }
+    .wpb { margin-top: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #E6C352; }
+    .wpb img { width: 22px; height: 22px; }
+    .wvenue { margin-top: 6px; display: flex; justify-content: center; align-items: flex-start; gap: 5px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+    .wvenue svg { flex: none; margin-top: 2.5px; }
+    .keep { display: inline-block; }
     /* ---------- Responsive ---------- */
     @media (max-width: 1240px) {
       .cascade .p-back { display: none; }
     }
     @media (max-width: 980px) {
+      .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .navlinks { display: none; }
-      .g3, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
+      .g3, .g2, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
+      .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { gap: 40px; }
       .split.rev .stage { order: 0; }
     }
@@ -523,7 +475,6 @@
       :root { --gutter: 16px; }
       .sec { padding: 72px 0; }
       .hero { padding: 40px 0 72px; }
-      .nav-web { display: none; }
       .cascade .p-mid { display: none; }
       .cascade { height: 573px; margin-top: 48px; }
       .cascade .p-front { width: 280px; margin-left: -140px; }
@@ -531,11 +482,12 @@
       .final-card { padding: 56px 20px; }
     }
     @media (max-width: 560px) {
-      .notice { font-size: 13px; gap: 8px; }
+      .wcards { grid-template-columns: minmax(0, 1fr); }
+      .keep { display: inline; }
       .btn-row .btn { width: 100%; }
       .points { grid-template-columns: minmax(0, 1fr); }
       .phone { width: 260px; }
-      .season-card .season span { height: 40px; }
+      .g4 { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -550,13 +502,13 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="StrideBuddy home">
-        <img class="lockup-light" src="assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276">
-        <img class="lockup-dark" src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
+        <img src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
       </a>
       <nav class="navlinks" aria-label="Main navigation">
         <a href="#features">Features</a>
-        <a href="#coach">Plan</a>
+        <a href="#coach">Weekly plans</a>
         <a href="#predictions">Predictions</a>
+        <a href="#qualities">Qualities</a>
         <a href="#records">Records</a>
       </nav>
       <div class="nav-actions">
@@ -569,10 +521,6 @@
             <a href="/fr" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
           </div>
         </details>
-        <a class="nav-web" href="https://web.stridebuddy.app">Web app
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="btn btn-red btn-small" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8" aria-label="Download StrideBuddy on the App Store">Download</a>
       </div>
     </div>
   </header>
@@ -582,21 +530,13 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="wrap center" style="text-align:center">
-        <a class="notice" href="https://web.stridebuddy.app">
-          <span class="tag cap">New</span>
-          StrideBuddy now works in your web browser
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <h1 class="center">A training diary that understands track.</h1>
-        <p class="lede center">Log reps, splits, races and strength work. StrideBuddy plans your week and predicts your race times.</p>
+        <h1 class="center">Your all-in-one <span class="keep">track and field app.</span></h1>
+        <p class="lede center">Log your reps, splits, races and strength work. StrideBuddy uses AI to suggest a personalized training week and estimate your race times.</p>
         <div class="btn-row">
-          <a class="btn btn-red" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Download on the App Store</a>
-          <a class="btn btn-smoke" href="https://web.stridebuddy.app">Open the web app
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+          <a class="btn btn-store" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8"><span class="disc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.36 1.93-3.5 2.02-3.55-1.1-1.61-2.82-1.83-3.43-1.86-1.46-.15-2.85.86-3.59.86-.74 0-1.88-.84-3.09-.82-1.59.02-3.06.93-3.88 2.35-1.65 2.87-.42 7.12 1.19 9.45.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.07-.77 1.43 0 1.84.77 3.09.75 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.27-2.6 1.29-2.67-.03-.01-2.48-.95-2.5-3.8zM14.02 5.66c.65-.79 1.09-1.89.97-2.99-.94.04-2.08.63-2.75 1.42-.6.7-1.13 1.82-.99 2.89 1.05.08 2.12-.53 2.77-1.32z"/></svg></span>Download on iOS</a>
+          <button class="btn btn-store" type="button" popovertarget="android"><span class="disc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zM16.9 13.3l-2.3-2.2 2.3-2.2 3.3 1.9c.8.5.8 1.2 0 1.6l-3.3 1.9zM5.9 2.3l9.6 7.6-2.1 2-7.5-9.6zM5.9 21.7l7.5-9.6 2.1 2-9.6 7.6z"/></svg></span>Download on Android</button>
         </div>
-        <p class="hero-note">Free during the preview. Sign in with Apple or Google.</p>
-        <p class="hero-note footer-links"><a href="/health-data"><u>Consumer health data privacy policy</u></a></p>
+        <p class="hero-note legal-link"><a href="/health-data">Consumer health data privacy policy</a></p>
       </div>
 
       <div class="wrap">
@@ -606,7 +546,7 @@
           <div class="phone p-mid left"><img src="assets/screenshots/predictions.png" width="1800" height="3680" alt="An 800m race prediction with its range and confidence level"></div>
           <div class="phone p-mid right"><img src="assets/screenshots/review.png" width="1800" height="3680" alt="Plan showing the days until the next race and this week's sessions"></div>
           <div class="phone phone-layered p-front">
-            <img class="screen" src="assets/screenshots/today.png" width="1206" height="2622" alt="StrideBuddy's training page, with the Log button and this week's diary">
+            <img class="screen" src="assets/screenshots/today.png" width="1206" height="2622" alt="StrideBuddy's Home page, with the week, the day's session and the Add session button">
             <img class="bezel" src="assets/iphone-17-black-bezel.png" width="2015" height="4120" alt="" aria-hidden="true">
           </div>
         </div>
@@ -615,45 +555,14 @@
 
     <!-- ============ SESSIONS ============ -->
     <section id="sessions" class="sec band">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">For track athletes</p>
-          <h2 class="h2">StrideBuddy understands track sessions.</h2>
-          <p class="lead">It knows the difference between sprint work, tempo, strength and races.</p>
-        </div>
-        <div class="diary" aria-label="Examples of sessions in a StrideBuddy diary">
-          <article class="dcard">
-            <span class="icon i-lactic" aria-hidden="true"><img src="assets/icons/workout-lactic.png" width="120" height="120" alt=""></span>
-            <div>
-              <p class="kind cap">Lactic</p>
-              <h3>Speed Endurance</h3>
-              <p class="detail num">3x(300m + 200m)</p>
-            </div>
-          </article>
-          <article class="dcard">
-            <span class="icon i-aerobic" aria-hidden="true"><img class="icon-light" src="assets/icons/workout-aerobic-base.png" width="120" height="120" alt=""><img class="icon-dark" src="assets/icons/workout-aerobic-base-dark.png" width="120" height="120" alt=""></span>
-            <div>
-              <p class="kind cap">Aerobic base</p>
-              <h3>Easy Recovery 5K</h3>
-              <p class="detail num">5.0km, 27:30, 5:30 /km</p>
-            </div>
-          </article>
-          <article class="dcard">
-            <span class="icon i-strength" aria-hidden="true"><img class="icon-light" src="assets/icons/workout-strength.png" width="120" height="120" alt=""><img class="icon-dark" src="assets/icons/workout-strength-dark.png" width="120" height="120" alt=""></span>
-            <div>
-              <p class="kind cap">Strength</p>
-              <h3>Strength Workout</h3>
-              <p class="detail">Back squat, barbell hip thrust, medicine ball overhead throw</p>
-            </div>
-          </article>
-          <article class="dcard">
-            <span class="icon i-race" aria-hidden="true"><img class="icon-light" src="assets/icons/workout-race.png" width="120" height="120" alt=""><img class="icon-dark" src="assets/icons/workout-race-dark.png" width="120" height="120" alt=""></span>
-            <div>
-              <p class="kind cap">Race</p>
-              <h3>City Meeting</h3>
-              <p class="detail num">800m, 1:51.60, PB</p>
-            </div>
-          </article>
+      <div class="wrap">
+        <h2 class="h2">StrideBuddy understands track sessions.</h2>
+        <p class="lead">It recognizes every kind of track session, from sprints and tempo runs to strength work and races.</p>
+        <div class="wcards" aria-label="Examples of workouts in StrideBuddy">
+          <article class="wcard" aria-label="Speed Endurance, 3×(300m + 200m)"><div class="whead"><span class="wmark i-lactic" aria-hidden="true"><img src="assets/icons/mark-lactic.png" width="120" height="120" alt=""></span><div class="wname"><h3>Speed Endurance</h3><p class="wwords">3×(300m + 200m)</p></div></div><div class="wbody wb-bars"><svg class="wbars" viewBox="0 0 250 89" width="250" height="89" aria-hidden="true"><rect x="7.50" y="18" width="24" height="42" rx="4.08" fill="#F2463A"/><text x="19.50" y="6.50" class="wt">41.7</text><rect x="46.50" y="32" width="24" height="28" rx="4.08" fill="#F2463A"/><text x="58.50" y="20.50" class="wt">27.2</text><rect x="93.50" y="18" width="24" height="42" rx="4.08" fill="#F2463A"/><text x="105.50" y="6.50" class="wt">41.4</text><rect x="132.50" y="32" width="24" height="28" rx="4.08" fill="#F2463A"/><text x="144.50" y="20.50" class="wt">27.0</text><rect x="179.50" y="18" width="24" height="42" rx="4.08" fill="#F2463A"/><text x="191.50" y="6.50" class="wt">41.2</text><rect x="218.50" y="32" width="24" height="28" rx="4.08" fill="#F2463A"/><text x="230.50" y="20.50" class="wt">26.8</text><rect x="7.50" y="66" width="63.00" height="2" rx="1" fill="#877B6D"/><text x="39.00" y="80.50" class="ww">300+200 m</text><rect x="93.50" y="66" width="63.00" height="2" rx="1" fill="#877B6D"/><text x="125.00" y="80.50" class="ww">300+200 m</text><rect x="179.50" y="66" width="63.00" height="2" rx="1" fill="#877B6D"/><text x="211.00" y="80.50" class="ww">300+200 m</text></svg></div></article>
+          <article class="wcard" aria-label="Easy Recovery 5K, 5.0 km, 27:30, 5:30 /km"><div class="whead"><span class="wmark i-aerobic" aria-hidden="true"><img src="assets/icons/mark-aerobic-base.png" width="120" height="120" alt=""></span><div class="wname"><h3>Easy Recovery 5K</h3></div></div><div class="wbody wb-run"><div class="wstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><dl class="wvals"><div><dd class="num">27:30</dd><dt>Total time</dt></div><div><dd class="num">5.0 km</dd><dt>Distance</dt></div><div><dd class="num">5:30 /km</dd><dt>Pace</dt></div></dl></div></article>
+          <article class="wcard" aria-label="Strength Workout, Legs, 3 exercises"><div class="whead"><span class="wmark i-strength" aria-hidden="true"><img src="assets/icons/mark-strength.png" width="120" height="120" alt=""></span><div class="wname"><h3>Strength Workout</h3><p class="wwords">Legs, 3 exercises</p></div></div><div class="wbody wb-fig"><svg class="wfig" viewBox="0 0 100 208" width="76" height="158" aria-hidden="true"><path d="M50.6 0.8C44.2 0.8 39.8 5.2 39.8 12.2C39.8 17.6 41.8 22.4 44.4 25.6L44.4 29.6C40.6 33 36.4 34.6 31.6 35.4C24.6 36.4 19.4 39.6 18.2 46.2C17.6 50 17.6 54 17.4 58C17.2 64 17.2 70 17.4 76.6C15.6 84 13.2 93 12.2 101C10.8 103 8.8 106.6 8.8 111C8.8 115.2 11.4 118 14.6 118C17.8 118 20.4 115.2 20.4 111C20.4 108.6 20.6 107 21.8 104.6C24.2 98 26.8 89 28.2 80.4C28.6 78 28.8 76 29 74C30 68 31.2 62 32 58C32.2 57 32.6 56.4 32.8 56C33.6 58 33.6 60 33.4 62C32.8 68 33 74 34.4 78.6C33.4 82 32.8 86 32.4 90C30.6 96 29.6 104 29 112C28.4 122 29.4 134 32.2 143C32.6 146 33 148 33.1 151.4C33.2 154 32.6 156 32.4 158C31.8 168 32.6 180 34.2 191.6L34.2 195.2C31 195.4 29 197 28.6 201C28.2 204.6 30 206.2 32.6 206.2L43.6 206.2C46 206.2 47.4 204.8 47.4 202.4L47.4 199C47.4 196.4 46.4 195.6 45.2 195C46.6 182 47.6 168 46.8 157.6C46.6 155 46.4 153 46.6 151.4C46.8 148 47.4 145 47.6 142C49 134 49.6 128 50.6 123.6Z" fill="#524C48"/><path d="M50.6 0.8C44.2 0.8 39.8 5.2 39.8 12.2C39.8 17.6 41.8 22.4 44.4 25.6L44.4 29.6C40.6 33 36.4 34.6 31.6 35.4C24.6 36.4 19.4 39.6 18.2 46.2C17.6 50 17.6 54 17.4 58C17.2 64 17.2 70 17.4 76.6C15.6 84 13.2 93 12.2 101C10.8 103 8.8 106.6 8.8 111C8.8 115.2 11.4 118 14.6 118C17.8 118 20.4 115.2 20.4 111C20.4 108.6 20.6 107 21.8 104.6C24.2 98 26.8 89 28.2 80.4C28.6 78 28.8 76 29 74C30 68 31.2 62 32 58C32.2 57 32.6 56.4 32.8 56C33.6 58 33.6 60 33.4 62C32.8 68 33 74 34.4 78.6C33.4 82 32.8 86 32.4 90C30.6 96 29.6 104 29 112C28.4 122 29.4 134 32.2 143C32.6 146 33 148 33.1 151.4C33.2 154 32.6 156 32.4 158C31.8 168 32.6 180 34.2 191.6L34.2 195.2C31 195.4 29 197 28.6 201C28.2 204.6 30 206.2 32.6 206.2L43.6 206.2C46 206.2 47.4 204.8 47.4 202.4L47.4 199C47.4 196.4 46.4 195.6 45.2 195C46.6 182 47.6 168 46.8 157.6C46.6 155 46.4 153 46.6 151.4C46.8 148 47.4 145 47.6 142C49 134 49.6 128 50.6 123.6Z" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M46.2 22H53.8L54.6 31.6Q50 33.2 45.4 31.6Z" fill="#524C48"/><path d="M50 2.6C55.2 2.6 58.4 6.6 58.4 12.2C58.4 18.4 54.8 25 50 25C45.2 25 41.6 18.4 41.6 12.2C41.6 6.6 44.8 2.6 50 2.6Z" fill="#524C48"/><rect x="43.5" y="58" width="5.8" height="9" rx="1.8" fill="#46413D"/><rect x="43.5" y="58" width="5.8" height="9" rx="1.8" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><rect x="43.5" y="68.4" width="5.8" height="9" rx="1.8" fill="#46413D"/><rect x="43.5" y="68.4" width="5.8" height="9" rx="1.8" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><rect x="43.5" y="78.8" width="5.8" height="11" rx="2.2" fill="#46413D"/><rect x="43.5" y="78.8" width="5.8" height="11" rx="2.2" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M44.3 30.5V36.8L33.5 37.6Q39.5 34.2 44.3 30.5Z" fill="#46413D"/><path d="M44.3 30.5V36.8L33.5 37.6Q39.5 34.2 44.3 30.5Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="26.8" cy="45.5" rx="6.6" ry="8.6" fill="#46413D" transform="rotate(20 26.8 45.5)"/><ellipse cx="26.8" cy="45.5" rx="6.6" ry="8.6" fill="#46413D" transform="matrix(-1 0 0 1 100 0) rotate(20 26.8 45.5)"/><path d="M37 38.6H47.2Q49.3 38.6 49.3 40.7V52.6Q49.3 54.8 47 55.3Q40.5 56.6 36.4 53.2Q33.6 47 34.6 41Q35 38.6 37 38.6Z" fill="#46413D"/><path d="M37 38.6H47.2Q49.3 38.6 49.3 40.7V52.6Q49.3 54.8 47 55.3Q40.5 56.6 36.4 53.2Q33.6 47 34.6 41Q35 38.6 37 38.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M21 56.6Q19.2 66 19.2 72.6Q19.2 76.2 22.4 76.2Q26 76.2 27 73Q29.6 64.5 30.2 57.4Q25.6 54.2 21 56.6Z" fill="#46413D"/><path d="M21 56.6Q19.2 66 19.2 72.6Q19.2 76.2 22.4 76.2Q26 76.2 27 73Q29.6 64.5 30.2 57.4Q25.6 54.2 21 56.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M18.6 79.6Q15.4 90 14.1 100.6Q13.7 104 16.3 104.5Q19.2 105 20.2 102Q24.6 90.5 26.4 80.6Q22.4 77.6 18.6 79.6Z" fill="#46413D"/><path d="M18.6 79.6Q15.4 90 14.1 100.6Q13.7 104 16.3 104.5Q19.2 105 20.2 102Q24.6 90.5 26.4 80.6Q22.4 77.6 18.6 79.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="14.6" cy="111" rx="3.9" ry="5.2" fill="#524C48"/><ellipse cx="14.6" cy="111" rx="3.9" ry="5.2" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M35.2 57.4Q38.2 59 41.4 59V78.8Q38.2 78.8 36.3 76.6Q34.3 67.6 35.2 57.4Z" fill="#46413D"/><path d="M35.2 57.4Q38.2 59 41.4 59V78.8Q38.2 78.8 36.3 76.6Q34.3 67.6 35.2 57.4Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M36.8 80.6H41.2Q42.8 80.6 42.8 82.2V89.4Q42.8 91.2 41 91.2H38.8Q35.8 91.2 35.2 87.2Q34.6 80.6 36.8 80.6Z" fill="#46413D"/><path d="M36.8 80.6H41.2Q42.8 80.6 42.8 82.2V89.4Q42.8 91.2 41 91.2H38.8Q35.8 91.2 35.2 87.2Q34.6 80.6 36.8 80.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M44.2 92.6H49.3V122Q47.6 108 43.4 96Q43 92.6 44.2 92.6Z" fill="#9876C4"/><path d="M44.2 92.6H49.3V122Q47.6 108 43.4 96Q43 92.6 44.2 92.6Z" fill="#9876C4" transform="matrix(-1 0 0 1 100 0)"/><path d="M34.6 92.2Q39.2 90.6 41.4 94.4Q45.8 106 47.3 120Q48.2 135 45.4 142.6Q43.6 146 39.6 146Q35.6 146 34.2 142Q30.2 124 32 100Q32.4 93.2 34.6 92.2Z" fill="#C4A6E8"/><path d="M34.6 92.2Q39.2 90.6 41.4 94.4Q45.8 106 47.3 120Q48.2 135 45.4 142.6Q43.6 146 39.6 146Q35.6 146 34.2 142Q30.2 124 32 100Q32.4 93.2 34.6 92.2Z" fill="#C4A6E8" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="39.9" cy="151.4" rx="4.9" ry="3.6" fill="#524C48"/><ellipse cx="39.9" cy="151.4" rx="4.9" ry="3.6" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M35.4 157.6Q33 171 36 190Q36.6 193.6 39.6 193.6Q42.6 193.6 43.2 190Q45.6 172 44.8 157.6Q40 155 35.4 157.6Z" fill="#46413D"/><path d="M35.4 157.6Q33 171 36 190Q36.6 193.6 39.6 193.6Q42.6 193.6 43.2 190Q45.6 172 44.8 157.6Q40 155 35.4 157.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M35 197H43.6Q45.6 197 45.6 199V202.4Q45.6 204.4 43.6 204.4H32.6Q30 204.4 31 202Z" fill="#524C48"/><path d="M35 197H43.6Q45.6 197 45.6 199V202.4Q45.6 204.4 43.6 204.4H32.6Q30 204.4 31 202Z" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/></svg><svg class="wfig" viewBox="0 0 100 208" width="76" height="158" aria-hidden="true"><path d="M50.6 0.8C44.2 0.8 39.8 5.2 39.8 12.2C39.8 17.6 41.8 22.4 44.4 25.6L44.4 29.6C40.6 33 36.4 34.6 31.6 35.4C24.6 36.4 19.4 39.6 18.2 46.2C17.6 50 17.6 54 17.4 58C17.2 64 17.2 70 17.4 76.6C15.6 84 13.2 93 12.2 101C10.8 103 8.8 106.6 8.8 111C8.8 115.2 11.4 118 14.6 118C17.8 118 20.4 115.2 20.4 111C20.4 108.6 20.6 107 21.8 104.6C24.2 98 26.8 89 28.2 80.4C28.6 78 28.8 76 29 74C30 68 31.2 62 32 58C32.2 57 32.6 56.4 32.8 56C33.6 58 33.6 60 33.4 62C32.8 68 33 74 34.4 78.6C33.4 82 32.8 86 32.4 90C30.6 96 29.6 104 29 112C28.4 122 29.4 134 32.2 143C32.6 146 33 148 33.1 151.4C33.2 154 32.6 156 32.4 158C31.8 168 32.6 180 34.2 191.6L34.2 195.2C31 195.4 29 197 28.6 201C28.2 204.6 30 206.2 32.6 206.2L43.6 206.2C46 206.2 47.4 204.8 47.4 202.4L47.4 199C47.4 196.4 46.4 195.6 45.2 195C46.6 182 47.6 168 46.8 157.6C46.6 155 46.4 153 46.6 151.4C46.8 148 47.4 145 47.6 142C49 134 49.6 128 50.6 123.6Z" fill="#524C48"/><path d="M50.6 0.8C44.2 0.8 39.8 5.2 39.8 12.2C39.8 17.6 41.8 22.4 44.4 25.6L44.4 29.6C40.6 33 36.4 34.6 31.6 35.4C24.6 36.4 19.4 39.6 18.2 46.2C17.6 50 17.6 54 17.4 58C17.2 64 17.2 70 17.4 76.6C15.6 84 13.2 93 12.2 101C10.8 103 8.8 106.6 8.8 111C8.8 115.2 11.4 118 14.6 118C17.8 118 20.4 115.2 20.4 111C20.4 108.6 20.6 107 21.8 104.6C24.2 98 26.8 89 28.2 80.4C28.6 78 28.8 76 29 74C30 68 31.2 62 32 58C32.2 57 32.6 56.4 32.8 56C33.6 58 33.6 60 33.4 62C32.8 68 33 74 34.4 78.6C33.4 82 32.8 86 32.4 90C30.6 96 29.6 104 29 112C28.4 122 29.4 134 32.2 143C32.6 146 33 148 33.1 151.4C33.2 154 32.6 156 32.4 158C31.8 168 32.6 180 34.2 191.6L34.2 195.2C31 195.4 29 197 28.6 201C28.2 204.6 30 206.2 32.6 206.2L43.6 206.2C46 206.2 47.4 204.8 47.4 202.4L47.4 199C47.4 196.4 46.4 195.6 45.2 195C46.6 182 47.6 168 46.8 157.6C46.6 155 46.4 153 46.6 151.4C46.8 148 47.4 145 47.6 142C49 134 49.6 128 50.6 123.6Z" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M46.2 22H53.8L54.4 28.4Q50 29.6 45.6 28.4Z" fill="#524C48"/><path d="M50 2.6C55.2 2.6 58.4 6.6 58.4 12.2C58.4 18.4 54.8 25 50 25C45.2 25 41.6 18.4 41.6 12.2C41.6 6.6 44.8 2.6 50 2.6Z" fill="#524C48"/><path d="M49.3 28.6Q45.6 33.4 33.5 37.6Q41 40.6 44 46.6Q46.4 54 49.3 62Z" fill="#46413D"/><path d="M49.3 28.6Q45.6 33.4 33.5 37.6Q41 40.6 44 46.6Q46.4 54 49.3 62Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="26.8" cy="45.5" rx="6.6" ry="8.6" fill="#46413D" transform="rotate(20 26.8 45.5)"/><ellipse cx="26.8" cy="45.5" rx="6.6" ry="8.6" fill="#46413D" transform="matrix(-1 0 0 1 100 0) rotate(20 26.8 45.5)"/><path d="M34.2 42.4Q39.6 44 42.4 49.4Q44.6 56.6 48.2 65.6Q49 72 48 78.4Q41 78.4 38.2 73.4Q34.2 58 34.2 42.4Z" fill="#46413D"/><path d="M34.2 42.4Q39.6 44 42.4 49.4Q44.6 56.6 48.2 65.6Q49 72 48 78.4Q41 78.4 38.2 73.4Q34.2 58 34.2 42.4Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M21 56.6Q19.2 66 19.2 72.6Q19.2 76.2 22.4 76.2Q26 76.2 27 73Q29.6 64.5 30.2 57.4Q25.6 54.2 21 56.6Z" fill="#46413D"/><path d="M21 56.6Q19.2 66 19.2 72.6Q19.2 76.2 22.4 76.2Q26 76.2 27 73Q29.6 64.5 30.2 57.4Q25.6 54.2 21 56.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M18.6 79.6Q15.4 90 14.1 100.6Q13.7 104 16.3 104.5Q19.2 105 20.2 102Q24.6 90.5 26.4 80.6Q22.4 77.6 18.6 79.6Z" fill="#46413D"/><path d="M18.6 79.6Q15.4 90 14.1 100.6Q13.7 104 16.3 104.5Q19.2 105 20.2 102Q24.6 90.5 26.4 80.6Q22.4 77.6 18.6 79.6Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="14.6" cy="111" rx="3.9" ry="5.2" fill="#524C48"/><ellipse cx="14.6" cy="111" rx="3.9" ry="5.2" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M39 81H49.3V90H36.6Q37.2 84.6 39 81Z" fill="#46413D"/><path d="M39 81H49.3V90H36.6Q37.2 84.6 39 81Z" fill="#46413D" transform="matrix(-1 0 0 1 100 0)"/><path d="M36.4 92.4H49.3V108.6Q49.3 112.6 45.2 112.6H38.4Q33.6 112.6 33.1 107.6Q32.6 97.4 36.4 92.4Z" fill="#C4A6E8"/><path d="M36.4 92.4H49.3V108.6Q49.3 112.6 45.2 112.6H38.4Q33.6 112.6 33.1 107.6Q32.6 97.4 36.4 92.4Z" fill="#C4A6E8" transform="matrix(-1 0 0 1 100 0)"/><path d="M33.4 115.4H48Q48.4 132 45.4 142.6Q43.6 146 39.6 146Q35.6 146 34.2 142Q31 128 33.4 115.4Z" fill="#9876C4"/><path d="M33.4 115.4H48Q48.4 132 45.4 142.6Q43.6 146 39.6 146Q35.6 146 34.2 142Q31 128 33.4 115.4Z" fill="#9876C4" transform="matrix(-1 0 0 1 100 0)"/><ellipse cx="39.9" cy="151.4" rx="4.9" ry="3.6" fill="#524C48"/><ellipse cx="39.9" cy="151.4" rx="4.9" ry="3.6" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/><path d="M34.8 157.6Q31.4 168 35 181Q36.6 188 37.4 190.6Q38 193.6 40 193.6Q42 193.6 42.6 190.6Q46.6 172 44.8 157.6Q40 155 34.8 157.6Z" fill="#7A60A0"/><path d="M34.8 157.6Q31.4 168 35 181Q36.6 188 37.4 190.6Q38 193.6 40 193.6Q42 193.6 42.6 190.6Q46.6 172 44.8 157.6Q40 155 34.8 157.6Z" fill="#7A60A0" transform="matrix(-1 0 0 1 100 0)"/><path d="M36 197H43.6Q45.6 197 45.6 199V202.4Q45.6 204.4 43.6 204.4H36Q34 204.4 34 202.4V199Q34 197 36 197Z" fill="#524C48"/><path d="M36 197H43.6Q45.6 197 45.6 199V202.4Q45.6 204.4 43.6 204.4H36Q34 204.4 34 202.4V199Q34 197 36 197Z" fill="#524C48" transform="matrix(-1 0 0 1 100 0)"/></svg></div></article>
+          <article class="wcard" aria-label="City Meeting, 800m, 1:51.60, New personal best"><div class="whead"><span class="wmark i-race" aria-hidden="true"><img src="assets/icons/mark-race.png" width="120" height="120" alt=""></span><div class="wname"><h3>City Meeting</h3><p class="wwords">800m</p></div></div><div class="wbody wb-race"><p class="wresult num">1:51.60</p><p class="wpb"><img src="assets/icons/records.png" width="90" height="90" alt="">New personal best</p><p class="wvenue"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13C6 13 1.5 8.7 1.5 5.5A4.5 4.5 0 0 1 10.5 5.5C10.5 8.7 6 13 6 13Z M6.8 5.5A0.8 0.8 0 1 1 5.2 5.5A0.8 0.8 0 1 1 6.8 5.5Z" fill="none" stroke="#B5A999" stroke-width="1.5" stroke-linejoin="round"/></svg>City Stadium</p></div></article>
         </div>
       </div>
     </section>
@@ -661,250 +570,108 @@
     <!-- ============ FEATURES ============ -->
     <section id="features" class="sec">
       <div class="wrap">
-        <p class="eyebrow">Features</p>
-        <h2 class="h2">Log a session quickly, with all its details.</h2>
-        <p class="lead">Type or dictate one session and StrideBuddy uses AI to prepare a workout entry. Review the details before saving. AI logging needs your consent and an internet connection. You can also enter sessions manually.</p>
+        <h2 class="h2">Everything you need to train for your event.</h2>
+        <p class="lead">Write or say what you did, and StrideBuddy uses AI to fill in the workout.</p>
 
-        <div class="g3 shots" style="margin-top:48px">
-          <article class="shotcard">
-            <h3>Choose from five types of session.</h3>
-            <div class="crop"><div class="phone"><img src="assets/screenshots/central_log.png" width="1800" height="3680" alt="The Add a session tray with Continuous, Structured, Strength, Race and Note" loading="lazy"></div></div>
-          </article>
+        <div class="g2 shots" style="margin-top:48px">
           <article class="shotcard">
             <h3>Log every rep, split and recovery.</h3>
-            <div class="crop"><div class="phone"><img src="assets/screenshots/log_structured.png" width="1800" height="3680" alt="Structured workout builder with a block of 300m and 200m reps and their recoveries" loading="lazy"></div></div>
+            <div class="crop"><div class="phone"><img src="assets/screenshots/session_track.png" width="1800" height="3680" alt="A 3x(300m + 200m) session with the time and recovery of each rep" loading="lazy"></div></div>
           </article>
           <article class="shotcard">
-            <h3>Add strength exercises with a tap.</h3>
-            <div class="crop"><div class="phone"><img src="assets/screenshots/log_strength.png" width="1800" height="3680" alt="Strength logging form with Back Squat, Barbell Hip Thrust and Medicine Ball Overhead Throw" loading="lazy"></div></div>
+            <h3>You can also log hurdle and steeple workouts.</h3>
+            <div class="crop"><div class="phone"><img src="assets/screenshots/session_hurdles.png" width="1800" height="3680" alt="A hurdle session of 6 reps over 5 hurdles at 0.91m, with the time and recovery of each rep" loading="lazy"></div></div>
           </article>
         </div>
 
-        <div class="g3 tiles" style="margin-top:16px">
-          <article class="tile">
-            <h3>Your week follows your season.</h3>
-            <div aria-hidden="true" style="margin-top:20px">
-              <div class="season" style="grid-template-columns:repeat(12, minmax(0, 1fr))">
-                <span class="w-base past"></span><span class="now"></span><span class="w-build"></span><span class="w-sharpen"></span><span class="w-sharpen"></span><span class="w-race"></span><span class="w-race"></span><span class="w-sharpen"></span><span class="w-race"></span><span class="w-rest"></span><span class="w-rest"></span><span class="w-rest"></span>
-              </div>
-              <div class="season-ends num"><span>MAY 15</span><span>SEP 15</span></div>
-            </div>
-          </article>
-          <article class="tile">
-            <h3>Your fastest reps and races are side by side.</h3>
-            <div class="times num" aria-hidden="true">
-              <div><p class="d">60m</p><p class="t">7.40</p></div>
-              <div><p class="d">200m</p><p class="t">26.80</p></div>
-              <div><p class="d">400m</p><p class="t">55.80</p></div>
-            </div>
-          </article>
-          <article class="tile">
-            <h3>Add more detail only when you want it.</h3>
-            <div class="chips" aria-hidden="true"><span class="chip">Effort</span><span class="chip">Feel</span><span class="chip">Weather</span><span class="chip">Surface</span></div>
-          </article>
+        <div class="g4" style="margin-top:16px">
+          <a class="tile tile-link" href="#coach"><h3>A training week built for your season.</h3></a>
+          <a class="tile tile-link" href="#predictions"><h3>Race times predicted from your training.</h3></a>
+          <a class="tile tile-link" href="#qualities"><h3>Your strengths and weaknesses, measured.</h3></a>
+          <a class="tile tile-link" href="#records"><h3>Your race bests and training bests together.</h3></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ PLAN ============ -->
-    <section id="plan" class="sec band">
-      <div class="wrap split rev">
-        <div>
-          <p class="eyebrow">Plan</p>
-          <h2 class="h2">Plan a session now and log it later.</h2>
-          <p class="lead">Choose a day in the Log tray, then pick the type of session.</p>
-          <div class="points" aria-label="What you can plan in StrideBuddy">
-            <div class="pt"><p>Pick today or an earlier day to log a session.</p></div>
-            <div class="pt"><p>Pick a future day, up to a year ahead, to plan one.</p></div>
-            <div class="pt"><p>On the day, the plan waits on your training page.</p></div>
-            <div class="pt"><p>A planned race goes into your race calendar.</p></div>
-          </div>
-        </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/central_plan.png" width="1800" height="3680" alt="StrideBuddy's Add a session tray, planning a workout for tomorrow" loading="lazy"></div></div>
-      </div>
-    </section>
-
-    <!-- ============ COACH ============ -->
-    <section id="coach" class="sec">
+    <!-- ============ WEEKLY PLANS ============ -->
+    <section id="coach" class="sec band">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">Plan</p>
-          <h2 class="h2">Get a training week built for your season.</h2>
-          <p class="lead">StrideBuddy builds your week from your event, your recent training, your free days and your races.</p>
+          <h2 class="h2">A personalized training week, all season long.</h2>
+          <p class="lead">StrideBuddy uses AI to build your training week. It looks at your event, your recent training and your races. Week after week, it prepares you throughout your season and for your races.</p>
           <div class="points" aria-label="How StrideBuddy builds your training week">
-            <div class="pt"><p>You see how many days are left until your next race.</p></div>
-            <div class="pt"><p>Each week has a clear focus.</p></div>
-            <div class="pt"><p>Important races change how you train.</p></div>
-            <div class="pt"><p>Saved plans work offline.</p></div>
-          </div>
-          <p class="note">StrideBuddy uses AI and follows training rules for your event. This feature is a free beta and needs an internet connection.</p>
-        </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/review.png" width="1800" height="3680" alt="Plan showing the days until the next race, this week's focus and a saved weekly training plan" loading="lazy"></div></div>
-      </div>
-    </section>
-
-    <!-- ============ PERIODIZATION ============ -->
-    <section id="periodization" class="sec band">
-      <div class="wrap split rev">
-        <div>
-          <p class="eyebrow">Modern periodization</p>
-          <h2 class="h2">Your training focus changes through the season.</h2>
-          <p class="lead">First you build a base. Then you train what your event needs. Then you get ready to race. Easier weeks are part of the plan.</p>
-        </div>
-        <div class="stage" style="padding:48px 32px">
-          <div class="season-card">
-            <p class="cap" style="font-size:11px; color:var(--ink-3)">Season status</p>
-            <p class="big num">2 days</p>
-            <p style="font-size:15px; color:var(--ink-2)">until Summer Opener</p>
-            <div class="season" role="img" aria-label="An example season from May 15 to September 15. The weeks move from base to building and sharpening, then racing, then rest.">
-              <span class="w-base past"></span><span class="w-base past"></span><span class="now"></span>
-              <span class="w-build"></span><span class="w-build"></span>
-              <span class="w-sharpen"></span><span class="w-sharpen"></span><span class="w-sharpen"></span>
-              <span class="w-race"></span><span class="w-race"></span><span class="w-sharpen"></span><span class="w-race"></span><span class="w-race"></span>
-              <span class="w-rest"></span><span class="w-rest"></span><span class="w-rest"></span><span class="w-rest"></span><span class="w-rest"></span>
-            </div>
-            <div class="season-ends num" aria-hidden="true"><span>MAY 15</span><span>SEP 15</span></div>
-            <div class="legend" aria-hidden="true">
-              <span><i class="w-base"></i>BASE</span>
-              <span><i class="w-build"></i>BUILD</span>
-              <span><i class="w-sharpen"></i>SHARPEN</span>
-              <span><i class="w-race"></i>COMPETE</span>
-            </div>
+            <div class="pt"><p>StrideBuddy splits your season into phases: base, build, sharpen and race.</p></div>
+            <div class="pt"><p>Your plan tapers your training before races, so you arrive fresh.</p></div>
+            <div class="pt"><p>Each session focuses on one physical quality, such as aerobic base, speed or lactic capacity, and explains its role in your week.</p></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ COACH SESSION ============ -->
-    <section id="coach-session" class="sec">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">Each session has a purpose</p>
-          <h2 class="h2">Every planned session explains why it is there.</h2>
-          <p class="lead">Open a session to see its reps, recoveries and tips. When the day comes, use it to start your log.</p>
-        </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/coach_session.png" width="1800" height="3680" alt="A planned session showing its reps, recoveries and the answer to why this session now" loading="lazy"></div></div>
+        <div class="stage"><div class="phone"><img src="assets/screenshots/review.png" width="1800" height="3680" alt="Plan showing the days until the next race, this week's focus and the week's sessions" loading="lazy"></div></div>
       </div>
     </section>
 
     <!-- ============ PREDICTIONS ============ -->
-    <section id="predictions" class="sec band">
+    <section id="predictions" class="sec">
       <div class="wrap split rev">
         <div>
-          <p class="eyebrow">Race predictions</p>
-          <h2 class="h2">StrideBuddy predicts your race times.</h2>
-          <p class="lead">It reads your diary and predicts your main event and related distances. An 800m runner also sees the 400m and the 1500m.</p>
-          <div class="points" aria-label="What a race prediction shows">
-            <div class="pt"><p>Each prediction shows a likely time and a range.</p></div>
-            <div class="pt"><p>A confidence level shows how sure it is.</p></div>
-            <div class="pt"><p>A chart shows the last 6 months next to your PB.</p></div>
-            <div class="pt"><p>Predictions start after you log 5 sessions.</p></div>
-          </div>
-          <p class="note">A prediction is an estimate, not a promise. Predictions use AI, are free with usage limits, and need an internet connection.</p>
+          <h2 class="h2">See how fast you could race today.</h2>
+          <p class="lead">StrideBuddy looks at the sessions you log and predicts a time for your main event and nearby distances.</p>
         </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/predictions.png" width="1800" height="3680" alt="An 800m race prediction of 1:50.0, with its range, a medium confidence level and a chart of the last 6 months" loading="lazy"></div></div>
+        <div class="stage"><div class="phone"><img src="assets/screenshots/predictions.png" width="1800" height="3680" alt="An 800m race prediction with its range, confidence level and a chart of the last 6 months" loading="lazy"></div></div>
       </div>
     </section>
 
-    <!-- ============ VOLUME ============ -->
-    <section id="volume" class="sec">
+    <!-- ============ QUALITIES ============ -->
+    <section id="qualities" class="sec band">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">Volume</p>
-          <h2 class="h2">See how much you ran each week.</h2>
-          <p class="lead">Insights adds up the distance in your diary for the last 12 weeks.</p>
-          <div class="points" aria-label="What the weekly volume chart shows">
-            <div class="pt"><p>A dashed line shows your usual week.</p></div>
-            <div class="pt"><p>There is no readiness score or training load index.</p></div>
-          </div>
+          <h2 class="h2">Know your strengths and weaknesses.</h2>
+          <p class="lead">StrideBuddy measures qualities such as top speed and endurance from your workouts. It compares them with athletes who run your event in the same time as you.</p>
         </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/volume.png" width="1800" height="3680" alt="Weekly running volume and race predictions in StrideBuddy's Insights" loading="lazy"></div></div>
+        <div class="stage"><div class="phone phone-layered">
+          <img class="screen" src="assets/screenshots/today.png" width="1206" height="2622" alt="StrideBuddy's Home page, with Your qualities showing top speed above average and aerobic endurance below average" loading="lazy">
+          <img class="bezel" src="assets/iphone-17-black-bezel.png" width="2015" height="4120" alt="" aria-hidden="true" loading="lazy">
+        </div></div>
       </div>
     </section>
 
     <!-- ============ RECORDS ============ -->
-    <section id="records" class="sec band">
+    <section id="records" class="sec">
       <div class="wrap split rev">
         <div>
-          <p class="eyebrow">Records</p>
-          <h2 class="h2">Your best reps and races are on one page.</h2>
-          <p class="lead">Records shows your personal bests and your fastest rep at each distance.</p>
-          <div class="points" aria-label="What you can see in Records">
-            <div class="pt"><p>You can add the PBs you already have.</p></div>
-            <div class="pt"><p>A faster race in your diary updates your PB.</p></div>
-            <div class="pt"><p>You can see one season or all time.</p></div>
-            <div class="pt"><p>Hurdle reps have their own records.</p></div>
-          </div>
+          <h2 class="h2">All your bests on one page.</h2>
+          <p class="lead">Records shows your race PBs and your fastest training rep at each distance.</p>
         </div>
         <div class="stage"><div class="phone"><img src="assets/screenshots/records.png" width="1800" height="3680" alt="Personal bests and training records in StrideBuddy" loading="lazy"></div></div>
       </div>
     </section>
 
-    <!-- ============ RACES ============ -->
-    <section id="races" class="sec">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">Races</p>
-          <h2 class="h2">All your upcoming races are in one calendar.</h2>
-          <p class="lead">Add a race and choose how important it is. StrideBuddy uses your races to shape your training.</p>
-          <div class="points" aria-label="What the race calendar holds">
-            <div class="pt"><p>Each race shows how many days are left.</p></div>
-            <div class="pt"><p>An A race gets a full taper, a B race gets a short taper, and you train through a C race.</p></div>
-            <div class="pt"><p>A logged race counts toward your personal bests.</p></div>
-          </div>
-        </div>
-        <div class="stage"><div class="phone"><img src="assets/screenshots/race_calendar.png" width="1800" height="3680" alt="Upcoming races in StrideBuddy's race calendar" loading="lazy"></div></div>
-      </div>
-    </section>
-
-    <!-- ============ IPHONE AND WEB ============ -->
-    <section id="web" class="sec band">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">iPhone and web</p>
-          <h2 class="h2">Use StrideBuddy on iPhone or in your browser.</h2>
-          <p class="lead">Sign in at web.stridebuddy.app with the same account to see the same diary.</p>
-          <div class="checks">
-            <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Your sessions sync between iPhone and web.</p>
-            <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>It works on any computer or phone.</p>
-            <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>There is nothing to install.</p>
-          </div>
-          <div class="btn-row" style="margin-top:32px">
-            <a class="btn btn-smoke" href="https://web.stridebuddy.app">Open the web app
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="devices" aria-hidden="true">
-          <div class="browser">
-            <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">web.stridebuddy.app</span></div>
-            <div class="body">
-              <div class="side"><span></span><span style="width:70%"></span><span style="width:60%"></span><span style="width:66%"></span></div>
-              <div class="main"><span></span><span></span><span></span></div>
-            </div>
-          </div>
-          <div class="phone phone-layered">
-            <img class="screen" src="assets/screenshots/today.png" width="1206" height="2622" alt="" loading="lazy">
-            <img class="bezel" src="assets/iphone-17-black-bezel.png" width="2015" height="4120" alt="" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ FINAL CTA ============ -->
     <section id="download" class="final">
       <div class="wrap">
         <div class="final-card">
           <img src="assets/stridebuddy_icon.png" width="1024" height="1024" alt="" loading="lazy">
-          <h2 class="h2">Keep your track training in one diary.</h2>
-          <p>Download StrideBuddy for iPhone, or use it in your browser.</p>
+          <h2 class="h2">Keep all your track training in one place.</h2>
+          <p>Download StrideBuddy for iPhone, or join the Android test.</p>
           <div class="btn-row">
-            <a class="btn btn-red" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Download on the App Store</a>
-            <a class="btn btn-on-dark" href="https://web.stridebuddy.app">Open the web app</a>
+            <a class="btn btn-store" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8"><span class="disc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.36 1.93-3.5 2.02-3.55-1.1-1.61-2.82-1.83-3.43-1.86-1.46-.15-2.85.86-3.59.86-.74 0-1.88-.84-3.09-.82-1.59.02-3.06.93-3.88 2.35-1.65 2.87-.42 7.12 1.19 9.45.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.07-.77 1.43 0 1.84.77 3.09.75 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.27-2.6 1.29-2.67-.03-.01-2.48-.95-2.5-3.8zM14.02 5.66c.65-.79 1.09-1.89.97-2.99-.94.04-2.08.63-2.75 1.42-.6.7-1.13 1.82-.99 2.89 1.05.08 2.12-.53 2.77-1.32z"/></svg></span>Download on iOS</a>
+            <button class="btn btn-store" type="button" popovertarget="android"><span class="disc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zM16.9 13.3l-2.3-2.2 2.3-2.2 3.3 1.9c.8.5.8 1.2 0 1.6l-3.3 1.9zM5.9 2.3l9.6 7.6-2.1 2-7.5-9.6zM5.9 21.7l7.5-9.6 2.1 2-9.6 7.6z"/></svg></span>Download on Android</button>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ============ ANDROID SHEET ============ -->
+    <div id="android" class="sheet" popover aria-labelledby="android-title">
+      <h2 id="android-title">StrideBuddy for Android</h2>
+      <p class="intro">The Android app is in testing. You can join the test in two steps.</p>
+      <ol>
+        <li><div><p>Join the StrideBuddy testers group with your Google account.</p><a class="btn btn-red btn-small" href="https://groups.google.com/g/stridebuddy-android-testers">Join the group</a></div></li>
+        <li><div><p>Open the test page in Chrome and tap Become a tester. Then download StrideBuddy from Google Play.</p><a class="btn btn-red btn-small" href="https://play.google.com/apps/testing/app.stridebuddy">Open the test page</a></div></li>
+      </ol>
+      <p class="note">Use the same Google account for both steps.</p>
+      <button class="btn btn-smoke close" type="button" popovertarget="android" popovertargetaction="hide">Close</button>
+    </div>
 
   </main>
 
@@ -912,16 +679,9 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <a class="brand" href="#top" aria-label="StrideBuddy home">
-        <img class="lockup-light" src="assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
-        <img class="lockup-dark" src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+        <img src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
       </a>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#features">Features</a>
-        <a href="#coach">Plan</a>
-        <a href="#predictions">Predictions</a>
-        <a href="#records">Records</a>
-        <a href="#races">Races</a>
-        <a href="https://web.stridebuddy.app">Web app</a>
         <a href="tools">Track tools</a>
         <a href="faq">FAQ</a>
         <a href="support">Support</a>
@@ -929,13 +689,7 @@
         <a href="privacy">Privacy</a>
         <a href="/health-data">Consumer health data privacy policy</a>
       </nav>
-      <nav class="lang-links" aria-label="Language">
-            <a href="/" hreflang="en" lang="en" data-campaign-carry aria-current="page">English</a>
-            <a href="/it" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
-            <a href="/es" hreflang="es" lang="es" data-campaign-carry>Español</a>
-            <a href="/fr" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-      </nav>
-      <p class="copyright">© 2026 StrideBuddy. Track and field training, kept in one diary.</p>
+      <p class="copyright">© 2026 StrideBuddy. Track and field training, all in one place.</p>
     </div>
   </footer>
 

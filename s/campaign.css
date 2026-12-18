@@ -21,8 +21,8 @@
   --accent-hover: #C9200F;
   --button-on-accent: #FFFFFF;
   --r-ctrl: 999px;
-  --red-lip: #A8231C;
-  --shadow-accent: 0 5px 0 var(--red-lip), 0 10px 22px rgba(219,36,18,.22);
+  --red-lip: #8C1A10;
+  --shadow-accent: none;
 }
 
 .lede { font-size:18px; max-width:30em; }
@@ -39,13 +39,12 @@
   font-weight:700;
   line-height:1.2;
   box-shadow:var(--shadow-accent);
-  transition:transform .32s cubic-bezier(.34,1.32,.64,1), box-shadow .32s cubic-bezier(.34,1.32,.64,1), background .2s ease;
+  transition:filter .2s ease, background .2s ease;
 }
 .cta:hover { background:var(--accent-hover); text-decoration:none; }
-.cta:active { transform:translateY(4px); box-shadow:0 1px 0 var(--red-lip); transition:transform .08s ease-out, box-shadow .08s ease-out; }
-@media (prefers-color-scheme:dark) { :root { --red-lip:#8C1A10; } }
+.cta:active { filter:brightness(.9); }
 
 @media (prefers-reduced-motion: reduce) {
   .cta { transition:none; }
-  .cta:active { transform:none; }
+  .cta:active { filter:brightness(.9); }
 }

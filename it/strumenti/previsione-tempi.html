@@ -21,8 +21,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
   <link rel="stylesheet" href="/tools/tools.css">
   <!-- Dati strutturati inerti. Il testo delle domande deve coincidere parola per parola con le risposte visibili. -->
@@ -58,7 +57,7 @@
           {
             "@type": "Question",
             "name": "StrideBuddy prevede i tempi di gara in questo modo?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Questa pagina usa una formula. L’app StrideBuddy usa l’IA per leggere il tuo diario di allenamento e prevedere i tuoi tempi di gara. Ogni previsione mostra il tempo più probabile, un intervallo intorno e un livello di affidabilità." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Questa pagina usa una formula. L’app StrideBuddy usa l’IA per analizzare i tuoi allenamenti e prevedere i tuoi tempi di gara. Ogni previsione mostra il tempo più probabile, un intervallo intorno e un livello di affidabilità." }
           }
         ]
       }
@@ -70,8 +69,7 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="/it" aria-label="StrideBuddy, home">
-        <img class="lockup-light" src="/assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276">
-        <img class="lockup-dark" src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
       </a>
       <div class="nav-actions">
         <a class="nav-link hide-sm" href="/it/strumenti">Tutti gli strumenti</a>
@@ -176,7 +174,7 @@
       <p>Con due primati, lo strumento calcola l’esponente che va bene per entrambi:</p>
       <div class="formula">k = ln(T2 ÷ T1) ÷ ln(D2 ÷ D1)</div>
       <p>Poi usa quell’esponente per tutte le altre gare. I tuoi due primati restano esattamente come li hai inseriti.</p>
-      <p>Questa pagina usa una formula. Non è la previsione di gara dell’app StrideBuddy, che legge il tuo diario di allenamento.</p>
+      <p>Questa pagina usa una formula. Non è la previsione di gara dell’app StrideBuddy, che analizza i tuoi allenamenti.</p>
 
       <h2>Esempio</h2>
       <p>Un atleta ha 4:10.00 di primato sui 1500 m. Per i 5000 m la formula dà 250 s × (5000 ÷ 1500)<sup>1,06</sup> = 895,8 s, cioè 14:55.8. Sono 71.7 s ai 400 m, contro i 66.7 s ai 400 m dei 1500 m.</p>
@@ -210,7 +208,7 @@
       </details>
       <details>
         <summary>StrideBuddy prevede i tempi di gara in questo modo?</summary>
-        <p>No. Questa pagina usa una formula. L’app StrideBuddy usa l’IA per leggere il tuo diario di allenamento e prevedere i tuoi tempi di gara. Ogni previsione mostra il tempo più probabile, un intervallo intorno e un livello di affidabilità.</p>
+        <p>No. Questa pagina usa una formula. L’app StrideBuddy usa l’IA per analizzare i tuoi allenamenti e prevedere i tuoi tempi di gara. Ogni previsione mostra il tempo più probabile, un intervallo intorno e un livello di affidabilità.</p>
       </details>
     </section>
 
@@ -218,10 +216,9 @@
       <img src="/assets/stridebuddy_icon.png" width="1024" height="1024" alt="" loading="lazy">
       <div>
         <h2>Previsioni di gara dai tuoi allenamenti.</h2>
-        <p>StrideBuddy è un diario di allenamento per chi corre in pista. Usa l’IA per leggere il tuo diario e prevedere i tuoi tempi di gara, con il tempo più probabile, un intervallo intorno e un livello di affidabilità.</p>
+        <p>StrideBuddy è un’app di allenamento per chi corre in pista. Usa l’IA per analizzare i tuoi allenamenti e prevedere i tuoi tempi di gara, con il tempo più probabile, un intervallo intorno e un livello di affidabilità.</p>
         <div class="btn-row">
           <a class="btn btn-red" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Scarica su App Store</a>
-          <a class="btn btn-on-dark" href="https://web.stridebuddy.app">Apri l’app web</a>
         </div>
       </div>
     </section>
@@ -239,25 +236,17 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <a class="brand" href="/it" aria-label="StrideBuddy, home">
-        <img class="lockup-light" src="/assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
-        <img class="lockup-dark" src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
       </a>
       <nav class="footer-links" aria-label="Navigazione a piè di pagina">
         <a href="/it">Home</a>
         <a href="/it/strumenti">Strumenti</a>
-        <a href="https://web.stridebuddy.app">App web</a>
         <a href="/it/faq">FAQ</a>
         <a href="/it/support">Supporto</a>
         <a href="/it/terms">Termini</a>
         <a href="/it/privacy">Privacy</a>
       </nav>
-      <nav class="lang-links" aria-label="Lingua">
-            <a href="/tools/race-predictor" hreflang="en" lang="en" data-campaign-carry>English</a>
-            <a href="/it/strumenti/previsione-tempi" hreflang="it" lang="it" data-campaign-carry aria-current="page">Italiano</a>
-            <a href="/es/tools/race-predictor" hreflang="es" lang="es" data-campaign-carry>Español</a>
-            <a href="/fr/tools/race-predictor" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-      </nav>
-      <p class="copyright">© 2026 StrideBuddy. L’allenamento di atletica, in un solo diario.</p>
+      <p class="copyright">© 2026 StrideBuddy. L’allenamento di atletica, tutto in un unico posto.</p>
     </div>
   </footer>
 

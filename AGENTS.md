@@ -124,6 +124,7 @@ Use *allenamento* or *sessione* for an individual workout in Italian copy. Apply
 - Minimize semantic duplication with CSS custom properties and shared styles when every consumer represents the same visual concept and should change together.
 - Preserve separate values when identical numbers represent unrelated concepts that should evolve independently.
 - Keep the StrideBuddy paper, ink, red accent, card, typography, and numerical treatments aligned with the app. Do not introduce a separate web visual language.
+- **The site is dark only** (Andrea, 2026-12-18), like the app since 2026-12-15. There is one palette, the dark one; do not add a light appearance or `prefers-color-scheme` rules back.
 - Preserve the existing screenshot filenames, aspect ratios, device treatment, and page references when replacing images.
 
 ## Images: always downsize and compress with pngquant
@@ -140,6 +141,6 @@ Every image the page loads must be downsized and then compressed with `pngquant`
 ## Verification
 
 - Serve the site locally with `python3 serve.py 8000` when visual verification is needed. **Not `python3 -m http.server`** — production strips the `.html` extension and the internal links match production, so the plain server 404s on all of them and the site looks broken when it is not.
-- Check every changed page at narrow and wide widths, in light and dark appearance, with keyboard navigation, and with all local links and asset paths working.
+- Check every changed page at narrow and wide widths, with keyboard navigation, and with all local links and asset paths working.
 - Treat changes to `terms.html`, `privacy.html`, and support information as user-visible legal or policy changes rather than routine cleanup.
 - Do not commit `.DS_Store`, cache files, local server output, or other generated artifacts.

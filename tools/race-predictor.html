@@ -20,8 +20,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
   <link rel="stylesheet" href="/tools/tools.css">
   <!-- Inert structured data. The FAQ text must match the visible answers word for word. -->
@@ -57,7 +56,7 @@
           {
             "@type": "Question",
             "name": "Is this how StrideBuddy predicts race times?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. This page uses one formula. The StrideBuddy app uses AI to read your training diary and predict your race times. Each prediction shows the most likely time, a range around it and a confidence level." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. This page uses one formula. The StrideBuddy app uses AI to look at the sessions you log and predict your race times. Each prediction shows the most likely time, a range around it and a confidence level." }
           }
         ]
       }
@@ -69,8 +68,7 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="/" aria-label="StrideBuddy home">
-        <img class="lockup-light" src="/assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276">
-        <img class="lockup-dark" src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
       </a>
       <div class="nav-actions">
         <a class="nav-link hide-sm" href="/tools">All tools</a>
@@ -175,7 +173,7 @@
       <p>In two PBs mode, the predictor works out the exponent that fits both of your PBs:</p>
       <div class="formula">k = ln(T2 ÷ T1) ÷ ln(D2 ÷ D1)</div>
       <p>It then uses that exponent for every other event. Your two PBs stay exactly as you entered them.</p>
-      <p>This page uses one formula. It is not the race prediction in the StrideBuddy app, which reads your training diary.</p>
+      <p>This page uses one formula. It is not the race prediction in the StrideBuddy app, which looks at the sessions you log.</p>
 
       <h2>Worked example</h2>
       <p>A runner has a 1500 m PB of 4:10.00. For 5000 m the formula gives 250 s × (5000 ÷ 1500)<sup>1.06</sup> = 895.8 s, which is 14:55.8. That is 71.7 s per 400 m, against 66.7 s per 400 m in the 1500 m.</p>
@@ -209,7 +207,7 @@
       </details>
       <details>
         <summary>Is this how StrideBuddy predicts race times?</summary>
-        <p>No. This page uses one formula. The StrideBuddy app uses AI to read your training diary and predict your race times. Each prediction shows the most likely time, a range around it and a confidence level.</p>
+        <p>No. This page uses one formula. The StrideBuddy app uses AI to look at the sessions you log and predict your race times. Each prediction shows the most likely time, a range around it and a confidence level.</p>
       </details>
     </section>
 
@@ -217,10 +215,9 @@
       <img src="/assets/stridebuddy_icon.png" width="1024" height="1024" alt="" loading="lazy">
       <div>
         <h2>Race predictions from your training.</h2>
-        <p>StrideBuddy is a training diary for track athletes. It uses AI to read your diary and predict your race times, with the most likely time, a range around it and a confidence level.</p>
+        <p>StrideBuddy is a training app for track athletes. It uses AI to look at the sessions you log and predict your race times, with the most likely time, a range around it and a confidence level.</p>
         <div class="btn-row">
           <a class="btn btn-red" href="https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&amp;ct=website&amp;mt=8">Download on the App Store</a>
-          <a class="btn btn-on-dark" href="https://web.stridebuddy.app">Open the web app</a>
         </div>
       </div>
     </section>
@@ -238,25 +235,17 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <a class="brand" href="/" aria-label="StrideBuddy home">
-        <img class="lockup-light" src="/assets/stridebuddy_lockup.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
-        <img class="lockup-dark" src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
       </a>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/tools">Track tools</a>
-        <a href="https://web.stridebuddy.app">Web app</a>
         <a href="/faq">FAQ</a>
         <a href="/support">Support</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
       </nav>
-      <nav class="lang-links" aria-label="Language">
-            <a href="/tools/race-predictor" hreflang="en" lang="en" data-campaign-carry aria-current="page">English</a>
-            <a href="/it/strumenti/previsione-tempi" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
-            <a href="/es/tools/race-predictor" hreflang="es" lang="es" data-campaign-carry>Español</a>
-            <a href="/fr/tools/race-predictor" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-      </nav>
-      <p class="copyright">© 2026 StrideBuddy. Track and field training, kept in one diary.</p>
+      <p class="copyright">© 2026 StrideBuddy. Track and field training, all in one place.</p>
     </div>
   </footer>
 
