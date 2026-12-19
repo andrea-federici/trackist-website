@@ -269,9 +269,6 @@
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
     .brand img { height: 28px; width: auto; }
-    .navlinks { display: flex; gap: 2px; }
-    .navlinks a { padding: 8px 16px; border-radius: 13px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
-    .navlinks a:hover { color: var(--ink); background: var(--card-2); }
     .nav-actions { display: flex; align-items: center; gap: 6px; }
     /* Language menu: a globe that opens the list of languages. */
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -465,7 +462,6 @@
     }
     @media (max-width: 980px) {
       .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .navlinks { display: none; }
       .g3, .g2, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
       .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { gap: 40px; }
@@ -504,13 +500,6 @@
       <a class="brand" href="#top" aria-label="StrideBuddy home">
         <img src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
       </a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#coach">Weekly plans</a>
-        <a href="#predictions">Predictions</a>
-        <a href="#qualities">Qualities</a>
-        <a href="#records">Records</a>
-      </nav>
       <div class="nav-actions">
         <details class="lang-menu">
           <summary title="Language"><span class="sr-only">Language</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
