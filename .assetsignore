@@ -10,10 +10,11 @@
 node_modules
 .DS_Store
 
-# The wrangler config the build writes on each deploy
+# The Worker: its config, and its code, which Wrangler bundles instead of publishing
 wrangler.json
 wrangler.jsonc
 wrangler.toml
+worker
 
 # Docs and dev scripts (README.md, AGENTS.md, CLAUDE.md, serve.py, indexnow.py)
 *.md

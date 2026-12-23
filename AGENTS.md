@@ -13,6 +13,7 @@ Read [the legal writing guide](LEGAL_WRITING.md) before drafting or editing eith
 ## Product and Architecture
 
 - Keep the website dependency-free and static: plain HTML and CSS with no build step, client framework, analytics, or tracking unless the user explicitly changes that product direction. **Three exceptions are deliberate: the campaign-attribution script described below, which is load-bearing; the first-party calculator scripts on the Track tools pages (`tools/*.js`); and the few lines that close the header's language menu on an outside click or Escape. None of them makes a request or stores anything.** The rule is about tracking, third-party requests and dependencies, not about JavaScript as such; judge a proposed script by whether it does any of those, and never delete this one as dependency-free cleanup.
+- **One page is drawn by server code: `/session/<code>`, in `worker/`** (added 2026-12-23, `README.md § Session links`). It reads a session that an athlete sent as a link, on the server, so the visitor's browser still makes no request to anyone else. It sets no cookie, runs no script in the browser and logs nothing. Keep it that way, and do not move other pages into the Worker.
 - Preserve public behavior, responsive layout, dark mode, accessibility, metadata, URLs, legal meaning, and product claims during architecture-only cleanup.
 - Keep the canonical public domain and support contact as `stridebuddy.app` and `support@stridebuddy.app`.
 - **Every file in this folder is published unless `.assetsignore` excludes it.** The deploy serves the whole repository folder. When you add a file that is only for the repository (notes, scripts, tool config), add it to `.assetsignore` in the same commit. Never add anything the site needs to it: pages, `assets/`, `robots.txt`, `llms.txt`, `sitemap.xml`, `BingSiteAuth.xml` or the IndexNow key file.
@@ -23,7 +24,7 @@ Read [the legal writing guide](LEGAL_WRITING.md) before drafting or editing eith
 Every App Store install is traced back to the channel that produced it through Apple's
 campaign token (`ct`), read in App Store Connect → Analytics → Acquisition → Campaigns.
 There is no web analytics behind this and there must not be: the token on the outbound
-link is the entire mechanism. Four things carry it, and each is live and referenced from
+link is the entire mechanism. Five things carry it, and each is live and referenced from
 somewhere outside this repository. **Deleting any of them silently stops a channel being
 measurable — nothing fails, no test breaks, and the installs quietly report as `website`.**
 
@@ -32,6 +33,7 @@ measurable — nothing fails, no test breaks, and the installs quietly report as
 | The inline script at the bottom of `index.html` and its copy in `it.html` | Reads `?c=<campaign>` and rewrites `ct` on every App Store link on the page. **The Instagram profile's "Explore StrideBuddy" link is `https://stridebuddy.app/?c=instagram` and depends entirely on it.** Delete the script and that traffic reports as `website` |
 | `s/community/index.html` | The `/s/community` landing page, and the only thing carrying `ct=community`. **It is the link posted in forums, on Reddit, in Discord and in club spaces**, where a bare App Store link is a dead end for desktop readers and reads as spam. Delete it and every link already posted 404s while that campaign reports nothing |
 | `s/campaign.css` | Styles the call to action on `/s/community`. **One consumer is not a reason to inline or remove it.** Deleting it is the quietest failure here: the page still returns 200 and still carries its token, so attribution keeps working while the page renders unstyled at the end of every community link |
+| `worker/page.js` | Draws the page behind every session link and carries `ct=session`. Its inbound links are in chats, so nothing in this repository links to it |
 | The `pt` and `ct` parameters on every `apps.apple.com` link | `pt=128627634` is the provider token; `ct` is the campaign. A link missing them is an invisible install |
 
 Rules when touching any of it:

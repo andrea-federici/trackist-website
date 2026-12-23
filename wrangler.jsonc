@@ -1,0 +1,21 @@
+{
+  // The Worker that serves stridebuddy.app. A push to main deploys it with `npx wrangler deploy`.
+  // Until 2026-12-23 the build wrote this file; it is kept here since the Worker has code.
+  "name": "trackist-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Every other address is a file and never waits for the code.
+    "run_worker_first": ["/session/*"]
+  },
+  "vars": {
+    // The Production Backend, the address that is already in the iOS app.
+    "BACKEND_ORIGIN": "https://running-app-backend-ts3h.onrender.com"
+  },
+  // A variable set in the Cloudflare dashboard survives a deploy.
+  "keep_vars": true,
+  // No request logs: an address holds a link's code.
+  "observability": { "enabled": false }
+}

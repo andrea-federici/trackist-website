@@ -24,9 +24,12 @@ no dependencies, no tracking) styled with the app's **StrideBuddy Design System*
 | `legal.css` | Shared paper/ink layout and typography for support, legal, and campaign pages. |
 | `s/community/index.html` | Campaign landing page for community links (`/s/community`). Carries `noindex, follow`. |
 | `invite.html` | The page behind every Friends invite link, `/invite/<code>` (`FRIENDS-001`), for a visitor without the app. Shows one block in the visitor's language with the App Store link. Carries `noindex, follow`, names no inviter and never looks the code up. |
+| `worker/` | The site's one piece of server code: the page behind a session link, `/session/<code>`. See § Session links. Not published as files (see `.assetsignore`). |
+| `wrangler.jsonc` | The config of the Cloudflare Worker `trackist-website`, which a push to `main` deploys. |
+| `s/session.css` | Styles for the session page. No HTML file names it; `worker/page.js` does. |
 | `_redirects` | Serves `invite.html` for every `/invite/*` path, so the code stays in the address. |
 | `_headers` | Serves `.well-known/apple-app-site-association` as JSON. |
-| `.well-known/apple-app-site-association` | Universal links: tells iOS that `/invite/*` opens StrideBuddy (production and development app IDs). The app needs the Associated Domains capability for it to work. |
+| `.well-known/apple-app-site-association` | Universal links: tells iOS that `/invite/*` and `/session/*` open StrideBuddy (production and development app IDs). The app needs the Associated Domains capability for it to work. |
 | `s/campaign.css` | App Store call-to-action styles for the campaign pages. |
 | `tools.html` | The Track tools hub (`/tools`): a card for every tool, grouped by use. |
 | `it/strumenti.html` | The Italian hub (`/it/strumenti`). Same cards, Italian pages. |
@@ -42,7 +45,7 @@ no dependencies, no tracking) styled with the app's **StrideBuddy Design System*
 | `indexnow.py` | Sends changed URLs to IndexNow. Run it by hand after a push that adds or changes pages. Not deployed (see `.assetsignore`). |
 | `llms.txt` | Plain-text summary for AI assistants ([llmstxt.org](https://llmstxt.org) format). ASCII only. Keep its facts in step with the homepage and FAQ. |
 | `sitemap.xml` | Every indexable URL, with `hreflang` alternates for `/` and `/it`, `/privacy` and `/it/privacy`, `/terms` and `/it/terms`, and each `/tools` page and its `/it/strumenti` page. Must agree with the `rel="canonical"` tags. |
-| `.assetsignore` | Files the deploy must not publish: `.git`, `.claude`, the build's `wrangler.jsonc`, every `*.md`, every `*.py` and the `*_raw.png` screenshot sources. Same syntax as `.gitignore`. |
+| `.assetsignore` | Files the deploy must not publish: `.git`, `.claude`, `wrangler.jsonc`, the `worker/` code, every `*.md`, every `*.py` and the `*_raw.png` screenshot sources. Same syntax as `.gitignore`. |
 | `assets/` | Brand logos and screenshots. |
 | `assets/og-image.png` | 1200×630 share card: `og:image` and `twitter:image` on every English page. See § Share image. |
 | `assets/og-image-it.png` | The Italian share card, on `/it`, `/it/faq`, `/it/support`, `/it/terms`, `/it/privacy` and `/it/strumenti`. |
@@ -119,16 +122,18 @@ the page was deleted rather than left unused. Add another `/s/` page only if a
 channel wants a landing page of its own; a channel that just needs the homepage
 only needs a `?c=` value.
 
-### The three App Store campaign links
+### The four App Store campaign links
 
 ```
 instagram  https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&ct=instagram&mt=8
 community  https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&ct=community&mt=8
 website    https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&ct=website&mt=8
+session    https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&ct=session&mt=8
 ```
 
 The `website` link is the one on every App Store button in `index.html` and `it.html`. The other two
-are in their landing pages' call to action.
+are in their landing pages' call to action. `session` is on the page behind a session link
+(`worker/page.js`), so the installs that a sent session brings can be counted apart.
 
 Use the generated link verbatim when adding a channel — note the
 `/app/apple-store/` path, which differs from the plain `/app/` product URL.
@@ -141,6 +146,38 @@ language menu with a few lines of script. All of it is first-party, none of it m
 request or records anything, and all of it is deliberate. Judge a proposed
 script by whether it tracks, fetches, or adds a dependency, not by whether it
 is JavaScript.
+
+## Session links
+
+Added 2026-12-23. An athlete sends a session from the app as `https://stridebuddy.app/session/<code>`.
+With StrideBuddy installed the link opens the app, through the association file. Everyone else
+sees a page with the session's reps, distances and rest, or its exercises and sets.
+
+This page is the only one that is not a file. `worker/index.js` draws it:
+
+- It reads the session from the Backend (`GET /v2/friends/session-links/{code}`) on the server.
+  The visitor's browser makes no request except to stridebuddy.app, and nothing about the
+  visitor reaches the Backend. The page has no script and no cookie.
+- It is never cached, so a session that its sender deletes stops showing at once. The page then
+  says that the session is no longer available, with status 404. When the Backend does not
+  answer, the page says so with status 503.
+- The language follows `Accept-Language`: English, Italian, Spanish or French.
+- It carries `noindex, follow` and stays out of `sitemap.xml`.
+- It shows only what the Backend sends, which is the structure: no date, time, pace, weight or
+  note. The names and the rows follow the app's own rules; `worker/session.js` names the Swift
+  files they come from. Change them together.
+- `worker/exercise-names.js` is a copy of the Spanish and French names in
+  `iOS/StrideBuddy/ExerciseNames.xcstrings`. Copy them again when that file changes.
+
+`run_worker_first` in `wrangler.jsonc` sends only `/session/*` to the code first. Every other
+address is a static file, as before.
+
+```sh
+node --test worker/tests/*.test.mjs                                      # the tests, no install
+npx wrangler dev --var BACKEND_ORIGIN:http://localhost:8000              # the whole site, with the page
+```
+
+`serve.py` does not run the Worker, so `/session/<code>` is a 404 there.
 
 ## Search indexing
 
