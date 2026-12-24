@@ -37,22 +37,26 @@
   <link rel="stylesheet" href="legal.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap"><a href="/" aria-label="StrideBuddy home"><img src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a></div>
+  <header class="topbar has-menu">
+    <div class="wrap">
+      <a href="/" aria-label="StrideBuddy home"><img src="assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a>
+      <details class="lang-menu">
+        <summary title="Language"><span class="sr-only">Language</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
+        <div class="lang-list">
+          <a href="/privacy" hreflang="en" lang="en" data-campaign-carry aria-current="page">English</a>
+          <a href="/it/privacy" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
+          <a href="/es/privacy" hreflang="es" lang="es" data-campaign-carry>Español</a>
+          <a href="/fr/privacy" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
+        </div>
+      </details>
+    </div>
   </header>
   <main>
     <div class="wrap">
-      <nav class="locale-nav" aria-label="Language">
-        <a href="/privacy" hreflang="en" lang="en" data-campaign-carry aria-current="page">English</a>
-        <a href="/it/privacy" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
-        <a href="/es/privacy" hreflang="es" lang="es" data-campaign-carry>Español</a>
-        <a href="/fr/privacy" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-      </nav>
-      <p class="eyebrow">Privacy</p>
       <h1>Privacy policy</h1>
-      <p class="muted">Last updated: December 19, 2026</p>
+      <p class="muted">Last updated: December 24, 2026</p>
 
-      <p>This privacy policy applies to the StrideBuddy iPhone and Android apps, the web app at web.stridebuddy.app and this website. The policy explains what personal data StrideBuddy uses, why we use it, who receives it and what you can control. Our <a href="/terms">terms of use</a> set out the rules for using StrideBuddy, and we recommend that you read them together with this policy.</p>
+      <p>This privacy policy applies to the StrideBuddy iPhone and Android apps, the web app at web.stridebuddy.app and this website. Our <a href="/terms">terms of use</a> set out the rules for using StrideBuddy.</p>
       <p>Andrea Federici, an independent developer based in Norway, runs StrideBuddy and is responsible for your personal data. In this policy, “we” means Andrea Federici. You can contact us by email at <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a> or by post at Nygårdvegen 2, 9019 Tromsø, Norway.</p>
       <p>These are the most important points:</p>
       <ul>
@@ -63,38 +67,36 @@
       </ul>
 
       <h2>1. Your account and training data</h2>
-      <p>You need an account to use StrideBuddy, and you sign in with your Apple or Google account. Firebase Authentication, a Google service, manages the sign-in. When you sign in, StrideBuddy receives your email address. StrideBuddy also receives your name if you choose to share it. Firebase also provides the identifiers that keep you signed in.</p>
-      <p>StrideBuddy stores what you add to the app, such as your athlete profile, the workouts and races you log, your personal bests, your notes and your plans. Your athlete profile includes your birth year and your competition category. StrideBuddy also stores your settings, the terms you accepted and the list of devices that use your account.</p>
-      <p>The iPhone app, the Android app and the web app keep a copy of your training data on your device so that they can work offline. When you sign out, the app removes this copy from your device.</p>
+      <p>You need an account to use StrideBuddy, and you sign in with your Apple or Google account. Firebase Authentication, a Google service, manages the sign-in. When you sign in, StrideBuddy receives the name and email address that Apple or Google shares with us. Firebase also provides the identifiers that keep you signed in.</p>
+      <p>We store the data you add to StrideBuddy, such as your athlete profile, the workouts and races you log, your personal bests, your notes and your plans. StrideBuddy also stores your settings, the terms you accepted and the list of devices that use your account.</p>
       <p>If you buy StrideBuddy Pro, Apple’s App Store or Google Play handles the payment, and we never receive your card or bank details. Apple or Google tells our server about your subscription, such as your plan, when it started, when it renews or ends, and any refund. We link this information to your account so that Pro works on every device where you sign in.</p>
 
       <h2 id="friends">2. Friends</h2>
       <h3>Finding people</h3>
       <p>Your profile is private. Other athletes see your name, profile photo and main event only when you send them a follow request, share your invite link or code with them, or appear among the followers or followed athletes of someone they follow. Nobody can search for you by name until you turn on “Find me by name”. While it is on, other athletes can find you in search and StrideBuddy may suggest you to people connected to your followers.</p>
       <h3>Sharing your training</h3>
-      <p>When you accept a follow request, that athlete can see completed sessions you logged before you accepted and those you log afterwards. Followers can see session dates, workout and race names, reps, splits, distances, weights and results. They can also see your personal bests, upcoming race details such as meet names and dates, and your lists of followers and people you follow. Friends leaves out the separate fields for notes, effort, feeling, venue and time of day, as well as your Plan. A name you give a session or meet can itself reveal where you train or something about your health.</p>
-      <p>When you comment on a session, its owner and their approved followers can see your name and read your comment, even if they do not follow you. When you cheer, your name may appear beside the session. Removing a follower ends their access through that follow. Unfollowing someone leaves earlier comments and cheers in place. You can delete your own comment while you still have access to the session. If you have lost access, you can ask us to remove it.</p>
-      <p>When you invite a training partner, that person can see the details of the session you selected, even before they accept and even if they do not follow you. If you link two sessions from the same day, each of you can open the other’s session. Your partner can use the workout name and structure to start their own entry. Ending the link or blocking the other athlete leaves each person’s saved entry in their own account.</p>
-      <p>StrideBuddy receives information about you from other athletes when they follow you, invite you, interact with your sessions or report a concern. You can block an athlete in Friends. Blocking ends follows and training-partner links between you. StrideBuddy also removes the cheers and comments you left on each other’s sessions.</p>
+      <p>When you accept a follow request, that athlete can see your completed sessions, including those you logged before you accepted. The athlete can see details such as the date, name, distances, weights and results of each session. The athlete can also see your personal bests, your upcoming races and your lists of followers and people you follow. You can hide a session or its results from your followers. When you remove a follower, this access ends.</p>
+      <p>When you comment on a session, its owner and their approved followers can see your name and read your comment, even if they do not follow you. When you cheer, your name may appear beside the session. You can delete your own comment while you still have access to the session. If you have lost access, you can ask us to remove it.</p>
+      <p>When you invite a training partner, that person can see the details of the session you selected, even before they accept and even if they do not follow you. If you link two sessions from the same day, each of you can open the other’s session.</p>
+      <p>StrideBuddy receives information about you from other athletes when they follow you, invite you, interact with your sessions or report a concern. When you block an athlete, all follows and training-partner links between you end, and StrideBuddy removes the cheers and comments you left on each other’s sessions.</p>
       <h3>Notifications and reports</h3>
-      <p>If you allow notifications on your iPhone, StrideBuddy stores a device identifier from Apple. When StrideBuddy sends an alert, Apple receives the type of activity, the athlete’s first name and identifiers that let the alert open in the right place. The alert can show the first name and activity on your lock screen. The alert does not contain the text of a comment. You can turn off alerts in your iPhone notification settings. Clearing the list in Friends hides notifications from that list. The underlying activity stays on the server.</p>
-      <p>If you report an athlete or a comment, StrideBuddy records who sent the report, whom it concerns, your reason and whether you also blocked the athlete. The email we receive includes the reported athlete’s Friends name and profile identifier. If you report a profile, the email includes the profile photo if the athlete has one. If you report a comment, the email includes the comment and the session date. The email omits your identity as the reporter, and Friends does not show the reported athlete who sent the report.</p>
+      <p>If you allow notifications on your iPhone, StrideBuddy stores a device identifier from Apple. Apple delivers each notification and receives its content, such as the type of activity and the athlete’s first name. You can turn off notifications in your iPhone settings.</p>
+      <p>If you report an athlete or a comment, StrideBuddy stores the report, including who sent it, whom it concerns and your reason. We also receive the report by email, with information such as the reported athlete’s name and the comment or profile photo that the report concerns. StrideBuddy does not tell the reported athlete who sent the report.</p>
 
       <h2>3. AI features</h2>
-      <p>StrideBuddy uses AI to suggest a training week, to change a week, to estimate your performance and to log a workout from text, a photo or a recording. When you create an account, StrideBuddy asks whether you want to turn AI on. You can change this choice in Settings at any time, and every other feature stays available when AI is off. For each feature, StrideBuddy sends the AI provider only the information that the feature needs:</p>
+      <p>StrideBuddy uses AI for four things: to suggest a training week, to change a suggested week when you ask, for example when you cannot train on a given day, to estimate your race times and your qualities, and to log a workout from text you type, a photo or a voice recording. When you create an account, StrideBuddy asks whether you want to turn AI on. You can change this choice in Settings at any time. StrideBuddy uses two AI providers, OpenAI and Google Gemini. We choose the provider for each request based on factors such as availability, quality and cost. We use the paid versions of both services, and under their terms neither OpenAI nor Google uses the information StrideBuddy sends to train AI models. For each feature, StrideBuddy sends the AI provider only the information that the feature needs:</p>
       <ul>
-        <li>To suggest or change a training week, StrideBuddy sends OpenAI or Google Gemini your events, your age group and your personal bests. StrideBuddy also sends your availability, your upcoming races and the training you logged in the last five weeks. Your notes are not sent.</li>
-        <li>To predict your race times and to estimate measures such as your VO₂max and your running qualities, StrideBuddy sends OpenAI your events, your competition category and your personal bests. StrideBuddy also sends your races from the last year and your training from the last six months, including the titles you gave your workouts. Your notes are not sent. StrideBuddy updates these estimates automatically when you log new training.</li>
-        <li>To log a workout for you, StrideBuddy sends the text you type to OpenAI and the photo or recording you choose to Google Gemini. Before the iPhone sends a photo, the iPhone removes the photo’s location. You check the entry before StrideBuddy saves it.</li>
+        <li>To suggest a training week or to change it, StrideBuddy sends your athlete profile, such as your events, your age group and your personal bests. StrideBuddy also sends your availability, your upcoming races and your recent training. Your notes are not sent.</li>
+        <li>To estimate your race times and your qualities, StrideBuddy sends your athlete profile, your recent races and your recent training. Your notes are not sent. StrideBuddy updates these estimates automatically when you log new training.</li>
+        <li>To log a workout for you, StrideBuddy sends the text, photo or recording you choose. Before the iPhone or Android app sends a photo, the app removes the photo’s location.</li>
       </ul>
-      <p>When you turn AI off, StrideBuddy stops sending new requests. StrideBuddy cannot recall information that a provider has already received. OpenAI and Google may keep requests for a limited time to detect abuse. The pages of <a href="https://platform.openai.com/docs/guides/your-data">OpenAI</a> and <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google</a> explain how long each company keeps requests.</p>
+      <p>When you turn AI off, StrideBuddy stops sending requests to the AI providers, but it cannot recall information that they have already received. OpenAI and Google may keep requests for a limited time to detect abuse. The pages of <a href="https://platform.openai.com/docs/guides/your-data">OpenAI</a> and <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google</a> explain how long each company keeps requests.</p>
 
       <h2>4. Usage statistics</h2>
       <p>We collect anonymous, aggregated usage information about the StrideBuddy iPhone and Android apps, such as which features are used and how workouts are logged. We use this information to understand how people use the apps and to improve them. We collect it only in the United States, Italy and France, and it does not identify you, your account or your device. Our server keeps only the totals, so we cannot link this information to you. To prevent abuse, our server uses a scrambled form of your IP address for up to one hour to limit how often one network can send this information.</p>
-      <p>StrideBuddy no longer collects usage statistics with PostHog, and we have deleted the statistics that PostHog held. Earlier versions of the iPhone app may still ask whether you want to share usage statistics. StrideBuddy does not collect them, whatever you answer.</p>
 
       <h2 id="support-mail">5. Support and feedback</h2>
-      <p>When you email us or send feedback from the app, we receive your email address and your message. Feedback sent from the app also includes your account ID and some details about your device and your app version. The Resend service delivers this feedback to us by email. In your message, please include only the details we need to help you.</p>
+      <p>When you email us, we receive your email address and your message. When you send feedback from the app, we receive your message, your account ID and some details about your device and your app version.</p>
 
       <h2>6. Our website</h2>
       <p>Cloudflare hosts our website. When you visit the website, Cloudflare receives your IP address and the addresses of the pages on our website that you open. The website uses no cookies for analytics or advertising.</p>
@@ -103,11 +105,11 @@
       <p>In the European Economic Area and the UK, the law requires a legal basis for each use of personal data. These are our legal bases:</p>
       <ul>
         <li>To provide your account, manage your Pro subscription, store your training, carry out the Friends actions you request and deliver the AI features you use, our legal basis is our contract with you.</li>
-        <li>To understand and improve StrideBuddy, we use aggregated statistics, such as how many athletes log workouts each week. Aggregated statistics combine the data of many athletes and never identify you. The anonymous usage information described in section 4 becomes aggregated statistics of this kind. Our legal basis is our legitimate interest in running a service that works well.</li>
+        <li>To understand and improve StrideBuddy, we use aggregated statistics, such as how many athletes log workouts each week. Aggregated statistics combine the data of many athletes and never identify you. Our legal basis is our legitimate interest in running a service that works well.</li>
         <li>To keep accounts secure, prevent abuse, check Friends names, review reports and address harassment, fix errors and answer support requests, our legal basis is our legitimate interest in running a safe service that works well.</li>
-        <li>To meet our legal obligations, such as answering a privacy request, our legal basis is the law itself. To defend a legal claim, or if StrideBuddy passes to a new owner, we may share the necessary data within the limits that the law allows.</li>
+        <li>To meet our legal obligations, such as answering a privacy request, our legal basis is the law itself. To defend a legal claim, or if StrideBuddy passes to a new owner, we may share the necessary data within the limits that the law allows. We keep the records of your suggested training weeks, described in section 9, so that we can answer complaints and defend ourselves against legal claims. Our legal basis is our legitimate interest in being able to do so.</li>
       </ul>
-      <p>Some of what you log can reveal information about your health, such as how you felt or a note about an injury. If you include health information in a Friends comment or a workout name, the people who can read it can see that information too. Some uses require your consent. Where the law requires explicit consent to use or share health information, you can decline or withdraw it. You can leave such details out, delete them or ask us to remove them. Our <a href="/health-data">consumer health data privacy policy</a> explains this topic in more detail.</p>
+      <p>Some of what you log can reveal information about your health, such as how you felt or a note about an injury. Where the law requires explicit consent to use or share health information, you can decline or withdraw it. You can leave such details out, delete them or ask us to remove them. Our <a href="/health-data">consumer health data privacy policy</a> explains this topic in more detail.</p>
 
       <h2>8. Who processes your data and where</h2>
       <ul>
@@ -117,29 +119,58 @@
         <li>Apple and Google handle Pro purchases and payments through the App Store and Google Play.</li>
         <li>OpenAI and Google provide the AI features and process data in the United States and in other countries.</li>
         <li>Resend delivers feedback and reports sent from the app through Ireland and stores the emails in the United States.</li>
-        <li>Our email providers receive and store support messages and Friends report emails, including any attachments.</li>
+        <li>Our email providers receive and store support messages and Friends report emails.</li>
         <li>Cloudflare hosts our website. Cloudflare also stores encrypted backups of our database, in the European Union.</li>
       </ul>
       <p>When a provider processes data outside the European Economic Area, we rely on one of the safeguards that the GDPR allows, such as an adequacy decision or standard contractual clauses. You can write to us to ask for more details or for a copy of these safeguards.</p>
 
       <h2>9. How long we keep data</h2>
-      <p>We keep your training data and your plans for as long as you have an account. When you delete an entry, the entry disappears from the app. Older copies of the entry can remain in the records that keep your devices in sync and in the history of your plans. These records have no fixed deletion date. Deleted data also stays in our backups until the backups are replaced automatically. Most security and usage-limit records last a day or a week, and some installation records last longer.</p>
-      <p>StrideBuddy keeps your Friends profile, connections and interactions while your account exists, unless you remove them earlier or the corresponding session or account is deleted. We keep a report in our database for 12 months from the day we receive it. If either athlete deletes their account during that period, we remove the link to that account and keep the remaining report for 12 months from the deletion. While a report awaits email delivery, we keep the evidence for that report.</p>
-      <p>We remove feedback from our database 30 days after it arrives, and we keep support emails and report emails for as long as we need them to help you and to follow up. Resend keeps its own copy of feedback and reports for 30 days. You can ask us at any time to delete your support emails.</p>
+      <p>We keep your training data and your plans for as long as you have an account. When you change or delete a workout, a race or another item, our server keeps the previous version for 30 days, so that we can restore it if something goes wrong. If you change the same item on two devices at the same time, our server also keeps both versions for 30 days. We keep each backup of our database for up to 35 days. Most security and usage-limit records last a day or a week, and some records about the devices that use your account last longer.</p>
+      <p>Each time StrideBuddy suggests or changes a training week, our server keeps a record of the request. The record contains the information used to create the week, the result and the safety checks. We keep each record for 10 years, so that we can answer a complaint or defend ourselves against a legal claim. If you delete a workout that was used to create a week, the workout stays in that record.</p>
+      <p>StrideBuddy keeps your Friends profile, connections and interactions while your account exists, unless you remove them earlier or the corresponding session or account is deleted. We keep each report for 12 months from the day we receive it. If one of the two athletes deletes their account during that time, we remove the link to that account from the report.</p>
+      <p>We remove feedback from our database 30 days after it arrives, and we keep support emails and report emails for as long as we need them to help you and to follow up. Resend keeps its own copy of feedback and reports for 30 days.</p>
 
       <h2>10. Deleting your account</h2>
-      <p>You can delete your account in Settings. When you delete your account, we delete your training data, your plans, your estimates, your Friends data, your subscription information and your sync records from our server, and we ask Firebase to delete your sign-in data. Google says that it removes this data within 180 days. Deleting your account removes your profile, sessions, comments and cheers from Friends. Other athletes may still have copies they saved. Our server also keeps a record of the deletion, with your account identifiers and the dates, so that an old device cannot restore the account. If you delete the app from your phone, your account still exists. Deleting your account does not cancel your subscription with Apple or Google.</p>
-      <p>Deleting your account does not delete your support emails. You can ask us to delete your support emails. We keep reports for the period that section 9 describes. If you used StrideBuddy before accounts existed, you can delete the old copy of your data in your iCloud settings.</p>
+      <p>You can delete your account in Settings. When you delete your account, we delete your training data, your plans, your estimates, your Friends data, your subscription information and your sync records from our server, except for the records described in the next paragraph, and we ask Firebase to delete your sign-in data. Google says that it removes this data within 180 days. Our server also keeps a record of the deletion, with your account identifiers and the dates, so that an old device cannot restore the account. If you delete the app from your phone, your account still exists.</p>
+      <p>When you delete your account, we do not delete the records of your suggested training weeks. We also keep the record of when you accepted our terms and confirmed the safety information for plans, and the email address you used to sign in, so that we can find these records if you contact us. We store this information separately and use it only to answer a complaint or defend ourselves against a legal claim. We delete each record 10 years after it was created, and we delete the email address together with the last record. Where the law gives you the right to have this information deleted, you can ask us to delete it.</p>
+      <p>Deleting your account does not delete your support emails, but you can ask us to delete them at any time. We keep reports for the period that section 9 describes.</p>
 
       <h2>11. Your rights</h2>
-      <p>You can ask us for a copy of your data, and you can ask us to correct or delete your data. You can also ask us to limit how we use your data, object to how we use it, or give it to you in a format that you can use elsewhere. Where our legal basis is your consent, you can withdraw your consent at any time. To make any of these requests, write to <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a>. We may ask you to confirm that the account is yours, but we will never ask for your password. If you are unhappy with our answer, you can complain to <a href="https://www.datatilsynet.no/">Datatilsynet</a>, the Norwegian Data Protection Authority, or to the data protection authority in the country where you live.</p>
+      <p>You can ask us for a copy of your data, and you can ask us to correct or delete your data. You can also ask us to limit how we use your data, object to how we use it, or give it to you in a format that you can use elsewhere. Where our legal basis is your consent, you can withdraw your consent at any time. To make any of these requests, write to <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a>. We may ask you to confirm that the account is yours. If you are unhappy with our answer, you can complain to <a href="https://www.datatilsynet.no/">Datatilsynet</a>, the Norwegian Data Protection Authority, or to the data protection authority in the country where you live.</p>
       <p>In the United States, your privacy rights depend on the state where you live. You can use the same email address to make a request or to appeal one of our decisions. We will not treat you differently because you use your rights. Our <a href="/health-data">consumer health data privacy policy</a> explains which rights you have over your health data.</p>
 
       <h2>12. Age and changes to this policy</h2>
       <p>StrideBuddy is for people aged 18 and over. If you think that someone younger has given us personal data, please contact us, and we will delete that data. When we change this policy, we update the date at the top of the page. StrideBuddy tells you about important changes in the app, and StrideBuddy asks for your permission first when a change needs it.</p>
-
-      <a class="back" href="/">← Back to home</a>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="/" aria-label="StrideBuddy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+      </a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/tools">Track tools</a>
+        <a href="/faq">FAQ</a>
+        <a href="/support">Support</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/health-data">Consumer health data privacy policy</a>
+      </nav>
+      <p class="copyright">© 2026 StrideBuddy. Track and field training, all in one place.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Language menu: close it on a click outside it or on Escape. No request, no storage. */
+    (function () {
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { d.open = false; d.querySelector("summary").focus(); });
+      });
+    })();
+  </script>
 </body>
 </html>

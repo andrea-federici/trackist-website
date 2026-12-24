@@ -16,6 +16,24 @@ Say who can do something, who must do it and under what conditions. The sentence
 
 Use complete sentences in the body. A short heading such as “Your account” can stand on its own. Under it, write “You need an account to use StrideBuddy.” Give a second action or exception its own sentence if that makes it easier to follow.
 
+## Edit the Terms and Policy with a light hand
+
+Andrea reviewed the English Terms section by section on 2026-12-21. These rules come from that review, and they apply to both documents in every language.
+
+**Change only what you were asked to change, and fix real factual errors.** A draft that day rewrote whole sections that Andrea had not questioned, and Andrea rejected it: “Why did you change the wording so much when it was fine?” Keep the existing wording everywhere else, even where you would phrase it differently.
+
+**Keep a formal register.** Terms and policies are legal text, not app copy. The draft said “When you post a comment or a cheer, the people who can see that session can see it too.” That sounds friendly, not like terms of use. Keep the precise, neutral sentences the page already uses.
+
+**Never write a list that reads as complete when it is not.** Section 1 said “In the app, you can log your workouts and races, follow your personal bests and use the AI features”, and section 8 said “When Pro ends, the workouts, races and records you have logged stay in your account.” Both read as if those were the only things the app does or keeps. Use general wording, such as “the data you add to StrideBuddy”, or a few examples with “such as”. Avoid catch-alls like “everything else you add”, which can cover things nobody has thought of.
+
+**Do not use app jargon or feature names where a general word works.** “Talk to a doctor before you train with Plan” became “before you train with StrideBuddy”, so the sentence survives a renamed tab or a new feature. Do not write that AI “reads” a workout: write what the person does, as in “When you ask StrideBuddy to log a workout from text, a photo or a recording”.
+
+**Name each thing for what it is.** Suggested sessions are suggestions. Race predictions and your qualities are estimates. Andrea rejected “Everything the AI features produce… is an estimate”, because it put suggested sessions under the same word. The approved wording is: “Suggested sessions, including their target times and target effort, are suggestions… Estimates, such as race predictions and your qualities, are not exact.”
+
+**Treat Apple’s App Store and Google Play equally, and leave out details the store controls.** Do not write a price for one country. Write “The App Store or Google Play shows the price for your country before you confirm the purchase.” Do not name single features where “any feature” already covers them: “We may change, pause or end any feature, including sync and the AI features” singled out two features for no reason.
+
+**Do not state the obvious.** Andrea rejected “This permission does not give you ownership of the app” and “without paying you” about feedback. Keep the point a clause makes, such as the licence to use feedback (“you allow us to use it freely”), and drop the sentence that only repeats what every reader already knows.
+
 ## Write the Privacy Policy around what happens to someone’s data
 
 Start with the action the reader knows, such as logging a workout, sending a photo or turning off a setting. Explain which information is involved, who receives it, why, and what the reader can control. Where retention or deletion matters, say how long a copy lasts or what determines when it is removed.
@@ -70,6 +88,10 @@ Settle the meaning in English first. Write natural Italian, Spanish and French u
 4. Read the finished paragraph on its own, as a reader of that language who has never seen the English. Rewrite any sentence that sounds translated.
 5. Compare the list from step 1 against all four languages.
 6. Show Andrea the Italian in chat before any translation goes on a page. He reads Italian, so he can catch what a comparison with the English cannot.
+
+**Never build a new translation by patching the old one.** On 2026-12-24 the Italian was updated by editing the old sentences, and Andrea asked: “can we not just use a normal, italian style for writing the privacy policy?” It was rewritten from an empty page and approved. Compare the rejected “Ci autorizzi a conservare e trattare i dati che aggiungi a StrideBuddy quando è necessario per far funzionare l’app, per sincronizzare…, per fornire…, per proteggere…, per rispettare…” with the approved “Utilizzando StrideBuddy, ci autorizzi a conservare e trattare questi dati nella misura necessaria a fornirti il servizio, ad esempio per…”. Use the forms such texts use in that language: “consulta la nostra informativa”, “salvo disdetta”, “restano fermi i diritti previsti dalla legge”, “non è consentito:” followed by a list, and passive or noun forms where they are normal (“le segnalazioni vengono conservate per 12 mesi dalla ricezione”). Spanish and French follow the same approach.
+
+**A statement must never read as an instruction.** In Italian, Spanish and French one verb form can be both. Andrea rejected “Svolgi l’attività fisica a tuo rischio”, because the app seems to tell the athlete to exercise. Write “L’attività fisica che svolgi è a tuo rischio”. In the same way, “condividi con lui l’allenamento” became “potrà vedere l’allenamento”.
 
 **Every sentence names its subject, in every language.** On 2026-11-24 Andrea rejected “Riguarda l’app StrideBuddy per iPhone, l’app web su web.stridebuddy.app e questo sito.” because nothing says what “riguarda”. Write “Questa informativa sulla privacy vale per l’app StrideBuddy per iPhone, per l’app web e per questo sito.” The same applies to English: “It covers…” after a sentence about the policy points back, so write “This privacy policy applies to…”. In Italian and Spanish, where the verb can stand alone, make the subject explicit when the verb alone does not say who acts: name StrideBuddy when the service does something, and use a noun subject such as “la base giuridica è…” in place of a bare third-person verb. The rule exists to stop incomplete, colloquial half-sentences, not to put a pronoun before every verb. If following it makes a sentence sound unnatural in that language, it is being misapplied. A first-person plural verb already names its subject, so “cancelliamo” and “borramos” need no pronoun. Whether to add “noi” or “nosotros” is a choice of style: decide by ear, as a native writer would. A pronoun before every verb sounds stiff and emphatic, which is what Andrea objected to on 2026-12-01; one where it helps the flow, or where “we” contrasts with someone else, is fine. French keeps “nous”, because French requires it.
 

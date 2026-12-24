@@ -36,109 +36,140 @@
   <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap"><a href="/it" aria-label="StrideBuddy, pagina iniziale"><img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a></div>
+  <header class="topbar has-menu">
+    <div class="wrap">
+      <a href="/it" aria-label="StrideBuddy, pagina iniziale"><img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a>
+      <details class="lang-menu">
+        <summary title="Lingua"><span class="sr-only">Lingua</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
+        <div class="lang-list">
+          <a href="/privacy" hreflang="en" lang="en" data-campaign-carry>English</a>
+          <a href="/it/privacy" hreflang="it" lang="it" data-campaign-carry aria-current="page">Italiano</a>
+          <a href="/es/privacy" hreflang="es" lang="es" data-campaign-carry>Español</a>
+          <a href="/fr/privacy" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
+        </div>
+      </details>
+    </div>
   </header>
   <main>
     <div class="wrap">
-      <nav class="locale-nav" aria-label="Lingua">
-        <a href="/privacy" hreflang="en" lang="en" data-campaign-carry>English</a>
-        <a href="/it/privacy" hreflang="it" lang="it" data-campaign-carry aria-current="page">Italiano</a>
-        <a href="/es/privacy" hreflang="es" lang="es" data-campaign-carry>Español</a>
-        <a href="/fr/privacy" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-      </nav>
-      <p class="eyebrow">Privacy</p>
       <h1>Informativa sulla privacy</h1>
-      <p class="muted">Ultimo aggiornamento: 19 dicembre 2026</p>
+      <p class="muted">Ultimo aggiornamento: 24 dicembre 2026</p>
 
-      <p>Questa informativa sulla privacy vale per le app StrideBuddy per iPhone e per Android, per l’app web disponibile su web.stridebuddy.app e per questo sito. L’informativa spiega quali dati personali usa StrideBuddy, perché li usiamo, chi li riceve e che cosa puoi controllare. Le regole per usare StrideBuddy si trovano invece nei nostri <a href="/it/terms">termini di utilizzo</a>, che ti consigliamo di leggere insieme a questa informativa.</p>
-      <p>StrideBuddy è gestito da Andrea Federici, sviluppatore indipendente con sede in Norvegia, che è il titolare del trattamento dei tuoi dati personali. In questa informativa, «noi» indica Andrea Federici. Puoi contattarci via email all’indirizzo <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a> oppure per posta all’indirizzo Nygårdvegen 2, 9019 Tromsø, Norvegia.</p>
-      <p>Questi sono i punti più importanti:</p>
+      <p>La presente informativa sulla privacy si applica alle app StrideBuddy per iPhone e Android, all’app web disponibile su web.stridebuddy.app e a questo sito. Le regole per l’uso di StrideBuddy sono contenute nei <a href="/it/terms">termini di utilizzo</a>.</p>
+      <p>Il titolare del trattamento dei tuoi dati personali è Andrea Federici, sviluppatore indipendente con sede in Norvegia, che gestisce StrideBuddy. In questa informativa, «noi» indica Andrea Federici. Puoi contattarci via email all’indirizzo <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a> o per posta all’indirizzo Nygårdvegen 2, 9019 Tromsø, Norvegia.</p>
+      <p>In sintesi:</p>
       <ul>
-        <li>Noi non vendiamo i tuoi dati personali e non li usiamo per la pubblicità.</li>
-        <li>Né noi né i nostri fornitori di IA usiamo i tuoi dati per addestrare modelli di intelligenza artificiale.</li>
-        <li>Puoi attivare o disattivare l’IA nelle Impostazioni in qualsiasi momento, e StrideBuddy continua a funzionare anche con l’IA disattivata.</li>
-        <li>Puoi eliminare il tuo account e i tuoi dati di allenamento dall’app in qualsiasi momento.</li>
+        <li>Non vendiamo i tuoi dati personali e non li usiamo a fini pubblicitari.</li>
+        <li>Né noi né i nostri fornitori di intelligenza artificiale (IA) usiamo i tuoi dati per addestrare modelli di IA.</li>
+        <li>Puoi attivare o disattivare l’IA in qualsiasi momento nelle Impostazioni. StrideBuddy funziona anche senza IA.</li>
+        <li>Puoi eliminare il tuo account e i tuoi dati di allenamento in qualsiasi momento direttamente dall’app.</li>
       </ul>
 
-      <h2>1. Il tuo account e i tuoi dati di allenamento</h2>
-      <p>Per usare StrideBuddy ti serve un account, e puoi accedere con il tuo account Apple o Google. Firebase Authentication, un servizio di Google, gestisce l’accesso. Quando accedi, StrideBuddy riceve il tuo indirizzo email. StrideBuddy riceve anche il tuo nome, se scegli di condividerlo. Firebase fornisce inoltre gli identificativi che mantengono attivo il tuo accesso.</p>
-      <p>StrideBuddy conserva ciò che aggiungi all’app, come il tuo profilo di atleta, gli allenamenti e le gare che registri, i tuoi primati personali, le tue note e i tuoi piani. Il profilo di atleta comprende il tuo anno di nascita e la tua categoria di gara. StrideBuddy conserva anche le tue impostazioni, i termini che hai accettato e l’elenco dei dispositivi che usano il tuo account.</p>
-      <p>L’app per iPhone, l’app per Android e l’app web tengono una copia dei tuoi dati di allenamento sul dispositivo, così possono funzionare anche senza connessione. Quando esci dall’account, l’app cancella questa copia dal dispositivo.</p>
-      <p>Se acquisti StrideBuddy Pro, il pagamento è gestito dall’App Store di Apple o da Google Play, e noi non riceviamo mai i dati della tua carta o del tuo conto bancario. Apple o Google ci comunicano i dati del tuo abbonamento, come il piano scelto, la data di inizio, quando si rinnova o termina ed eventuali rimborsi. Colleghiamo questi dati al tuo account, così Pro funziona su tutti i dispositivi su cui accedi.</p>
+      <h2>1. Account e dati di allenamento</h2>
+      <p>Per usare StrideBuddy è necessario un account, a cui si accede con Apple o con Google. L’accesso è gestito da Firebase Authentication, un servizio di Google. Quando accedi, riceviamo il nome e l’indirizzo email condivisi da Apple o da Google e gli identificativi di Firebase che mantengono attivo l’accesso.</p>
+      <p>Conserviamo i dati che inserisci in StrideBuddy, come il profilo di atleta, gli allenamenti e le gare, i primati personali, le note e i piani. Conserviamo inoltre le tue impostazioni, i termini che hai accettato e l’elenco dei dispositivi collegati al tuo account.</p>
+      <p>Se acquisti StrideBuddy Pro, il pagamento è gestito dall’App Store di Apple o da Google Play e non riceviamo mai i dati della tua carta o del tuo conto bancario. Apple o Google ci comunica le informazioni sull’abbonamento, come il tipo di piano, le date di inizio, rinnovo e scadenza e gli eventuali rimborsi. Associamo queste informazioni al tuo account per rendere disponibile Pro su tutti i tuoi dispositivi.</p>
 
       <h2 id="friends">2. Amici</h2>
-      <h3>Come trovarti</h3>
-      <p>Il tuo profilo è privato. Gli altri atleti vedono il tuo nome, la foto e la specialità principale solo se ricevono una tua richiesta per seguirli, se condividi con loro il tuo link o codice di invito, oppure se compari tra i follower, o tra le persone seguite, di un atleta che seguono. Nessuno può cercarti per nome finché non attivi «Trovami per nome». Quando è attiva, gli altri atleti possono trovarti con la ricerca e StrideBuddy può suggerirti a chi è collegato ai tuoi follower.</p>
-      <h3>Con chi condividi gli allenamenti</h3>
-      <p>Quando accetti una richiesta, chi ti segue può vedere sia gli allenamenti completati che hai già registrato sia quelli che registrerai. I tuoi follower possono vedere le date, i nomi degli allenamenti e delle gare, le ripetute, i tempi parziali, le distanze, i pesi e i risultati. Possono vedere anche i tuoi primati personali, i dettagli delle gare in programma, come il nome e la data del meeting, e gli elenchi di chi segui e di chi ti segue. Amici esclude il tuo Piano e i campi dedicati alle note, allo sforzo, alle sensazioni, al luogo e all’ora. Il nome che dai a un allenamento o a un meeting può però rivelare dove ti alleni o dare informazioni sulla tua salute.</p>
-      <p>Quando commenti un allenamento, chi lo ha registrato e i follower che ha accettato possono vedere il tuo nome e leggere il commento, anche se non ti seguono. Se lasci un applauso, il tuo nome può comparire accanto all’allenamento. Quando rimuovi un follower, quella persona perde l’accesso che aveva perché ti seguiva. Se smetti di seguire un atleta, i commenti e gli applausi già pubblicati restano visibili a chi ha ancora accesso. Puoi eliminare un tuo commento finché hai accesso all’allenamento. Se hai perso l’accesso, puoi chiederci di rimuoverlo.</p>
-      <p>Quando inviti un compagno di allenamento, quella persona può vedere i dettagli dell’allenamento che hai scelto anche prima di accettare l’invito e anche se non ti segue. Se collegate due allenamenti dello stesso giorno, ciascuno di voi può aprire l’allenamento dell’altro. Il tuo compagno può usare il nome e la struttura del tuo allenamento per iniziare a registrare il proprio. Se interrompete il collegamento o uno di voi blocca l’altro, ciascuno conserva l’allenamento che ha salvato nel proprio account.</p>
-      <p>StrideBuddy riceve informazioni su di te da altri atleti quando ti seguono, ti invitano, interagiscono con i tuoi allenamenti o inviano una segnalazione che ti riguarda. In Amici puoi bloccare un atleta. Se blocchi un atleta, smettete di seguirvi e StrideBuddy interrompe i collegamenti tra i vostri allenamenti. StrideBuddy rimuove anche gli applausi e i commenti che ciascuno di voi ha lasciato sugli allenamenti dell’altro.</p>
+      <h3>Chi può trovarti</h3>
+      <p>Il tuo profilo è privato. Gli altri atleti vedono il tuo nome, la foto e la specialità principale solo se ricevono una tua richiesta per seguirli, se condividi con loro il tuo link o codice di invito, oppure se compari tra i follower, o tra le persone seguite, di un atleta che seguono. Nessuno può cercarti per nome finché non attivi «Trovami per nome». Quando questa opzione è attiva, gli altri atleti possono trovarti tramite la ricerca e StrideBuddy può suggerire il tuo profilo a persone collegate ai tuoi follower.</p>
+      <h3>Chi può vedere i tuoi allenamenti</h3>
+      <p>Se accetti la richiesta di un atleta, potrà vedere i tuoi allenamenti completati, compresi quelli registrati in precedenza, con dettagli come la data, il nome, le distanze, i pesi e i risultati. Potrà vedere anche i tuoi primati personali, le tue prossime gare e gli elenchi di chi segui e di chi ti segue. Puoi nascondere ai follower un allenamento o i suoi risultati. Se rimuovi un follower, non potrà più vedere queste informazioni.</p>
+      <p>Se commenti un allenamento, il tuo nome e il commento sono visibili all’atleta che lo ha registrato e ai suoi follower approvati, anche se non ti seguono. Se lasci un applauso, il tuo nome può comparire accanto all’allenamento. Puoi eliminare i tuoi commenti finché hai accesso all’allenamento. Se non hai più accesso, puoi chiederci di rimuoverli.</p>
+      <p>Se inviti un compagno di allenamento, potrà vedere i dettagli dell’allenamento anche prima di accettare l’invito e anche se non ti segue. Se collegate due allenamenti dello stesso giorno, ciascuno potrà aprire l’allenamento dell’altro.</p>
+      <p>Riceviamo informazioni su di te anche da altri atleti, quando ti seguono, ti invitano, interagiscono con i tuoi allenamenti o inviano una segnalazione che ti riguarda. Se blocchi un atleta, smettete di seguirvi a vicenda e i vostri allenamenti non sono più collegati. Vengono inoltre rimossi gli applausi e i commenti che avete lasciato l’uno sugli allenamenti dell’altro.</p>
       <h3>Notifiche e segnalazioni</h3>
-      <p>Se consenti le notifiche sul tuo iPhone, StrideBuddy conserva un identificativo del dispositivo fornito da Apple. Quando StrideBuddy invia una notifica, Apple riceve il tipo di attività, il nome dell’atleta (senza il cognome) e gli identificativi che permettono di aprire la schermata giusta. La notifica può mostrare il nome e l’attività sulla schermata di blocco del tuo iPhone. La notifica non contiene il testo dei commenti. Puoi disattivare gli avvisi nelle impostazioni delle notifiche dell’iPhone. Se svuoti l’elenco delle notifiche in Amici, gli avvisi scompaiono dall’elenco. Le attività a cui si riferiscono restano sul server.</p>
-      <p>Se segnali un atleta o un commento, StrideBuddy registra chi ha inviato la segnalazione, l’atleta a cui si riferisce, il motivo e se hai anche bloccato l’atleta. L’email che riceviamo contiene il nome che l’atleta segnalato usa in Amici e l’identificativo del suo profilo. Se segnali un profilo, l’email include la foto del profilo, se presente. Se segnali un commento, l’email include il testo del commento e la data dell’allenamento. L’email non indica chi ha inviato la segnalazione. L’atleta segnalato non vede in Amici chi ha inviato la segnalazione.</p>
+      <p>Se attivi le notifiche su iPhone, conserviamo un identificativo del dispositivo fornito da Apple. Le notifiche vengono inviate tramite Apple, che ne riceve il contenuto, ad esempio il tipo di attività e il nome dell’atleta, senza il cognome. Puoi disattivarle nelle impostazioni del tuo iPhone.</p>
+      <p>Se segnali un atleta o un commento, conserviamo la segnalazione con il motivo indicato, il nome di chi l’ha inviata e quello della persona segnalata. Riceviamo la segnalazione anche via email, con informazioni come il nome dell’atleta segnalato e il commento o la foto del profilo in questione. Non comunichiamo all’atleta segnalato chi ha inviato la segnalazione.</p>
 
-      <h2>3. Funzioni di IA</h2>
-      <p>StrideBuddy usa l’IA per proporti una settimana di allenamento, per modificarla, per stimare il tuo livello e per registrare un allenamento partendo da un testo, da una foto o da una registrazione vocale. Quando crei un account, StrideBuddy ti chiede se vuoi attivare l’IA. Puoi cambiare questa scelta nelle Impostazioni in qualsiasi momento, e tutte le altre funzioni restano disponibili anche con l’IA disattivata. Per ogni funzione, StrideBuddy invia al fornitore di IA solo le informazioni necessarie:</p>
+      <h2>3. Intelligenza artificiale</h2>
+      <p>StrideBuddy utilizza l’IA per proporti una settimana di allenamento, per modificarla su tua richiesta, ad esempio quando non puoi allenarti in un determinato giorno, per stimare i tuoi tempi di gara e le tue qualità e per registrare un allenamento a partire da un testo, una foto o una registrazione vocale. Al momento della creazione dell’account puoi scegliere se attivare l’IA, e puoi cambiare idea in qualsiasi momento nelle Impostazioni. I nostri fornitori di IA sono OpenAI e Google Gemini. Per ogni richiesta scegliamo il fornitore in base a criteri come disponibilità, qualità e costo. Utilizziamo le versioni a pagamento di entrambi i servizi, i cui termini escludono l’uso dei dati inviati da StrideBuddy per l’addestramento di modelli di IA. Condividiamo con i fornitori solo i dati necessari a ciascuna funzione:</p>
       <ul>
-        <li>Per proporre o modificare una settimana di allenamento, StrideBuddy invia a OpenAI o a Google Gemini le tue specialità, la tua fascia d’età e i tuoi primati personali. StrideBuddy invia anche la tua disponibilità, le tue prossime gare e gli allenamenti che hai registrato nelle ultime cinque settimane. Le tue note non vengono inviate.</li>
-        <li>Per prevedere i tuoi tempi di gara e stimare valori come il VO₂max e le tue qualità di corsa, StrideBuddy invia a OpenAI le tue specialità, la tua categoria di gara e i tuoi primati personali. StrideBuddy invia anche le gare dell’ultimo anno e gli allenamenti degli ultimi sei mesi, compresi i titoli che hai dato agli allenamenti. Le tue note non vengono inviate. StrideBuddy aggiorna queste stime in automatico quando registri nuovi allenamenti.</li>
-        <li>Per registrare un allenamento al posto tuo, StrideBuddy invia a OpenAI il testo che scrivi e invia a Google Gemini la foto o la registrazione che scegli. Prima di inviare una foto, l’iPhone rimuove dalla foto la posizione. Tu controlli la voce prima che StrideBuddy la salvi.</li>
+        <li>Per proporre o modificare una settimana di allenamento, inviamo il tuo profilo di atleta (ad esempio specialità, fascia d’età e primati personali), la tua disponibilità, le tue prossime gare e i tuoi allenamenti recenti. Le tue note non vengono inviate.</li>
+        <li>Per stimare i tuoi tempi di gara e le tue qualità, inviamo il tuo profilo di atleta, le tue gare e i tuoi allenamenti recenti. Le tue note non vengono inviate. Le stime si aggiornano automaticamente quando registri nuovi allenamenti.</li>
+        <li>Per registrare un allenamento, inviamo il testo, la foto o la registrazione vocale che hai scelto. Le app per iPhone e Android rimuovono i dati sulla posizione dalle foto prima dell’invio.</li>
       </ul>
-      <p>Quando disattivi l’IA, StrideBuddy smette di inviare nuove richieste. StrideBuddy non può però recuperare le informazioni che un fornitore ha già ricevuto. OpenAI e Google possono conservare le richieste per un periodo limitato, allo scopo di individuare abusi. Le pagine di <a href="https://platform.openai.com/docs/guides/your-data">OpenAI</a> e di <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google</a> indicano per quanto tempo ciascuna azienda conserva le richieste.</p>
+      <p>Se disattivi l’IA, non inviamo più richieste ai fornitori, ma non possiamo recuperare i dati che hanno già ricevuto. OpenAI e Google possono conservare le richieste per un periodo limitato per individuare eventuali abusi. I tempi di conservazione sono indicati nelle pagine di <a href="https://platform.openai.com/docs/guides/your-data">OpenAI</a> e di <a href="https://ai.google.dev/gemini-api/docs/usage-policies">Google</a>.</p>
 
       <h2>4. Statistiche di utilizzo</h2>
       <p>Raccogliamo dati statistici in forma anonima e aggregata sull’uso delle app StrideBuddy per iPhone e Android, ad esempio quali funzioni vengono usate e come vengono registrati gli allenamenti. Questi dati ci servono per capire come vengono utilizzate le app e per migliorarle. Li raccogliamo solo negli Stati Uniti, in Italia e in Francia, e non consentono di identificare te, il tuo account o il tuo dispositivo. Il nostro server conserva soltanto i totali, quindi non possiamo risalire a te. Per prevenire gli abusi, il nostro server usa per un’ora al massimo una versione codificata del tuo indirizzo IP, così da limitare il numero di invii provenienti da una stessa rete.</p>
-      <p>StrideBuddy non usa più PostHog per raccogliere statistiche di utilizzo. Abbiamo cancellato le statistiche raccolte in precedenza con PostHog. Le versioni meno recenti dell’app per iPhone possono ancora chiederti se vuoi condividere le statistiche di utilizzo. Qualunque sia la tua risposta, StrideBuddy non raccoglie più queste statistiche.</p>
 
-      <h2 id="support-mail">5. Assistenza e commenti</h2>
-      <p>Quando ci scrivi un’email o ci invii un commento dall’app, noi riceviamo il tuo indirizzo email e il tuo messaggio. Un commento inviato dall’app contiene anche l’identificativo del tuo account e alcune informazioni sul tuo dispositivo e sulla versione dell’app. Il servizio Resend ci recapita questi commenti via email. Nel messaggio, inserisci solo i dettagli che ci servono per aiutarti.</p>
+      <h2 id="support-mail">5. Assistenza e feedback</h2>
+      <p>Se ci scrivi un’email, riceviamo il tuo indirizzo e il contenuto del messaggio. Se ci invii un feedback dall’app, riceviamo il messaggio, l’identificativo del tuo account e alcune informazioni sul dispositivo e sulla versione dell’app.</p>
 
       <h2>6. Il nostro sito</h2>
-      <p>Il nostro sito è ospitato da Cloudflare. Quando visiti il sito, Cloudflare riceve il tuo indirizzo IP e l’indirizzo delle pagine del sito che apri. Il sito non usa cookie di analisi o di pubblicità.</p>
+      <p>Il sito è ospitato da Cloudflare, che riceve il tuo indirizzo IP e gli indirizzi delle pagine che visiti. Il sito non utilizza cookie di analisi o pubblicitari.</p>
 
-      <h2>7. Perché usiamo i tuoi dati</h2>
-      <p>Nello Spazio economico europeo e nel Regno Unito, la legge richiede una base giuridica per ogni uso dei dati personali. Queste sono le nostre basi giuridiche:</p>
+      <h2>7. Finalità e basi giuridiche</h2>
+      <p>Nello Spazio economico europeo e nel Regno Unito, ogni trattamento di dati personali deve fondarsi su una base giuridica. Trattiamo i tuoi dati per le seguenti finalità:</p>
       <ul>
-        <li>Per fornirti l’account, gestire il tuo abbonamento Pro, conservare i tuoi allenamenti, eseguire le azioni che richiedi in Amici e offrirti le funzioni di IA che usi, la base giuridica è il contratto tra te e noi.</li>
-        <li>Per capire e migliorare StrideBuddy, noi usiamo statistiche aggregate, ad esempio quanti atleti registrano allenamenti ogni settimana. Le statistiche aggregate combinano i dati di molti atleti e non ti identificano mai. Anche i dati anonimi sull’utilizzo dell’app, descritti nella sezione 4, sono statistiche aggregate di questo tipo. La base giuridica è il nostro legittimo interesse a offrire un servizio che funzioni bene.</li>
-        <li>Per proteggere gli account, prevenire gli abusi, controllare i nomi in Amici, esaminare le segnalazioni, intervenire in caso di molestie, correggere gli errori e rispondere alle richieste di assistenza, la base giuridica è il nostro legittimo interesse a offrire un servizio sicuro e funzionante.</li>
-        <li>Per rispettare i nostri obblighi di legge, ad esempio quando rispondiamo a una richiesta sulla privacy, la base giuridica è la legge stessa. Per difenderci in una controversia, o se StrideBuddy passa a un nuovo proprietario, noi possiamo condividere i dati necessari nei limiti previsti dalla legge.</li>
+        <li>Fornirti il servizio: gestire il tuo account e l’abbonamento Pro, conservare i tuoi allenamenti, eseguire le azioni che richiedi in Amici e offrirti le funzioni di IA che usi. La base giuridica è l’esecuzione del contratto con te.</li>
+        <li>Capire come viene usato StrideBuddy e migliorarlo, tramite statistiche aggregate, ad esempio il numero di atleti che registrano allenamenti ogni settimana. Queste statistiche combinano i dati di molti atleti e non ti identificano mai. La base giuridica è il nostro legittimo interesse a offrire un servizio che funzioni bene.</li>
+        <li>Garantire la sicurezza e l’assistenza: proteggere gli account, prevenire gli abusi, controllare i nomi in Amici, esaminare le segnalazioni, contrastare le molestie, correggere gli errori e rispondere alle richieste di assistenza. La base giuridica è il nostro legittimo interesse a offrire un servizio sicuro e affidabile.</li>
+        <li>Rispettare gli obblighi di legge, ad esempio rispondere a una richiesta sulla privacy. La base giuridica è l’adempimento di un obbligo legale. In caso di controversia legale o di passaggio di StrideBuddy a un nuovo proprietario, possiamo condividere i dati necessari nei limiti consentiti dalla legge. Conserviamo inoltre i dati sulle settimane di allenamento proposte, descritti nella sezione 9, per rispondere a eventuali reclami e difenderci in caso di controversie legali. La base giuridica è il nostro legittimo interesse a tutelare i nostri diritti.</li>
       </ul>
-      <p>Alcune informazioni che registri possono rivelare dati sulla tua salute, ad esempio le sensazioni che annoti o una nota su un infortunio. Se inserisci informazioni sulla tua salute in un commento in Amici o nel nome di un allenamento, chi può leggere quel testo può vedere anche quelle informazioni. Alcuni usi dei dati richiedono il tuo consenso. Quando la legge richiede il tuo consenso esplicito per usare o condividere informazioni sulla tua salute, puoi rifiutarlo o revocarlo. Puoi scegliere di non inserire questi dettagli, di cancellarli o di chiederci di rimuoverli. La nostra <a href="/it/health-data">informativa sui dati sanitari dei consumatori</a> spiega questo tema in modo più dettagliato.</p>
+      <p>Alcuni dati che registri possono rivelare informazioni sulla tua salute, ad esempio le tue sensazioni o una nota su un infortunio. Quando la legge richiede un consenso esplicito per usare o condividere informazioni sulla salute, puoi negarlo o revocarlo. Puoi anche non inserire queste informazioni, eliminarle o chiederci di rimuoverle. Per maggiori dettagli, consulta la nostra <a href="/it/health-data">informativa sui dati sanitari dei consumatori</a>.</p>
 
-      <h2>8. Chi tratta i tuoi dati e dove</h2>
+      <h2>8. A chi comunichiamo i dati e dove vengono trattati</h2>
       <ul>
-        <li>Render gestisce il nostro server e il nostro database a Francoforte, in Germania, e fornisce l’app web. Render tratta alcuni dati anche negli Stati Uniti.</li>
-        <li>Apple e Google gestiscono l’accesso, e Firebase Authentication tratta i dati di accesso negli Stati Uniti.</li>
-        <li>Apple consegna le notifiche al tuo iPhone.</li>
+        <li>Render ospita il nostro server e il nostro database a Francoforte, in Germania, e l’app web. Alcuni dati vengono trattati anche negli Stati Uniti.</li>
+        <li>Apple e Google gestiscono l’accesso all’account. Firebase Authentication tratta i dati di accesso negli Stati Uniti.</li>
+        <li>Apple invia le notifiche al tuo iPhone.</li>
         <li>Apple e Google gestiscono gli acquisti e i pagamenti di Pro tramite l’App Store e Google Play.</li>
         <li>OpenAI e Google forniscono le funzioni di IA e trattano i dati negli Stati Uniti e in altri paesi.</li>
-        <li>Resend recapita i messaggi di feedback e le segnalazioni inviati dall’app passando per l’Irlanda e conserva le email negli Stati Uniti.</li>
-        <li>I nostri fornitori di posta elettronica ricevono e conservano i messaggi di assistenza e le email con le segnalazioni di Amici, compresi gli eventuali allegati.</li>
-        <li>Cloudflare ospita il nostro sito. Cloudflare conserva anche i backup cifrati del nostro database, nell’Unione europea.</li>
+        <li>Resend recapita via email i feedback e le segnalazioni inviati dall’app, passando per l’Irlanda, e conserva le email negli Stati Uniti.</li>
+        <li>I nostri fornitori di posta elettronica ricevono e conservano i messaggi di assistenza e le segnalazioni di Amici.</li>
+        <li>Cloudflare ospita il nostro sito e conserva i backup cifrati del nostro database nell’Unione europea.</li>
       </ul>
-      <p>Quando un fornitore tratta dati fuori dallo Spazio economico europeo, noi ci basiamo su una delle garanzie previste dal GDPR, come una decisione di adeguatezza o le clausole contrattuali tipo. Puoi scriverci per chiedere maggiori dettagli o una copia di queste garanzie.</p>
+      <p>Quando i dati vengono trattati fuori dallo Spazio economico europeo, applichiamo una delle garanzie previste dal GDPR, come una decisione di adeguatezza o le clausole contrattuali tipo. Puoi scriverci per avere maggiori informazioni o una copia di queste garanzie.</p>
 
-      <h2>9. Per quanto tempo conserviamo i dati</h2>
-      <p>Noi conserviamo i tuoi dati di allenamento e i tuoi piani finché hai un account. Quando elimini una voce, la voce scompare dall’app. Alcune copie precedenti della voce possono restare nei registri che mantengono sincronizzati i tuoi dispositivi e nella cronologia dei tuoi piani. Questi registri non hanno una data di cancellazione fissa. I dati eliminati restano anche nei nostri backup, finché i backup non vengono sostituiti automaticamente. La maggior parte dei registri di sicurezza e dei limiti di utilizzo dura un giorno o una settimana, mentre alcuni registri sulle installazioni durano più a lungo.</p>
-      <p>StrideBuddy conserva il tuo profilo di Amici, i tuoi collegamenti e le tue interazioni finché hai un account, salvo che tu li rimuova prima o venga eliminato l’allenamento o l’account a cui si riferiscono. Noi conserviamo le segnalazioni nel nostro database per 12 mesi dal giorno in cui le riceviamo. Se uno dei due atleti elimina il proprio account durante questo periodo, noi rimuoviamo il collegamento a quell’account e conserviamo il resto della segnalazione per 12 mesi dall’eliminazione. Finché la segnalazione è in attesa di invio via email, noi conserviamo gli elementi che la documentano.</p>
-      <p>Rimuoviamo dal nostro database i messaggi di feedback 30 giorni dopo averli ricevuti, e conserviamo le email di assistenza e quelle delle segnalazioni per il tempo necessario ad aiutarti e a seguire la tua richiesta. Resend conserva la propria copia dei messaggi di feedback e delle segnalazioni per 30 giorni. Puoi chiederci in qualsiasi momento di cancellare le tue email di assistenza.</p>
+      <h2>9. Tempi di conservazione</h2>
+      <p>Conserviamo i tuoi dati di allenamento e i tuoi piani finché hai un account. Se modifichi o elimini un allenamento, una gara o un altro elemento, ne conserviamo la versione precedente per 30 giorni, per poterla ripristinare in caso di problemi. Se modifichi lo stesso elemento su due dispositivi contemporaneamente, conserviamo entrambe le versioni per 30 giorni. I backup del database vengono conservati per un massimo di 35 giorni. La maggior parte dei dati relativi alla sicurezza e ai limiti di utilizzo viene conservata per un giorno o una settimana, mentre alcuni dati sui dispositivi collegati al tuo account vengono conservati più a lungo.</p>
+      <p>Per ogni settimana di allenamento proposta o modificata da StrideBuddy, conserviamo le informazioni utilizzate per crearla, il risultato e i controlli di sicurezza effettuati. Questi dati vengono conservati per 10 anni, per poter rispondere a un reclamo o difenderci in caso di controversia legale. Se un allenamento è stato utilizzato per creare una settimana, resta tra questi dati anche dopo la sua eliminazione.</p>
+      <p>Conserviamo il tuo profilo di Amici, i collegamenti e le interazioni finché hai un account, salvo che tu li rimuova prima o che venga eliminato l’allenamento o l’account a cui si riferiscono. Le segnalazioni vengono conservate per 12 mesi dalla ricezione. Se nel frattempo uno dei due atleti elimina il proprio account, la segnalazione non è più collegata a quell’account.</p>
+      <p>I feedback vengono cancellati dal nostro database dopo 30 giorni. Conserviamo le email di assistenza e quelle relative alle segnalazioni per il tempo necessario a gestire la richiesta. Resend conserva una propria copia dei feedback e delle segnalazioni per 30 giorni.</p>
 
-      <h2>10. Eliminare il tuo account</h2>
-      <p>Puoi eliminare il tuo account nelle Impostazioni. Quando elimini l’account, noi cancelliamo dal nostro server i tuoi dati di allenamento, i tuoi piani, le tue stime, i tuoi dati di Amici, i dati del tuo abbonamento e i tuoi registri di sincronizzazione, e chiediamo a Firebase di cancellare i tuoi dati di accesso. Google dichiara di rimuovere questi dati entro 180 giorni. L’eliminazione dell’account rimuove da Amici il tuo profilo, i tuoi allenamenti, i tuoi commenti e i tuoi applausi. Gli altri atleti possono ancora avere copie che hanno salvato. Il nostro server conserva anche una registrazione dell’eliminazione, con gli identificativi del tuo account e le date, perché un vecchio dispositivo non possa ripristinare l’account. Se elimini l’app dal telefono, il tuo account continua a esistere. L’eliminazione dell’account non disdice l’abbonamento con Apple o Google.</p>
-      <p>Se elimini l’account, le tue email di assistenza non vengono cancellate. Puoi chiederci di cancellarle. Conserviamo le segnalazioni per il periodo indicato nella sezione 9. Se usavi StrideBuddy prima che esistessero gli account, puoi eliminare la vecchia copia dei tuoi dati nelle impostazioni di iCloud.</p>
+      <h2>10. Eliminazione dell’account</h2>
+      <p>Puoi eliminare il tuo account nelle Impostazioni. In questo caso cancelliamo dal nostro server i dati di allenamento, i piani, le stime, i dati di Amici, le informazioni sull’abbonamento e i dati di sincronizzazione, ad eccezione di quanto indicato nel paragrafo successivo. Chiediamo inoltre a Firebase di cancellare i dati di accesso, che Google dichiara di rimuovere entro 180 giorni. Conserviamo una registrazione dell’eliminazione, con gli identificativi dell’account e le date, per evitare che un vecchio dispositivo possa ripristinarlo. La sola rimozione dell’app dal telefono non elimina l’account.</p>
+      <p>Dopo l’eliminazione dell’account conserviamo i dati relativi alle settimane di allenamento proposte, la prova dell’accettazione dei termini e della conferma delle informazioni di sicurezza sui piani, e l’indirizzo email che usavi per accedere, necessario per ritrovare questi dati se ci contatti. Queste informazioni vengono conservate separatamente e utilizzate solo per rispondere a un reclamo o difenderci in caso di controversia legale. Ogni dato viene cancellato 10 anni dopo la sua creazione, e l’indirizzo email viene cancellato insieme all’ultimo di questi dati. Nei casi in cui la legge ti riconosce il diritto alla cancellazione, puoi chiederci di cancellarli prima.</p>
+      <p>L’eliminazione dell’account non comporta la cancellazione delle email di assistenza, che puoi richiedere in qualsiasi momento. Le segnalazioni vengono conservate per il periodo indicato nella sezione 9.</p>
 
       <h2>11. I tuoi diritti</h2>
-      <p>Puoi chiederci una copia dei tuoi dati, e puoi chiederci di correggere o cancellare i tuoi dati. Puoi anche chiederci di limitare l’uso dei tuoi dati, opporti al modo in cui li usiamo o chiederci di consegnarteli in un formato che puoi usare altrove. Quando la base giuridica è il tuo consenso, puoi revocare il consenso in qualsiasi momento. Per tutte queste richieste, scrivi a <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a>. Noi possiamo chiederti di confermare che l’account è tuo, ma non ti chiederemo mai la password. Se la nostra risposta non ti soddisfa, puoi presentare un reclamo al <a href="https://www.datatilsynet.no/">Datatilsynet</a>, l’autorità norvegese per la protezione dei dati, oppure all’autorità per la protezione dei dati del paese in cui vivi.</p>
-      <p>Negli Stati Uniti, i tuoi diritti sulla privacy dipendono dallo stato in cui vivi. Puoi usare lo stesso indirizzo email per presentare una richiesta o per contestare una nostra decisione. Noi non ti trattiamo in modo diverso perché eserciti i tuoi diritti. La nostra <a href="/it/health-data">informativa sui dati sanitari dei consumatori</a> spiega quali diritti hai sui tuoi dati relativi alla salute.</p>
+      <p>Hai il diritto di chiedere una copia dei tuoi dati, la loro rettifica o la loro cancellazione. Puoi inoltre chiedere la limitazione del trattamento, opporti al trattamento o ricevere i dati in un formato che puoi utilizzare altrove. Se il trattamento si basa sul tuo consenso, puoi revocarlo in qualsiasi momento. Per esercitare questi diritti, scrivi a <a href="mailto:support@stridebuddy.app">support@stridebuddy.app</a>. Potremmo chiederti di confermare che l’account è tuo. Se la nostra risposta non ti soddisfa, puoi presentare un reclamo all’autorità norvegese per la protezione dei dati (<a href="https://www.datatilsynet.no/">Datatilsynet</a>) o a quella del paese in cui vivi.</p>
+      <p>Negli Stati Uniti, i diritti in materia di privacy variano da stato a stato. Puoi usare lo stesso indirizzo email per presentare una richiesta o contestare una nostra decisione. L’esercizio dei tuoi diritti non comporta alcun trattamento sfavorevole. I diritti relativi ai dati sulla salute sono descritti nella nostra <a href="/it/health-data">informativa sui dati sanitari dei consumatori</a>.</p>
 
-      <h2>12. Età e modifiche a questa informativa</h2>
-      <p>StrideBuddy è riservato alle persone che hanno almeno 18 anni. Se pensi che una persona più giovane ci abbia fornito dati personali, contattaci e noi cancelleremo quei dati. Quando noi modifichiamo questa informativa, aggiorniamo la data in cima alla pagina. StrideBuddy ti avvisa nell’app delle modifiche importanti e, quando una modifica richiede il tuo permesso, StrideBuddy te lo chiede prima.</p>
-
-      <a class="back" href="/it">← Torna alla pagina iniziale</a>
+      <h2>12. Età minima e modifiche all’informativa</h2>
+      <p>StrideBuddy è riservato a persone che hanno almeno 18 anni. Se ritieni che una persona minorenne ci abbia fornito dati personali, contattaci e provvederemo a cancellarli. In caso di modifiche a questa informativa, aggiorniamo la data indicata all’inizio della pagina. Le modifiche importanti vengono comunicate nell’app e, quando è necessario il tuo consenso, te lo chiediamo prima di applicarle.</p>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="/it" aria-label="StrideBuddy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+      </a>
+      <nav class="footer-links" aria-label="Navigazione a piè di pagina">
+        <a href="/it/strumenti">Strumenti</a>
+        <a href="/it/faq">FAQ</a>
+        <a href="/it/support">Supporto</a>
+        <a href="/it/terms">Termini</a>
+        <a href="/it/privacy">Privacy</a>
+        <a href="/it/health-data">Informativa sui dati sanitari dei consumatori</a>
+      </nav>
+      <p class="copyright">© 2026 StrideBuddy. L’allenamento di atletica, tutto in un unico posto.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Language menu: close it on a click outside it or on Escape. No request, no storage. */
+    (function () {
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { d.open = false; d.querySelector("summary").focus(); });
+      });
+    })();
+  </script>
 </body>
 </html>
