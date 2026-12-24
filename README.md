@@ -1,16 +1,27 @@
 # StrideBuddy — Marketing Website
 
 A landing site for **StrideBuddy**, the iOS training diary for competitive
-track-and-field athletes, plus the free **Track tools** calculators (see § Track tools). It is a static site (plain HTML + inline CSS, no build step,
+track-and-field athletes, plus the free **Track tools** calculators (see § Track tools). It is a static site (plain HTML and CSS, no build step,
 no dependencies, no tracking) styled with the app's **StrideBuddy Design System**
 (see `../iOS/docs/DESIGN.md`).
+
+## Shared design
+
+**The header, the language menu, the footer and the colours are written once.** Never edit them inside a page.
+
+- **Text and links:** change `layout.py`, then run `python3 layout.py`. It writes the result between the `layout:header` and `layout:footer` comments of every HTML page, and into `worker/layout.js` for the session page. Commit the changed pages with it.
+- **Look:** change `site.css`. Every page loads it.
+- **A new page** needs the two pairs of comments, the `site.css` link and its `hreflang` links, which fill its language menu. Then run `layout.py`.
+- **Check before a push:** `python3 layout.py --check` fails and names the pages that are out of date.
+
+The only difference between pages is the red Download button on the Track tools pages. A page without translations has no language menu. No page has a small label above its title.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The one-page landing site (hero, sessions, features, plan, weekly Plan, periodization, session purpose, race predictions, volume, records, races, iPhone and web, CTA). |
-| `it.html` | The Italian homepage (`/it`): the same sections in Italian, with Italian screenshots. Its `<style>` block and campaign script are copies of `index.html`'s; change both pages together. `hreflang` links on both pages and in `sitemap.xml` pair `/` and `/it`. |
+| `it.html` | The Italian homepage (`/it`): the same sections in Italian, with Italian screenshots. Its campaign script is a copy of `index.html`'s; change them together. The styles are shared in `home.css`. `hreflang` links on both pages and in `sitemap.xml` pair `/` and `/it`. |
 | `faq.html` | FAQ (`/faq`), with `FAQPage` JSON-LD that must match the visible answers word for word. |
 | `support.html` | Support / contact page. |
 | [LEGAL_WRITING.md](LEGAL_WRITING.md) | Wording guide and examples for the Terms of Use and Privacy Policy in all four languages. |
@@ -21,6 +32,10 @@ no dependencies, no tracking) styled with the app's **StrideBuddy Design System*
 | `it/terms.html` | Italian translation of the terms of use (`/it/terms`). It says exactly what the English page says, keeps its "Last updated" date, and changes in the same commit as `terms.html`. Asset and stylesheet paths are absolute because it sits under `/it/`. |
 | `it/faq.html` | Italian FAQ (`/it/faq`). It says exactly what `faq.html` says and changes in the same commit; its `FAQPage` JSON-LD must match its visible answers word for word. Paths are absolute because it sits under `/it/`. |
 | `it/support.html` | Italian support page (`/it/support`). It says exactly what `support.html` says and changes in the same commit. Paths are absolute because it sits under `/it/`. |
+| `layout.py` | The one source of the header, the language menu and the footer of every page, in all four languages. See § Shared design. Not deployed. |
+| `site.css` | The one source of the colours and of the header, language menu and footer styles. Every page loads it first. |
+| `site.js` | Closes the language menu on an outside click or Escape. |
+| `home.css` | Styles of the four homepages. |
 | `legal.css` | Shared paper/ink layout and typography for support, legal, and campaign pages. |
 | `s/community/index.html` | Campaign landing page for community links (`/s/community`). Carries `noindex, follow`. |
 | `invite.html` | The page behind every Friends invite link, `/invite/<code>` (`FRIENDS-001`), for a visitor without the app. Shows one block in the visitor's language with the App Store link. Carries `noindex, follow`, names no inviter and never looks the code up. |

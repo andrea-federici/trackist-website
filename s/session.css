@@ -1,13 +1,12 @@
 /*
   The page behind a session link, /session/<code>, drawn by worker/page.js. IN USE: no HTML
-  file in this folder names it. Loaded after legal.css, which gives the colours, the top bar
-  and the card. The parts and their sizes follow the app's planned session page
+  file in this folder names it. Loaded after site.css, which gives the colours, the header
+  and the footer, and legal.css, which gives the card. The parts and their sizes follow the app's planned session page
   (iOS/StrideBuddy/Features/PlannedDetail/PlannedSessionDetailContentView.swift).
 */
 .session { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
 .session main { flex:1; padding:28px 0 32px; }
 .session .wrap { max-width:520px; }
-.session .topbar .wrap { justify-content:center; height:56px; }
 
 .head { display:flex; flex-direction:column; align-items:center; text-align:center; }
 .mark { width:72px; height:72px; border-radius:21px; background:rgba(255,255,255,.07); display:grid; place-items:center; margin-bottom:12px; }
@@ -42,11 +41,11 @@
 .exercise h3 { margin:0 0 10px; font-size:17px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
 .exercise table { width:100%; table-layout:fixed; border-collapse:collapse; border-radius:14px; background:#2C2927; font-variant-numeric:tabular-nums; }
 .exercise th { height:30px; padding:0; font-size:12px; font-weight:700; color:var(--ink-3); text-align:center; }
-.exercise td { height:38px; padding:0; border-top:1px solid var(--card-border); font-size:15px; font-weight:700; text-align:center; }
+.exercise td { height:38px; padding:0; border-top:1px solid var(--rim); font-size:15px; font-weight:700; text-align:center; }
 .exercise td i { width:24px; height:24px; margin:0 auto; border-radius:50%; box-shadow:inset 0 0 0 1.5px #9E76BE; display:grid; place-items:center; font-style:normal; font-size:12px; font-weight:800; }
 .session .exercise p { margin:10px 0 0; font-size:13.5px; font-weight:500; color:var(--ink-3); }
 
-.band { position:sticky; bottom:0; padding:14px 0 calc(18px + env(safe-area-inset-bottom)); background:var(--paper-2); border-top:1px solid var(--card-border); text-align:center; }
+.band { position:sticky; bottom:0; padding:14px 0 calc(18px + env(safe-area-inset-bottom)); background:var(--paper-2); border-top:1px solid var(--rim); text-align:center; }
 .save { display:grid; place-items:center; min-height:54px; padding:8px 16px; border-radius:18px; background:#DB2412; color:#FFFFFF; font-size:17px; font-weight:700; line-height:1.25; transition:background .2s ease; }
 .save:hover { background:#C9200F; text-decoration:none; }
 .save:active { filter:brightness(.9); }

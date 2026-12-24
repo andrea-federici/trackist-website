@@ -12,7 +12,7 @@ Read [the legal writing guide](LEGAL_WRITING.md) before drafting or editing eith
 
 ## Product and Architecture
 
-- Keep the website dependency-free and static: plain HTML and CSS with no build step, client framework, analytics, or tracking unless the user explicitly changes that product direction. **Three exceptions are deliberate: the campaign-attribution script described below, which is load-bearing; the first-party calculator scripts on the Track tools pages (`tools/*.js`); and the few lines that close the header's language menu on an outside click or Escape. None of them makes a request or stores anything.** The rule is about tracking, third-party requests and dependencies, not about JavaScript as such; judge a proposed script by whether it does any of those, and never delete this one as dependency-free cleanup.
+- Keep the website dependency-free and static: plain HTML and CSS with no build step, client framework, analytics, or tracking unless the user explicitly changes that product direction. **Three exceptions are deliberate: the campaign-attribution script described below, which is load-bearing; the first-party calculator scripts on the Track tools pages (`tools/*.js`); and `site.js`, the few lines that close the header's language menu on an outside click or Escape. None of them makes a request or stores anything.** The rule is about tracking, third-party requests and dependencies, not about JavaScript as such; judge a proposed script by whether it does any of those, and never delete this one as dependency-free cleanup.
 - **One page is drawn by server code: `/session/<code>`, in `worker/`** (added 2026-12-23, `README.md § Session links`). It reads a session that an athlete sent as a link, on the server, so the visitor's browser still makes no request to anyone else. It sets no cookie, runs no script in the browser and logs nothing. Keep it that way, and do not move other pages into the Worker.
 - Preserve public behavior, responsive layout, dark mode, accessibility, metadata, URLs, legal meaning, and product claims during architecture-only cleanup.
 - Keep the canonical public domain and support contact as `stridebuddy.app` and `support@stridebuddy.app`.
@@ -86,8 +86,8 @@ reasoning; the rules that matter when editing are these.
   indexed, and it is absent from `sitemap.xml` for the same reason.
 - **`/` and `/it` are language versions of one page.** Each carries `hreflang`
   links for `en`, `it` and `x-default` (pointing at `/`), and `sitemap.xml`
-  repeats them. Copy, sections, images, the campaign script and the style block
-  change on both pages together. There is no redirect by browser language.
+  repeats them. Copy, sections, images, and the campaign script
+  change on both pages together; the styles are shared in `home.css`. There is no redirect by browser language.
 - **The Italian, Spanish and French Terms and Privacy pages are translations of
   `/terms` and `/privacy`, and every language carries equal weight.** There is no
   "the English version prevails" notice (removed 2026-11-14): a consumer is bound by
@@ -123,6 +123,8 @@ Use *allenamento* or *sessione* for an individual workout in Italian copy. Apply
 
 ## Shared Design Values
 
+- **The header, language menu and footer live only in `layout.py`, and their styles and the colours only in `site.css`** (Andrea, 2026-12-24: a change on one page must reach every page). Never edit them inside a page or copy them into another stylesheet. After a change, run `python3 layout.py`, and run `python3 layout.py --check` before a push. `README.md § Shared design` has the steps, also for a new page.
+- **No small label (eyebrow) above a page title.**
 - Minimize semantic duplication with CSS custom properties and shared styles when every consumer represents the same visual concept and should change together.
 - Preserve separate values when identical numbers represent unrelated concepts that should evolve independently.
 - Keep the StrideBuddy paper, ink, red accent, card, typography, and numerical treatments aligned with the app. Do not introduce a separate web visual language.

@@ -29,6 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
+  <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/legal.css">
 
   <!--
@@ -175,19 +176,30 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap"><a href="/fr" aria-label="Accueil StrideBuddy"><img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a></div>
+<!-- layout:header -->
+  <header class="site-header">
+    <div class="site-wrap nav">
+      <a class="brand" href="/fr" aria-label="Accueil StrideBuddy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
+      </a>
+      <div class="nav-actions">
+        <details class="lang-menu">
+          <summary title="Langue"><span class="sr-only">Langue</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
+          <div class="lang-list">
+            <a href="/faq" hreflang="en" lang="en" data-campaign-carry>English</a>
+            <a href="/it/faq" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
+            <a href="/es/faq" hreflang="es" lang="es" data-campaign-carry>Español</a>
+            <a href="/fr/faq" hreflang="fr" lang="fr" data-campaign-carry aria-current="page">Français</a>
+          </div>
+        </details>
+      </div>
+    </div>
   </header>
+  <script src="/site.js" defer></script>
+<!-- /layout:header -->
   <main>
     <div class="wrap">
       
-      <nav class="locale-nav" aria-label="Langue">
-        <a href="/faq" hreflang="en" lang="en" data-campaign-carry>English</a>
-        <a href="/it/faq" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
-        <a href="/es/faq" hreflang="es" lang="es" data-campaign-carry>Español</a>
-        <a href="/fr/faq" hreflang="fr" lang="fr" data-campaign-carry aria-current="page">Français</a>
-      </nav>
-      <p class="eyebrow">FAQ</p>
       <h1>Questions sur StrideBuddy</h1>
       <p>Des réponses courtes aux questions courantes. Si ta question n’est pas ici, écris à <a href="mailto:support@stridebuddy.app?subject=StrideBuddy%20aide">support@stridebuddy.app</a>.</p>
 
@@ -270,9 +282,25 @@
         <h2>Comment obtenir de l’aide ?</h2>
         <p>Écris à <a href="mailto:support@stridebuddy.app?subject=StrideBuddy%20aide">support@stridebuddy.app</a>. Tu peux aussi envoyer un retour depuis l’app. N’envoie pas de notes d’entraînement, de jetons de compte ou de clés privées par e-mail. La page d’<a href="/fr/support">aide</a> explique comment résoudre les problèmes de compte.</p>
       </div>
-
-      <a class="back" href="/fr">← Retour à l’accueil</a>
     </div>
   </main>
+<!-- layout:footer -->
+  <footer class="site-footer">
+    <div class="site-wrap footer-grid">
+      <a class="brand" href="/fr" aria-label="Accueil StrideBuddy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
+      </a>
+      <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="/fr/tools">Outils d’athlétisme</a>
+        <a href="/fr/faq" aria-current="page">FAQ</a>
+        <a href="/fr/support">Aide</a>
+        <a href="/fr/terms">Conditions</a>
+        <a href="/fr/privacy">Confidentialité</a>
+        <a href="/fr/health-data">Politique de confidentialité des données de santé des consommateurs</a>
+      </nav>
+      <p class="copyright">© 2026 StrideBuddy. Tout ton entraînement d’athlétisme au même endroit.</p>
+    </div>
+  </footer>
+<!-- /layout:footer -->
 </body>
 </html>

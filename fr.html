@@ -124,380 +124,15 @@
     }
   </script>
 
-  <style>
-    /*
-      StrideBuddy marketing site palette.
-      Tokens mirror the app's Swift design tokens (iOS/StrideBuddy/DesignSystem/
-      StrideBuddyColors.swift) and its raised surfaces (iOS/docs/
-      UI_DESIGN_LANGUAGE.md §2.2): a black page with warm smoke cards, cream
-      ink and the lifted red. The site is dark only, like the app since
-      2026-12-15 (UI_DESIGN_LANGUAGE.md §23).
-
-      it.html (the Italian homepage) carries a copy of this whole block.
-      Change both together.
-    */
-    :root {
-      color-scheme: dark;
-
-      /* Paper + surfaces */
-      --paper: #000000;
-      --paper-3: #0E0D0C;   /* banded sections */
-      --card: #1C1A18;
-      --card-2: #2A2724;    /* hover wash on a control */
-      --cell: #2A2724;    /* a cell inside a card */
-      --key: #2A2724;    /* chips and secondary buttons */
-      --stage: #151413;    /* the rounded panel a phone sits on */
-
-      /* Ink */
-      --ink: #F7F0E7;
-      --ink-2: #DCD1C3;
-      --ink-3: #B5A999;
-      --ink-4: #877B6D;
-      --rule: #3A3530;
-      --edge: rgba(255,247,235,.10);
-      --rim: rgba(255,247,235,.10);   /* a card's hairline */
-      --control-edge: rgba(255,247,235,.12);
-
-      /* Raised surfaces: every card and control stands on a lip, the same
-         shape offset down: 1px under cards and chips, none under buttons (the app's StrideBuddyLip). */
-      --lip:     #2C2824;
-      --lip-key: #3D3833;
-      --raise-card: 0 1px 0 var(--lip), inset 0 1px 0 rgba(255,247,235,.05);
-      --raise-key: none;
-      --raise-chip: 0 1px 0 var(--lip-key);
-
-      /* Accent. The fill stays the brand red in both appearances so white
-         button text keeps its contrast; red text lifts in dark. */
-      --accent: #F2463A;
-      --accent-fill: #DB2412;
-      --accent-hover: #C9200F;
-      --red-lip: #8C1A10;
-      --raise-red: inset 0 1px 0 rgba(255,255,255,.12);
-
-      /* Semantic workout and season colors */
-      --moss: #8CBD72;
-      --slate: #5F88B8;
-      --gold: #D1A83E;
-      --purple: #9E76BE;
-      --race: #CD5050;
-      --rest: #A8A29A;
-
-      /* Chrome */
-      --header-bg: rgba(0,0,0,.82);
-
-      /* Radius, from StrideBuddyRadius */
-      --r-card:  32px;
-      --r-panel: 24px;
-      --r-ctrl:  20px;
-      --r-stage: 40px;
-
-      /* Type */
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-
-      /* Elevation */
-      --phone-shadow: drop-shadow(0 28px 40px rgba(0,0,0,.7));
-
-      /* Motion: a quick press, and a release with a small overshoot, never a bounce */
-      --press: .08s ease-out;
-      --release: .32s cubic-bezier(.34,1.32,.64,1);
-
-      --gutter: 32px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: var(--sans); color: var(--ink); }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-
-    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
-    .num { font-variant-numeric: tabular-nums; }
-    .cap { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .h2 { font-size: clamp(34px, 4.2vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; }
-    .lead { font-size: 18px; color: var(--ink-2); margin-top: 18px; max-width: 34em; }
-    .center { text-align: center; margin-left: auto; margin-right: auto; }
-
-    /* ---------- Buttons ---------- */
-    /* Flat, as in the app: no lip under a button; a press dims the face. */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 54px; padding: 0 28px; border-radius: 999px;
-      font-size: 17px; font-weight: 700; white-space: nowrap;
-      transition: filter var(--release), background .2s ease;
-    }
-    .btn svg { width: 20px; height: 20px; flex: none; }
-    button.btn-store .disc svg { width: 16px; height: 16px; margin-left: 2px; }
-    .btn:active { transition: filter var(--press); }
-    .btn-red { background: var(--accent-fill); color: #FFFFFF; box-shadow: var(--raise-red); }
-    .btn-red:hover { background: var(--accent-hover); }
-    .btn-red:active { filter: brightness(.9); }
-    .btn-smoke { background: var(--key); color: var(--ink); border: 1px solid var(--control-edge); box-shadow: var(--raise-key); }
-    .btn-smoke:hover { background: var(--card-2); }
-    .btn-smoke:active { filter: brightness(.9); }
-    /* The two download keys (Andrea, 2026-12-18, option D): dark cards like the
-       app's Add session card, each store's logo on a red disc. */
-    .btn-store { background: var(--card); color: var(--ink); border: 1px solid var(--rim); min-height: 64px; padding: 0 24px 0 12px; border-radius: 22px; box-shadow: var(--raise-card); gap: 12px; }
-    .btn-store:hover { background: var(--card-2); }
-    .btn-store:active { filter: brightness(.9); }
-    .final-card .btn-store { background: #2E2B28; }
-    .final-card .btn-store:hover { background: #38342F; }
-    .btn-store .disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-fill); color: #FFFFFF; flex: none; }
-    .btn-small { min-height: 44px; padding: 0 20px; font-size: 15px; }
-    .btn-small.btn-red { box-shadow: var(--raise-red); }
-    .btn-small.btn-red:active { filter: brightness(.9); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--header-bg);
-      backdrop-filter: saturate(140%) blur(14px);
-      -webkit-backdrop-filter: saturate(140%) blur(14px);
-      border-bottom: 1px solid var(--edge);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
-    .brand img { height: 28px; width: auto; }
-    .nav-actions { display: flex; align-items: center; gap: 6px; }
-    /* Language menu: a globe that opens the list of languages. */
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-    .lang-menu { position: relative; }
-    .lang-menu summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; color: var(--ink-2); cursor: pointer; }
-    .lang-menu summary::-webkit-details-marker { display: none; }
-    .lang-menu summary:hover, .lang-menu[open] summary { color: var(--ink); background: var(--card-2); }
-    .lang-menu summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: grid; gap: 2px; min-width: 176px; padding: 6px; background: var(--card); border: 1px solid var(--rim); border-radius: 18px; box-shadow: var(--raise-card); }
-    .lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
-    .lang-list a:hover { color: var(--ink); background: var(--card-2); }
-    .lang-list a[aria-current] { color: var(--ink); }
-    .lang-list a[aria-current]::after { content: "✓"; color: var(--accent); font-weight: 700; }
-
-    /* ---------- Phones ----------
-       Every framed screenshot is the 2015x4120 composite with the area outside
-       the phone transparent, so the shadow follows the device outline. */
-    .phone { width: 290px; aspect-ratio: 2015 / 4120; filter: var(--phone-shadow); }
-    .phone img { width: 100%; height: 100%; }
-
-    /* The bare Today screen inside the shared frame (README § App screenshots). */
-    .phone-layered { position: relative; }
-    .phone-layered .screen {
-      position: absolute; left: 5.333%; top: 2.5%; width: 89.33%; height: 95%;
-      object-fit: cover; border-radius: 12% / 5.5%;
-    }
-    .phone-layered .bezel { position: absolute; inset: 0; }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 56px 0 96px; }
-    .hero h1 { font-size: clamp(44px, 6.4vw, 76px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; max-width: 11em; }
-    .hero .lede { font-size: 20px; color: var(--ink-2); margin-top: 24px; max-width: 34em; }
-    .hero .btn-row { justify-content: center; }
-    .hero-note { font-size: 14px; color: var(--ink-3); margin-top: 16px; }
-    /* Washington's My Health My Data Act asks for this link on the homepage (RCW 19.373.020). Kept quiet. */
-    .legal-link { margin-top: 28px; font-size: 13px; }
-    .legal-link a { color: var(--ink-4); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-    .legal-link a:hover { color: var(--ink-2); }
-
-    /*
-      The five-phone cascade. Positions are offsets from the centre so the
-      overlaps stay fixed while the page width changes. The box is as tall as
-      the front phone, so no phone is ever cut at the bottom.
-    */
-    .cascade { position: relative; height: 655px; max-width: 1176px; margin: 64px auto 0; }
-    .cascade .phone { position: absolute; }
-    .cascade .p-front { width: 320px; top: 0; left: 50%; margin-left: -160px; }
-    .cascade .p-mid   { width: 270px; top: 64px; }
-    .cascade .p-back  { width: 230px; top: 128px; }
-    .cascade .left.p-mid   { left: calc(50% - 395px); }
-    .cascade .right.p-mid  { right: calc(50% - 395px); }
-    .cascade .left.p-back  { left: calc(50% - 585px); }
-    .cascade .right.p-back { right: calc(50% - 585px); }
-
-    /* ---------- Sections ---------- */
-    section { position: relative; }
-    .sec { padding: 112px 0; }
-    .band { background: var(--paper-3); --stage: var(--card); }
-    .band { --stage: #1C1A18; }
-
-    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .tile-link { display: block; color: inherit; text-decoration: none; transition: filter .15s ease; }
-    .tile-link:hover { filter: brightness(1.12); }
-    .tile-link:active { filter: brightness(.9); }
-    .tile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .g4 .tile h3 { font-size: 19px; line-height: 1.3; }
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-
-    /* Raised cards: white on a warm lip, as in the app. */
-    .dcard, .tile, .pt { background: var(--card); border: 1px solid var(--rim); box-shadow: var(--raise-card); }
-
-    /* Diary-style session cards, as in the app's Diary: the category's
-       illustrated icon on its tinted square, then the entry. */
-    /* A column like the app's diary, so each card keeps its own height. */
-    .diary { display: grid; gap: 14px; width: 100%; max-width: 520px; justify-self: center; }
-    .dcard { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; border-radius: 26px; padding: 18px 20px 20px; }
-    .dcard .icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
-    .dcard .icon img { width: 38px; height: 38px; }
-    .dcard .kind { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
-    .dcard h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 4px; }
-    .dcard p.detail { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
-    /* The app's filled session marks (iOS FilledMarks): a white glyph on a square in the mark colour, dark values. */
-    .i-lactic { background: #F2463A; } .i-aerobic { background: #7ABC7F; }
-    .i-strength { background: #9E76BE; } .i-race { background: #4A4540; }
-
-    /* Feature cards with a cropped phone. */
-    /* Each card spans two rows of the shared grid (subgrid), so the headings
-       and the phones line up across the row however the headings wrap. */
-    .shots { grid-auto-rows: auto minmax(380px, auto); }
-    .shotcard { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; background: var(--paper-3); border: 1px solid var(--edge); border-radius: var(--r-card); padding: 30px 28px 0; overflow: hidden; }
-    .shotcard h3, .tile h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
-    /* align-items: flex-start keeps each phone at its own aspect ratio. The
-       default stretch squeezed it to the crop's height. */
-    .crop { display: flex; justify-content: center; align-items: flex-start; height: 380px; align-self: end; overflow: hidden; margin-top: 26px; }
-    /* No drop shadow here: the crop clips it into a hard-edged box. */
-    .crop .phone { width: 270px; flex: none; filter: none; }
-    .tile { border-radius: var(--r-card); padding: 30px; }
-    /* Like .shots: the drawings under the headings start on one line. */
-    .tile h3 { font-size: 22px; }
-
-    /* Season strip: the app's Coach season blocks (CoachSeasonOverviewCard). */
-    /* This week, as in the app: its block ringed in red, standing off it. */
-
-    /* Copy beside a phone. */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
-    .split.rev { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
-    .split.rev .stage { order: -1; }
-    .stage { background: var(--stage); border-radius: var(--r-stage); padding: 48px 24px; display: flex; justify-content: center; align-items: center; }
-    .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
-    .pt { border-radius: 24px; padding: 16px 18px 17px; }
-    .pt p { font-size: 16px; font-weight: 600; line-height: 1.4; }
-    /* An odd last point takes the whole row. */
-    .pt:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .note { font-size: 15px; color: var(--ink-3); margin-top: 22px; max-width: 36em; }
-
-    /* Large season card for the periodization section. */
-    /* The small Plan card's strip: tall blocks and the season's dates fill it. */
-
-
-    /* Final call to action, drawn as Home's Add session card: a dark raised card
-       since 2026-12-15 (UI_DESIGN_LANGUAGE.md §23), with red only on its key. */
-    .final { padding: 112px 0; }
-    .final-card { background: var(--card); border: 1px solid var(--rim); border-radius: var(--r-stage); padding: 80px 32px; text-align: center; box-shadow: var(--raise-card); }
-    .final-card img { width: 80px; height: 80px; border-radius: 18px; margin: 0 auto; box-shadow: 0 0 0 1px var(--rim); }
-    .final-card h2 { color: var(--ink); margin: 28px auto 0; max-width: 12em; }
-    .final-card p { font-size: 18px; color: var(--ink-2); margin: 18px auto 0; max-width: 34em; }
-    .final-card .btn-row { justify-content: center; }
-
-    /* The Android sheet: a native popover, so it opens and closes with no
-       script (Escape and a tap outside close it). It links to the Play closed
-       test until RELEASES.json records an Android release. */
-    .sheet[popover] { margin: auto; width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 28px 28px 24px; border-radius: var(--r-card); background: #211E1D; color: var(--ink); border: 1px solid var(--edge); }
-    .sheet::backdrop { background: rgba(0,0,0,.6); }
-    .sheet h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .sheet .intro { font-size: 16px; color: var(--ink-2); margin-top: 10px; }
-    .sheet ol { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
-    .sheet li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 20px; background: #2E2B28; border: 1px solid var(--edge); }
-    .sheet li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-fill); color: #FFFFFF; font-weight: 700; font-size: 15px; }
-    .sheet li p { font-size: 15px; font-weight: 600; line-height: 1.4; }
-    .sheet li .btn { margin-top: 12px; }
-    .sheet .note { font-size: 14px; color: var(--ink-3); margin-top: 16px; }
-    .sheet .close { margin-top: 20px; width: 100%; cursor: pointer; font-family: inherit; }
-    button.btn { border: 0; cursor: pointer; font-family: inherit; }
-    button.btn-store { border: 1px solid var(--rim); }
-
-    /* Footer. */
-    .site-footer { border-top: 1px solid var(--edge); padding: 40px 0 56px; }
-    .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .footer-grid .brand img { height: 22px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
-    .footer-links a:hover { color: var(--ink); }
-    .copyright { width: 100%; font-size: 13px; color: var(--ink-3); }
-
-    /* ---------- Workout cards, as the app draws them (iOS WorkoutCard) ---------- */
-    .wcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
-    .wcard { background: var(--card); border: 1px solid var(--rim); box-shadow: var(--raise-card); border-radius: 22px; padding: 16px 16px 18px; display: flex; flex-direction: column; }
-    .whead { display: flex; gap: 14px; align-items: flex-start; }
-    .wmark { flex: none; width: 48px; height: 48px; border-radius: 15.6px; display: grid; place-items: center; }
-    .wmark img { width: 33px; height: 33px; }
-    .wname { min-height: 48px; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
-    .wname h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-    .wwords { font-size: 15px; font-weight: 600; color: var(--ink-2); line-height: 1.3; font-variant-numeric: tabular-nums; }
-    .wbody { margin-top: 18px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .wb-bars { align-items: center; }
-    .wbars { display: block; max-width: 100%; height: auto; overflow: visible; }
-    .wbars .wt { font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
-    .wbars .ww { font-size: 13px; font-weight: 600; fill: var(--ink-3); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
-    .wstrip { display: flex; gap: 4px; }
-    .wstrip i { flex: 1; height: 10px; border-radius: 3px; background: #7ABC7F; }
-    .wvals { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
-    .wvals div { display: flex; flex-direction: column; gap: 3px; }
-    .wvals div:nth-child(2) { align-items: center; }
-    .wvals div:last-child { align-items: flex-end; }
-    .wvals dd, .wvals dt { margin: 0; }
-    .wvals dd { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
-    .wvals dt { font-size: 13px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
-    .wb-fig { margin-top: 10px; flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
-    .wfig { width: 46px; height: 96px; }
-    .wfig { display: block; }
-    .wb-race { margin-top: 12px; text-align: center; }
-    .wresult { font-size: 38px; font-weight: 800; letter-spacing: -0.024em; line-height: 1.1; }
-    .wpb { margin-top: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #E6C352; }
-    .wpb img { width: 22px; height: 22px; }
-    .wvenue { margin-top: 6px; display: flex; justify-content: center; align-items: flex-start; gap: 5px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
-    .wvenue svg { flex: none; margin-top: 2.5px; }
-    .keep { display: inline-block; }
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1240px) {
-      .cascade .p-back { display: none; }
-    }
-    @media (max-width: 980px) {
-      .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .g3, .g2, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
-      .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .split { gap: 40px; }
-      .split.rev .stage { order: 0; }
-    }
-    @media (max-width: 760px) {
-      :root { --gutter: 16px; }
-      .sec { padding: 72px 0; }
-      .hero { padding: 40px 0 72px; }
-      .cascade .p-mid { display: none; }
-      .cascade { height: 573px; margin-top: 48px; }
-      .cascade .p-front { width: 280px; margin-left: -140px; }
-      .stage { padding: 36px 16px; }
-      .final-card { padding: 56px 20px; }
-    }
-    @media (max-width: 560px) {
-      .wcards { grid-template-columns: minmax(0, 1fr); }
-      .keep { display: inline; }
-      .btn-row .btn { width: 100%; }
-      .points { grid-template-columns: minmax(0, 1fr); }
-      .phone { width: 260px; }
-      .g4 { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; transition: none !important; }
-      .btn:active { transform: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
 
   <!-- ============ HEADER ============ -->
+<!-- layout:header -->
   <header class="site-header">
-    <div class="wrap nav">
+    <div class="site-wrap nav">
       <a class="brand" href="#top" aria-label="Accueil StrideBuddy">
         <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
       </a>
@@ -514,6 +149,8 @@
       </div>
     </div>
   </header>
+  <script src="/site.js" defer></script>
+<!-- /layout:header -->
 
   <main id="top">
 
@@ -635,7 +272,6 @@
       </div>
     </section>
 
-
     <!-- ============ FINAL CTA ============ -->
     <section id="download" class="final">
       <div class="wrap">
@@ -666,8 +302,9 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
+<!-- layout:footer -->
   <footer class="site-footer">
-    <div class="wrap footer-grid">
+    <div class="site-wrap footer-grid">
       <a class="brand" href="#top" aria-label="Accueil StrideBuddy">
         <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
       </a>
@@ -682,6 +319,7 @@
       <p class="copyright">© 2026 StrideBuddy. Tout ton entraînement d’athlétisme au même endroit.</p>
     </div>
   </footer>
+<!-- /layout:footer -->
 
   <script>
     /*
@@ -728,17 +366,5 @@
     })();
   </script>
 
-  <script>
-    /* Language menu: close it on a click outside it or on Escape. No request, no storage. */
-    (function () {
-      document.addEventListener("click", function (e) {
-        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { d.open = false; d.querySelector("summary").focus(); });
-      });
-    })();
-  </script>
 </body>
 </html>

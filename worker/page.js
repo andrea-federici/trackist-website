@@ -1,4 +1,5 @@
 // The HTML behind a session link. It has no script, no cookie and no third-party request.
+import { LAYOUT } from "./layout.js";
 import { exercises, repPath, runDistance, sessionName } from "./session.js";
 import { STRINGS } from "./strings.js";
 
@@ -23,7 +24,6 @@ const initials = (name) => {
 };
 
 function layout({ language, title, description, body, band, isSession }) {
-  const words = STRINGS[language];
   return `<!doctype html>
 <html lang="${language}">
 <head>
@@ -42,13 +42,12 @@ function layout({ language, title, description, body, band, isSession }) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
+  <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/legal.css">
   <link rel="stylesheet" href="/s/session.css">
 </head>
 <body class="session${isSession ? "" : " session-message"}">
-  <header class="topbar">
-    <div class="wrap"><a href="${words.homePath}" aria-label="${e(words.home)}"><img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a></div>
-  </header>
+${LAYOUT[language].header}
   <main>
     <div class="wrap">
 ${body}
@@ -59,6 +58,7 @@ ${body}
       <a class="save" href="${e(APP_STORE)}">${e(band.button)}</a>
 ${band.text ? `      <p>${e(band.text)}</p>\n` : ""}    </div>
   </div>
+${LAYOUT[language].footer}
 </body>
 </html>
 `;

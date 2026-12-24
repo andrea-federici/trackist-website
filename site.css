@@ -1,0 +1,86 @@
+/*
+  What every page of the site shares: the palette, the header with its language menu, and the
+  footer. Every page loads this file first, then its own: home.css, tools/tools.css or legal.css.
+  Their markup is written by layout.py. Change them here and there, never on one page.
+
+  The site is dark only, like the app since 2026-12-15. The colours mirror the app's Swift design tokens
+  (iOS/StrideBuddy/DesignSystem/StrideBuddyColors.swift).
+*/
+:root {
+  color-scheme: dark;
+  --paper: #000000;
+  --paper-2: #151413;
+  --paper-3: #0E0D0C;
+  --card: #1C1A18;
+  --card-2: #2A2724;
+  --cell: #2A2724;
+  --key: #2A2724;
+  --ink: #F7F0E7;
+  --ink-2: #DCD1C3;
+  --ink-3: #B5A999;
+  --ink-4: #877B6D;
+  --rule: #3A3530;
+  --edge: rgba(255,247,235,.10);
+  --rim: rgba(255,247,235,.10);
+  --control-edge: rgba(255,247,235,.12);
+  --lip: #2C2824;
+  --lip-key: #3D3833;
+  --raise-card: 0 1px 0 var(--lip), inset 0 1px 0 rgba(255,247,235,.05);
+  --raise-key: none;
+  --raise-chip: 0 1px 0 var(--lip-key);
+  --accent: #F2463A;
+  --accent-fill: #DB2412;
+  --accent-hover: #C9200F;
+  --red-lip: #8C1A10;
+  --raise-red: inset 0 1px 0 rgba(255,255,255,.12);
+  --header-bg: rgba(0,0,0,.82);
+  --moss: #8CBD72;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --press: .08s ease-out;
+  --release: .32s cubic-bezier(.34,1.32,.64,1);
+  --accent-soft: #40231D;
+  --gutter: 32px;
+}
+@media (max-width: 760px) { :root { --gutter: 16px; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Header ---------- */
+.site-header, .site-footer { font-family: var(--sans); line-height: 1.55; }
+.site-header a, .site-footer a { color: inherit; text-decoration: none; }
+.site-header a:focus-visible, .site-footer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--edge);
+}
+.site-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+.brand img { display: block; height: 28px; width: auto; }
+.nav-actions { display: flex; align-items: center; gap: 6px; }
+
+/* Language menu: a globe that opens the list of languages. site.js closes it. */
+.lang-menu { position: relative; }
+.lang-menu summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; color: var(--ink-2); cursor: pointer; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--ink); background: var(--card-2); }
+.lang-menu summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: grid; gap: 2px; min-width: 176px; padding: 6px; background: var(--card); border: 1px solid var(--rim); border-radius: 18px; box-shadow: var(--raise-card); }
+.site-header .lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.site-header .lang-list a:hover { color: var(--ink); background: var(--card-2); }
+.site-header .lang-list a[aria-current] { color: var(--ink); }
+.lang-list a[aria-current]::after { content: "✓"; color: var(--accent); font-weight: 700; }
+/* The tool pages' Download button, the one part of the header that is not on every page. */
+.site-header .nav-download { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent-fill); color: #FFFFFF; box-shadow: var(--raise-red); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.site-header .nav-download:hover { background: var(--accent-hover); }
+.site-header .nav-download:active { filter: brightness(.9); }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--edge); padding: 40px 0 56px; }
+.footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.footer-grid .brand img { height: 22px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.site-footer .footer-links a:hover, .site-footer .footer-links a[aria-current] { color: var(--ink); }
+.site-footer .copyright { width: 100%; margin: 0; font-size: 13px; color: var(--ink-3); }

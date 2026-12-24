@@ -29,23 +29,31 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="/assets/stridebuddy_icon_track.png">
+  <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
-  <header class="topbar has-menu">
-    <div class="wrap">
-      <a href="/es" aria-label="Inicio de StrideBuddy"><img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy"></a>
-      <details class="lang-menu">
-        <summary title="Idioma"><span class="sr-only">Idioma</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
-        <div class="lang-list">
-          <a href="/terms" hreflang="en" lang="en" data-campaign-carry>English</a>
-          <a href="/it/terms" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
-          <a href="/es/terms" hreflang="es" lang="es" data-campaign-carry aria-current="page">Español</a>
-          <a href="/fr/terms" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
-        </div>
-      </details>
+<!-- layout:header -->
+  <header class="site-header">
+    <div class="site-wrap nav">
+      <a class="brand" href="/es" aria-label="Inicio de StrideBuddy">
+        <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276">
+      </a>
+      <div class="nav-actions">
+        <details class="lang-menu">
+          <summary title="Idioma"><span class="sr-only">Idioma</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg></summary>
+          <div class="lang-list">
+            <a href="/terms" hreflang="en" lang="en" data-campaign-carry>English</a>
+            <a href="/it/terms" hreflang="it" lang="it" data-campaign-carry>Italiano</a>
+            <a href="/es/terms" hreflang="es" lang="es" data-campaign-carry aria-current="page">Español</a>
+            <a href="/fr/terms" hreflang="fr" lang="fr" data-campaign-carry>Français</a>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
+  <script src="/site.js" defer></script>
+<!-- /layout:header -->
   <main>
     <div class="wrap">
       
@@ -126,8 +134,9 @@
       <p>Si tienes cualquier pregunta sobre estas condiciones, escribe a <a href="mailto:support@stridebuddy.app?subject=StrideBuddy%20terms">support@stridebuddy.app</a>.</p>
     </div>
   </main>
+<!-- layout:footer -->
   <footer class="site-footer">
-    <div class="wrap footer-grid">
+    <div class="site-wrap footer-grid">
       <a class="brand" href="/es" aria-label="Inicio de StrideBuddy">
         <img src="/assets/stridebuddy_lockup_dark.png" alt="StrideBuddy" width="1296" height="276" loading="lazy">
       </a>
@@ -135,25 +144,14 @@
         <a href="/es/tools">Herramientas de atletismo</a>
         <a href="/es/faq">Preguntas frecuentes</a>
         <a href="/es/support">Ayuda</a>
-        <a href="/es/terms">Condiciones</a>
+        <a href="/es/terms" aria-current="page">Condiciones</a>
         <a href="/es/privacy">Privacidad</a>
         <a href="/es/health-data">Política de privacidad de los datos de salud de los consumidores</a>
       </nav>
       <p class="copyright">© 2026 StrideBuddy. Todo tu entrenamiento de atletismo en un solo lugar.</p>
     </div>
   </footer>
+<!-- /layout:footer -->
 
-  <script>
-    /* Language menu: close it on a click outside it or on Escape. No request, no storage. */
-    (function () {
-      document.addEventListener("click", function (e) {
-        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        document.querySelectorAll("details.lang-menu[open]").forEach(function (d) { d.open = false; d.querySelector("summary").focus(); });
-      });
-    })();
-  </script>
 </body>
 </html>
