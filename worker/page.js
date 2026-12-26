@@ -3,6 +3,9 @@ import { LAYOUT } from "./layout.js";
 import { exercises, repPath, runDistance, sessionName } from "./session.js";
 import { STRINGS } from "./strings.js";
 
+// The page stands on go.stridebuddy.app, and the header's and footer's links lead to the site.
+const siteLinks = (html) => html.replaceAll('href="/', 'href="https://stridebuddy.app/');
+
 const APP_STORE = "https://apps.apple.com/app/apple-store/id6760190939?pt=128627634&ct=session&mt=8";
 const MARKS = { structured: "session-structured", continuous: "session-continuous", strength: "mark-strength" };
 // The share cards that exist, one per language.
@@ -47,7 +50,7 @@ function layout({ language, title, description, body, band, isSession }) {
   <link rel="stylesheet" href="/s/session.css">
 </head>
 <body class="session${isSession ? "" : " session-message"}">
-${LAYOUT[language].header}
+${siteLinks(LAYOUT[language].header)}
   <main>
     <div class="wrap">
 ${body}
@@ -58,7 +61,7 @@ ${body}
       <a class="save" href="${e(APP_STORE)}">${e(band.button)}</a>
 ${band.text ? `      <p>${e(band.text)}</p>\n` : ""}    </div>
   </div>
-${LAYOUT[language].footer}
+${siteLinks(LAYOUT[language].footer)}
 </body>
 </html>
 `;

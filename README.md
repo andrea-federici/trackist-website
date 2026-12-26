@@ -44,7 +44,7 @@ The only difference between pages is the red Download button on the Track tools 
 | `s/session.css` | Styles for the session page. No HTML file names it; `worker/page.js` does. |
 | `_redirects` | Serves `invite.html` for every `/invite/*` path, so the code stays in the address. |
 | `_headers` | Serves `.well-known/apple-app-site-association` as JSON. |
-| `.well-known/apple-app-site-association` | Universal links: tells iOS that `/invite/*` and `/session/*` open StrideBuddy (production and development app IDs). The app needs the Associated Domains capability for it to work. |
+| `.well-known/apple-app-site-association` | Universal links: tells iOS that `/invite/*` opens StrideBuddy (production and development app IDs). Session links have their own, written by `worker/index.js` (§ Session links). The app needs the Associated Domains capability for it to work. |
 | `s/campaign.css` | App Store call-to-action styles for the campaign pages. |
 | `tools.html` | The Track tools hub (`/tools`): a card for every tool, grouped by use. |
 | `it/strumenti.html` | The Italian hub (`/it/strumenti`). Same cards, Italian pages. |
@@ -164,14 +164,30 @@ is JavaScript.
 
 ## Session links
 
-Added 2026-12-23. An athlete sends a session from the app as `https://stridebuddy.app/session/<code>`.
+Added 2026-12-23. An athlete sends a session from the app as `https://go.stridebuddy.app/session/<code>`.
 With StrideBuddy installed the link opens the app, through the association file. Everyone else
 sees a page with the session's reps, distances and rest, or its exercises and sets.
+
+**Why its own address** (2026-12-26). iOS matches a link to an app, never to an app's version, and
+1.5.1 and older claim whatever `stridebuddy.app` names in its association file. They would open on
+Home and show nothing. They do not claim `go.stridebuddy.app`, so there they show the page. Never
+add `/session/*` back to the file on `stridebuddy.app`. The next kind of link that older versions
+cannot open needs a new address for the same reason.
+
+| Address | Opens | Reads |
+| --- | --- | --- |
+| `go.stridebuddy.app` | the App Store app | the Production Backend |
+| `go-dev.stridebuddy.app` | the development app | the Development Backend |
+
+Both are custom domains of the Worker, added in the Cloudflare dashboard (Workers, `trackist-website`,
+Settings, Domains & Routes), as `stridebuddy.app` is. Do not list them under `routes` in
+`wrangler.jsonc` alone: a deploy may then drop the domains that the list leaves out.
+`worker/index.js` holds the table and writes the association file of each.
 
 This page is the only one that is not a file. `worker/index.js` draws it:
 
 - It reads the session from the Backend (`GET /v2/friends/session-links/{code}`) on the server.
-  The visitor's browser makes no request except to stridebuddy.app, and nothing about the
+  The visitor's browser makes no request except to the page's own address, and nothing about the
   visitor reaches the Backend. The page has no script and no cookie.
 - It is never cached, so a session that its sender deletes stops showing at once. The page then
   says that the session is no longer available, with status 404. When the Backend does not
@@ -184,8 +200,8 @@ This page is the only one that is not a file. `worker/index.js` draws it:
 - `worker/exercise-names.js` is a copy of the Spanish and French names in
   `iOS/StrideBuddy/ExerciseNames.xcstrings`. Copy them again when that file changes.
 
-`run_worker_first` in `wrangler.jsonc` sends only `/session/*` to the code first. Every other
-address is a static file, as before.
+`run_worker_first` in `wrangler.jsonc` sends only `/session/*` and the association file to the code
+first. Every other address is a static file, as before.
 
 ```sh
 node --test worker/tests/*.test.mjs                                      # the tests, no install

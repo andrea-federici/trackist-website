@@ -1,7 +1,7 @@
 // Run with: node --test worker/tests/*.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleSession } from "../index.js";
+import worker, { associationFile, handleSession } from "../index.js";
 import { exercises, repPath, restHeight, runDistance, sessionName } from "../session.js";
 import { LANGUAGES, STRINGS, pickLanguage } from "../strings.js";
 
@@ -88,12 +88,13 @@ test("the language follows the visitor", () => {
   for (const language of LANGUAGES) assert.deepEqual(Object.keys(STRINGS[language]), Object.keys(en));
 });
 
-async function open(path, answer, headers = {}, method = "GET") {
+async function open(path, answer, headers = {}, method = "GET", host = "go.stridebuddy.app") {
   const calls = [];
   const original = globalThis.fetch;
   globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init }); return answer(); };
   try {
-    const response = await handleSession(new Request(`https://stridebuddy.app${path}`, { headers, method }), { BACKEND_ORIGIN: "https://backend.test" });
+    const response = await handleSession(new Request(`https://${host}${path}`, { headers, method }),
+      { BACKEND_ORIGIN: "https://backend.test", DEVELOPMENT_BACKEND_ORIGIN: "https://development.test" });
     return { response, html: await response.text(), calls };
   } finally {
     globalThis.fetch = original;
@@ -135,4 +136,22 @@ test("a link that is gone, a wrong code and a Backend that fails each say so", a
   const head = await open("/session/ABCDEFGHJKMN", () => Response.json(session), {}, "HEAD");
   assert.deepEqual([head.response.status, head.html], [200, ""]);
   assert.equal((await open("/session/ABCDEFGHJKMN", () => Response.json(session), {}, "POST")).response.status, 405);
+});
+
+test("each address reads its own Backend, and its links lead back to the site", async () => {
+  const read = async (host) => (await open("/session/ABCDEFGHJKMN", () => Response.json(session), {}, "GET", host));
+  const [live, development, site] = [await read("go.stridebuddy.app"), await read("go-dev.stridebuddy.app"), await read("stridebuddy.app")];
+  assert.deepEqual([live, development, site].map(({ calls }) => new URL(calls[0].url).host), ["backend.test", "development.test", "backend.test"]);
+  assert.match(live.html, /href="https:\/\/stridebuddy\.app\/privacy"/);
+  assert.doesNotMatch(live.html, /<a [^>]*href="\//);
+});
+
+test("each address names one app, and stridebuddy.app keeps its own file", async () => {
+  const [{ appIDs, components }] = associationFile("go.stridebuddy.app").applinks.details;
+  assert.deepEqual([appIDs, components], [["5C7CXW5CFT.com.andreafederici.trackistapp"], [{ "/": "/session/*" }]]);
+  assert.deepEqual(associationFile("go-dev.stridebuddy.app").applinks.details[0].appIDs, ["5C7CXW5CFT.com.andreafederici.trackistapp.dev"]);
+  const env = { ASSETS: { fetch: async () => new Response("the file") } };
+  const file = (host) => worker.fetch(new Request(`https://${host}/.well-known/apple-app-site-association`), env);
+  assert.equal((await file("go.stridebuddy.app")).headers.get("Content-Type"), "application/json");
+  assert.equal(await (await file("stridebuddy.app")).text(), "the file");
 });

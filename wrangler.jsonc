@@ -7,12 +7,15 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Every other address is a file and never waits for the code.
-    "run_worker_first": ["/session/*"]
+    // Every other address is a file and never waits for the code. The association file differs
+    // per host, so the code picks it.
+    "run_worker_first": ["/session/*", "/.well-known/apple-app-site-association"]
   },
   "vars": {
     // The Production Backend, the address that is already in the iOS app.
-    "BACKEND_ORIGIN": "https://running-app-backend-ts3h.onrender.com"
+    "BACKEND_ORIGIN": "https://running-app-backend-ts3h.onrender.com",
+    // The Development Backend, for go-dev.stridebuddy.app only.
+    "DEVELOPMENT_BACKEND_ORIGIN": "https://stridebuddy-development-backend.onrender.com"
   },
   // A variable set in the Cloudflare dashboard survives a deploy.
   "keep_vars": true,
