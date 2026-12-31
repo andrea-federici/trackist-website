@@ -122,12 +122,10 @@ section { position: relative; }
 .band { --stage: #1C1A18; }
 
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tile-link { display: block; color: inherit; text-decoration: none; transition: filter .15s ease; }
 .tile-link:hover { filter: brightness(1.12); }
 .tile-link:active { filter: brightness(.9); }
 .tile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.g4 .tile h3 { font-size: 19px; line-height: 1.3; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 /* Raised cards: white on a warm lip, as in the app. */
@@ -239,6 +237,39 @@ button.btn-store { border: 1px solid var(--rim); }
 .wpb img { width: 22px; height: 22px; }
 .wvenue { margin-top: 6px; display: flex; justify-content: center; align-items: flex-start; gap: 5px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
 .wvenue svg { flex: none; margin-top: 2.5px; }
+/* ---------- Workout load and Training status ----------
+   The app's cards after a save and on Home (iOS WorkoutScoresCard, TrainingStatusSection), in the
+   dark card look: no drawn outline, a thin light along the top edge. */
+.gcard, .scard {
+  background: #1E1D1C; border-radius: 32px;
+  box-shadow: inset 0 1.5px 0 rgba(255,248,240,.15), inset 0 3px 3px rgba(255,248,240,.035), inset 0 6px 12px rgba(255,248,240,.02), inset 0 -1.5px 0 rgba(255,248,240,.05);
+}
+/* Each card spans three rows of the shared grid (subgrid), so titles, pictures and notes line up. */
+.gcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.gcard { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 28px; }
+.gcard h3 { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-align: center; }
+.gcard h3 img { width: 30px; height: 30px; }
+.gbody { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 0; }
+.garc { display: block; width: 210px; max-width: 100%; height: auto; }
+.garc text { font-family: var(--sans); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.garc .gv { font-size: 38px; font-weight: 800; letter-spacing: -1.2px; fill: var(--ink); }
+.garc .ge { font-size: 12px; font-weight: 500; fill: var(--ink-3); }
+.gsub { margin-top: 10px; font-size: 17px; font-weight: 700; text-align: center; }
+.gtext { font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+.gtext b { color: var(--ink); }
+.gnote { font-size: 16px; line-height: 1.45; color: var(--ink-3); text-align: center; }
+.scard { width: 100%; max-width: 400px; padding: 26px 26px 8px; }
+.stitle { font-size: 16px; font-weight: 700; color: var(--ink-3); }
+.slevel { margin-top: 8px; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #DBA737; }
+.ssay { margin-top: 6px; font-size: 17px; color: var(--ink-2); }
+.sbar { display: flex; gap: 6px; margin: 24px 0 22px; }
+.sbar i { position: relative; flex: 1; height: 9px; border-radius: 5px; background: rgba(255,247,235,.10); }
+.sbar .on { background: #DBA737; }
+.sbar .on::after { content: ""; position: absolute; left: 30%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #DBA737; border: 5px solid #FBF8F3; }
+.srow { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 62px; border-top: 1px solid rgba(255,247,235,.09); font-size: 18px; font-weight: 600; }
+.srow b { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; text-align: right; }
+.srow .up { color: var(--moss); }
+.g3 .tile h3 { font-size: 19px; line-height: 1.3; }
 .keep { display: inline-block; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) {
@@ -246,8 +277,8 @@ button.btn-store { border: 1px solid var(--rim); }
 }
 @media (max-width: 980px) {
   .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .g3, .g2, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
-  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gcards, .g2, .split, .split.rev { grid-template-columns: minmax(0, 1fr); }
+  .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { gap: 40px; }
   .split.rev .stage { order: 0; }
 }
@@ -266,7 +297,7 @@ button.btn-store { border: 1px solid var(--rim); }
   .btn-row .btn { width: 100%; }
   .points { grid-template-columns: minmax(0, 1fr); }
   .phone { width: 260px; }
-  .g4 { grid-template-columns: minmax(0, 1fr); }
+  .g3 { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

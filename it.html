@@ -84,6 +84,9 @@
       "Primati personali e record in allenamento",
       "Allenamenti pianificati e calendario gare",
       "Previsioni di gara con un intervallo e un livello di affidabilità",
+      "Carico stimato di ogni allenamento, da 0 a 100",
+      "La qualità più allenata in ogni allenamento",
+      "Stato di allenamento, recupero e forma nella specialità principale",
       "Volume di corsa settimanale dagli allenamenti registrati",
       "Piani settimanali basati sulla periodizzazione moderna",
       "Account sincronizzato tra dispositivi, con accesso offline"
@@ -190,11 +193,51 @@
           </article>
         </div>
 
-        <div class="g4" style="margin-top:16px">
+        <div class="g3" style="margin-top:16px">
+          <a class="tile tile-link" href="#workout-load"><h3>Il carico di ogni allenamento, stimato con l’IA.</h3></a>
+          <a class="tile tile-link" href="#training-status"><h3>La tua forma e il tuo recupero, sempre aggiornati.</h3></a>
           <a class="tile tile-link" href="#coach"><h3>Una settimana di allenamento pensata per la tua stagione.</h3></a>
           <a class="tile tile-link" href="#predictions"><h3>Tempi di gara stimati dai tuoi allenamenti.</h3></a>
           <a class="tile tile-link" href="#qualities"><h3>I tuoi punti di forza e di debolezza, stimati.</h3></a>
           <a class="tile tile-link" href="#records"><h3>I tuoi primati in gara e in allenamento, insieme.</h3></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKOUT LOAD ============ -->
+    <section id="workout-load" class="sec band">
+      <div class="wrap">
+        <h2 class="h2">Scopri quanto è stato impegnativo ogni allenamento.</h2>
+        <p class="lead">Quando salvi un allenamento, StrideBuddy usa l’IA per stimare quanto è stato impegnativo e quale qualità hai allenato di più. Tiene conto della tua specialità, dei tuoi primati personali, delle ripetute e dello sforzo che hai percepito.</p>
+        <div class="gcards" aria-label="Esempi di cosa mostra StrideBuddy dopo un allenamento di 3 × 300m">
+          <article class="gcard"><h3>Carico dell’allenamento</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 108.68 45.58" stroke="#FBF8F3"/></g><text x="60" y="70" class="gv">82</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">100</text></svg><p class="gsub">3 × 300m</p></div><p class="gnote">Un punteggio da 0 a 100 indica quanto è stato impegnativo l’allenamento.</p></article>
+          <article class="gcard"><h3>Cosa hai allenato</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 109.46 49.70" stroke="#F2463A"/></g><text x="60" y="70" class="gv">4,2</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">5</text></svg><p class="gsub">Resistenza alla velocità</p></div><p class="gnote">Un punteggio da 0 a 5 indica quanto hai allenato la qualità principale.</p></article>
+          <article class="gcard"><h3><img src="assets/icons/stridebuddy-ai.png" width="90" height="90" alt="">Analisi dell’IA</h3><div class="gbody"><p class="gtext">Sono state le tue <b>ripetute sui 300m più veloci da settimane.</b> Hai corso circa 1 secondo più veloce rispetto a due settimane fa.</p></div><p class="gnote">Con StrideBuddy Pro ricevi anche una breve analisi dell’allenamento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAINING STATUS ============ -->
+    <section id="training-status" class="sec">
+      <div class="wrap split rev">
+        <div>
+          <h2 class="h2">Tieni d’occhio la forma e il recupero.</h2>
+          <p class="lead">StrideBuddy usa il carico dei tuoi allenamenti per mostrarti come sta andando la tua preparazione.</p>
+          <div class="points" aria-label="Cosa mostra StrideBuddy sulla tua preparazione">
+            <div class="pt"><p>Lo stato di allenamento confronta quanto ti sei allenato di recente con quanto ti alleni di solito.</p></div>
+            <div class="pt"><p>Il recupero stima quando il tuo corpo avrà recuperato dagli ultimi allenamenti.</p></div>
+            <div class="pt"><p>La forma ti dice se stai migliorando nella tua specialità principale.</p></div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="scard" role="img" aria-label="Esempio di Stato di allenamento: Alto. Ti stai allenando più del solito. Recupero: venerdì. Forma 400m: In crescita.">
+            <p class="stitle">Stato di allenamento</p>
+            <p class="slevel">Alto</p>
+            <p class="ssay">Ti stai allenando più del solito.</p>
+            <div class="sbar"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+            <p class="srow"><span>Recupero</span><b>Venerdì</b></p>
+            <p class="srow"><span>Forma 400m</span><b class="up">In crescita</b></p>
+          </div>
         </div>
       </div>
     </section>

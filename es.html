@@ -99,16 +99,19 @@
   "description": "StrideBuddy es una app de entrenamiento para atletas de atletismo. Registra tus entrenamientos, recibe una semana de entrenamiento personalizada y consulta tus tiempos de carrera estimados, tus puntos fuertes y débiles y tus marcas.",
   "featureList": [
       "Registra una sesión con texto o voz y revísala antes de guardarla",
-    "Sesiones estructuradas con repeticiones, recuperaciones y parciales",
-    "Vallas y obstáculos separados de las distancias lisas",
-    "Registro de fuerza, carretera, trail y competición",
-    "Marcas personales y registros de repeticiones",
-    "Sesiones previstas y calendario de carreras",
-    "Estimaciones de carrera con intervalo y confianza",
-    "Volumen semanal de tus sesiones registradas",
-    "Planes semanales con periodización moderna",
-    "Sincronización entre dispositivos y acceso sin conexión"
-  ],
+      "Sesiones estructuradas con repeticiones, recuperaciones y parciales",
+      "Vallas y obstáculos separados de las distancias lisas",
+      "Registro de fuerza, carretera, trail y competición",
+      "Marcas personales y registros de repeticiones",
+      "Sesiones previstas y calendario de carreras",
+      "Estimaciones de carrera con intervalo y confianza",
+      "Carga estimada de cada entrenamiento, de 0 a 100",
+      "La cualidad más trabajada en cada entrenamiento",
+      "Estado de entrenamiento, recuperación y forma en tu prueba principal",
+      "Volumen semanal de tus sesiones registradas",
+      "Planes semanales con periodización moderna",
+      "Sincronización entre dispositivos y acceso sin conexión"
+    ],
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -211,11 +214,51 @@
           </article>
         </div>
 
-        <div class="g4" style="margin-top:16px">
+        <div class="g3" style="margin-top:16px">
+          <a class="tile tile-link" href="#workout-load"><h3>La carga de cada entrenamiento, estimada con IA.</h3></a>
+          <a class="tile tile-link" href="#training-status"><h3>Tu forma y tu recuperación, siempre al día.</h3></a>
           <a class="tile tile-link" href="#coach"><h3>Una semana de entrenamiento pensada para tu temporada.</h3></a>
           <a class="tile tile-link" href="#predictions"><h3>Tiempos de carrera estimados a partir de tu entrenamiento.</h3></a>
           <a class="tile tile-link" href="#qualities"><h3>Tus puntos fuertes y débiles, estimados.</h3></a>
           <a class="tile tile-link" href="#records"><h3>Tus mejores marcas en carrera y en entrenamiento, juntas.</h3></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKOUT LOAD ============ -->
+    <section id="workout-load" class="sec band">
+      <div class="wrap">
+        <h2 class="h2">Descubre lo exigente que ha sido cada entrenamiento.</h2>
+        <p class="lead">Cuando guardas un entrenamiento, StrideBuddy usa la IA para estimar lo exigente que ha sido y qué cualidad has trabajado más. Tiene en cuenta tu prueba, tus mejores marcas, tus repeticiones y el esfuerzo que has sentido.</p>
+        <div class="gcards" aria-label="Ejemplos de lo que muestra StrideBuddy después de un entrenamiento de 3 × 300m">
+          <article class="gcard"><h3>Carga del entrenamiento</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 108.68 45.58" stroke="#FBF8F3"/></g><text x="60" y="70" class="gv">82</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">100</text></svg><p class="gsub">3 × 300m</p></div><p class="gnote">Una puntuación de 0 a 100 indica lo exigente que ha sido el entrenamiento.</p></article>
+          <article class="gcard"><h3>Lo que has trabajado</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 109.46 49.70" stroke="#F2463A"/></g><text x="60" y="70" class="gv">4,2</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">5</text></svg><p class="gsub">Resistencia a la velocidad</p></div><p class="gnote">Una puntuación de 0 a 5 indica cuánto has trabajado la cualidad principal.</p></article>
+          <article class="gcard"><h3><img src="assets/icons/stridebuddy-ai.png" width="90" height="90" alt="">Análisis de IA</h3><div class="gbody"><p class="gtext">Han sido tus <b>repeticiones de 300m más rápidas en semanas.</b> Has corrido alrededor de 1 segundo más rápido que hace dos semanas.</p></div><p class="gnote">Con StrideBuddy Pro también recibes un breve análisis del entrenamiento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAINING STATUS ============ -->
+    <section id="training-status" class="sec">
+      <div class="wrap split rev">
+        <div>
+          <h2 class="h2">Consulta tu forma y tu recuperación.</h2>
+          <p class="lead">StrideBuddy usa la carga de tus entrenamientos para mostrarte cómo va tu preparación.</p>
+          <div class="points" aria-label="Lo que muestra StrideBuddy sobre tu preparación">
+            <div class="pt"><p>El estado de entrenamiento compara lo que has entrenado últimamente con lo que entrenas de forma habitual.</p></div>
+            <div class="pt"><p>La recuperación estima cuándo se habrá recuperado tu cuerpo de los últimos entrenamientos.</p></div>
+            <div class="pt"><p>La forma te dice si estás mejorando en tu prueba principal.</p></div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="scard" role="img" aria-label="Ejemplo de Estado de entrenamiento: Alto. Estás entrenando más de lo habitual. Recuperación: viernes. Forma 400m: Mejorando.">
+            <p class="stitle">Estado de entrenamiento</p>
+            <p class="slevel">Alto</p>
+            <p class="ssay">Estás entrenando más de lo habitual.</p>
+            <div class="sbar"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+            <p class="srow"><span>Recuperación</span><b>Viernes</b></p>
+            <p class="srow"><span>Forma 400m</span><b class="up">Mejorando</b></p>
+          </div>
         </div>
       </div>
     </section>

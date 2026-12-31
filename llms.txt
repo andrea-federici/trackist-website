@@ -17,9 +17,13 @@ Main features:
 - Plan: a weekly training plan built with AI from your event, recent training, available days and races. Plan is in beta
 - Race predictions made with AI, with a range and a confidence level. The first ones can appear after 5 logged sessions
 - Weekly running volume for the last 12 weeks
+- Workout load: AI estimates how demanding each saved workout was, from 0 to 100, and which quality it trained the most, from 0 to 5
+- Training status, recovery and fitness: how recent training compares with usual training, when the body will have recovered, and if fitness for the main event is improving
+- AI analysis: a short text about a workout after it is saved, with StrideBuddy Pro
+- Friends: follow friends, cheer for their workouts and comment. A workout can also be sent as a link that opens without the app
 - A free account (Sign in with Apple or Google) that syncs your sessions across devices. Saved sessions work offline
 
-Price: StrideBuddy is in preview, and every feature is free during the preview. An account is required. Most features will stay free. A paid subscription for some AI features is planned for January 2027. AI features need an internet connection.
+Price: free to use. An account is required. Workout logging, records, the race calendar, friends, workout load, training status, recovery and fitness are free. Weekly plans, race predictions, qualities and the AI analysis are part of StrideBuddy Pro, an optional subscription that starts with a 14-day free trial for first-time subscribers. AI features need an internet connection.
 
 Platforms: an iPhone app for iOS 18 or later. An Android app is in testing.
 

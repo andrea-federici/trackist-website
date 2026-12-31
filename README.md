@@ -20,7 +20,7 @@ The only difference between pages is the red Download button on the Track tools 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The one-page landing site (hero, sessions, features, plan, weekly Plan, periodization, session purpose, race predictions, volume, records, races, iPhone and web, CTA). |
+| `index.html` | The one-page landing site (hero, sessions, features, workout load, training status, weekly plans, race predictions, qualities, records, CTA). |
 | `it.html` | The Italian homepage (`/it`): the same sections in Italian, with Italian screenshots. Its campaign script is a copy of `index.html`'s; change them together. The styles are shared in `home.css`. `hreflang` links on both pages and in `sitemap.xml` pair `/` and `/it`. |
 | `faq.html` | FAQ (`/faq`), with `FAQPage` JSON-LD that must match the visible answers word for word. |
 | `support.html` | Support / contact page. |
@@ -65,7 +65,7 @@ The only difference between pages is the red Download button on the Track tools 
 | `assets/og-image.png` | 1200×630 share card: `og:image` and `twitter:image` on every English page. See § Share image. |
 | `assets/og-image-it.png` | The Italian share card, on `/it`, `/it/faq`, `/it/support`, `/it/terms`, `/it/privacy` and `/it/strumenti`. |
 | `assets/screenshots/` | App screenshots used by the landing page. |
-| `assets/icons/` | The app's filled session marks (`mark-*.png`, from `iOS/StrideBuddy/Assets.xcassets/FilledMarks/`, white glyphs drawn on the mark colour in CSS) and the dark records illustration (`records.png`, from `IllustratedIcons/`), downsized and compressed. Used on the homepage's workout cards, which redraw the app's `WorkoutCard` in HTML and SVG. |
+| `assets/icons/` | The app's filled session marks (`mark-*.png`, from `iOS/StrideBuddy/Assets.xcassets/FilledMarks/`, white glyphs drawn on the mark colour in CSS) and the dark records illustration (`records.png`, from `IllustratedIcons/`), downsized and compressed. Used on the homepage's workout cards, which redraw the app's `WorkoutCard` in HTML and SVG. `stridebuddy-ai.png` is the AI analysis icon. The workout load and training status cards are drawn in HTML and SVG too (`.gcard`, `.scard` in `home.css`); their numbers are examples. |
 | `assets/screenshots/it/` | Italian screenshots for `it.html`. See § App screenshots. |
 
 **Everything in this folder is published unless `.assetsignore` excludes it.**

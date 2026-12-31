@@ -105,6 +105,9 @@
       "Personal bests and rep records",
       "Planned sessions and a race calendar",
       "Race predictions with a range and a confidence level",
+      "Estimated load of each workout, from 0 to 100",
+      "The quality that each workout trained the most",
+      "Training status, recovery and fitness for your main event",
       "Weekly running volume from your logged sessions",
       "Weekly plans built around modern periodization",
       "Account sync across devices with offline access"
@@ -211,11 +214,51 @@
           </article>
         </div>
 
-        <div class="g4" style="margin-top:16px">
+        <div class="g3" style="margin-top:16px">
+          <a class="tile tile-link" href="#workout-load"><h3>The load of every workout, estimated with AI.</h3></a>
+          <a class="tile tile-link" href="#training-status"><h3>Your fitness and your recovery, always up to date.</h3></a>
           <a class="tile tile-link" href="#coach"><h3>A training week built for your season.</h3></a>
           <a class="tile tile-link" href="#predictions"><h3>Race times predicted from your training.</h3></a>
           <a class="tile tile-link" href="#qualities"><h3>Your strengths and weaknesses, measured.</h3></a>
           <a class="tile tile-link" href="#records"><h3>Your race bests and training bests together.</h3></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKOUT LOAD ============ -->
+    <section id="workout-load" class="sec band">
+      <div class="wrap">
+        <h2 class="h2">Know how hard each workout was.</h2>
+        <p class="lead">After you save a workout, StrideBuddy uses AI to estimate how demanding it was and what it trained the most. It looks at your event, your personal bests, your reps and the effort you felt.</p>
+        <div class="gcards" aria-label="Examples of what StrideBuddy shows after a 3 × 300m workout">
+          <article class="gcard"><h3>Workout load</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 108.68 45.58" stroke="#FBF8F3"/></g><text x="60" y="70" class="gv">82</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">100</text></svg><p class="gsub">3 × 300m</p></div><p class="gnote">A score from 0 to 100 shows how demanding your workout was.</p></article>
+          <article class="gcard"><h3>What you trained</h3><div class="gbody"><svg class="garc" viewBox="0 0 120 112" width="240" height="224" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M16.70 82.00A50 50 0 1 1 103.30 82.00" stroke="rgba(255,247,235,.10)"/><path d="M16.70 82.00A50 50 0 1 1 109.46 49.70" stroke="#F2463A"/></g><text x="60" y="70" class="gv">4.2</text><text x="17" y="107" class="ge">0</text><text x="103" y="107" class="ge">5</text></svg><p class="gsub">Speed endurance</p></div><p class="gnote">A score from 0 to 5 shows how much your workout trained its main quality.</p></article>
+          <article class="gcard"><h3><img src="assets/icons/stridebuddy-ai.png" width="90" height="90" alt="">AI analysis</h3><div class="gbody"><p class="gtext">These were your <b>fastest 300m reps in weeks.</b> You ran them about 1 second faster than two weeks ago.</p></div><p class="gnote">With StrideBuddy Pro, you also get a short analysis of your workout.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAINING STATUS ============ -->
+    <section id="training-status" class="sec">
+      <div class="wrap split rev">
+        <div>
+          <h2 class="h2">See your fitness and your recovery.</h2>
+          <p class="lead">StrideBuddy uses the load of your workouts to show how your training is going.</p>
+          <div class="points" aria-label="What StrideBuddy shows about your training">
+            <div class="pt"><p>Training status compares your recent training with your usual training.</p></div>
+            <div class="pt"><p>Recovery estimates when your body will have recovered from your recent workouts.</p></div>
+            <div class="pt"><p>Fitness shows if you are getting fitter for your main event.</p></div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="scard" role="img" aria-label="Example of Training status: High. You are training more than usual. Recovery: Friday. 400m fitness: Improving.">
+            <p class="stitle">Training status</p>
+            <p class="slevel">High</p>
+            <p class="ssay">You are training more than usual.</p>
+            <div class="sbar"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+            <p class="srow"><span>Recovery</span><b>Friday</b></p>
+            <p class="srow"><span>400m fitness</span><b class="up">Improving</b></p>
+          </div>
         </div>
       </div>
     </section>
