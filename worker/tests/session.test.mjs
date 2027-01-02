@@ -42,6 +42,17 @@ test("hurdle, steeple and hill reps are never written as flat reps", () => {
     [["5H", "0.84m (185m)"], ["2000m (5B+1W)", ""], ["80m", "hill"]]);
 });
 
+test("a flying rep carries its word, and a hill or an obstacle wins over it", () => {
+  const flying = run(30, { start_type: "flying" });
+  assert.equal(name(block(4, flying), block(2, run(60))), "4x30m flying + 2x60m");
+  assert.equal(name(block(3, flying, run(30))), "3x(30m flying + 30m)");
+  assert.equal(name(block(1, flying), block(1, flying)), "2x30m flying");
+  assert.equal(name(block(1, { ...flying, terrain: "hill" })), "30m (all hills)");
+  assert.equal(name(block(1, { ...flying, hurdle_count: 5 })), "5H");
+  assert.deepEqual(repPath(structured(block(1, flying)).payload, en).map((row) => [row.label, row.detail]), [["30m", "flying"]]);
+  assert.deepEqual(LANGUAGES.map((language) => STRINGS[language].flying), ["flying", "lanciati", "lanzados", "lancés"]);
+});
+
 test("the rest stands between the reps, and a block's own rest follows its last rep", () => {
   const set = { ...block(2, run(300, { recovery: "90", recovery_format: "minutesSeconds" }),
     run(200, { recovery: "45", recovery_format: "seconds" })), block_recovery: "480", block_recovery_format: "minutesSeconds" };

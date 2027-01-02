@@ -27,6 +27,9 @@ const count = (value) => {
 const text = (value) => (typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "");
 const repeats = (block) => Math.max(1, Math.round(number(block.repeat_count) ?? 1));
 const isHill = (rep) => rep.terrain === "hill";
+// A distance timed from a running start. A hill or an obstacle wins over the mark, as in the app.
+const isFlying = (rep) => rep.start_type === "flying" && rep.rep_type === "distance" && !isHill(rep)
+  && !count(rep.hurdle_count) && !count(rep.barrier_count) && !count(rep.water_jump_count);
 const joinsNext = (rep) => rep.recovery_type === "no_stop";
 const two = (value) => String(value).padStart(2, "0");
 
@@ -46,7 +49,7 @@ function parseTime(value) {
 
 // ---- The name -------------------------------------------------------------------------
 
-function repLabel(rep) {
+function repLabel(rep, words) {
   const hurdles = count(rep.hurdle_count);
   if (hurdles) return `${hurdles}H`;
   const barriers = count(rep.barrier_count);
@@ -54,7 +57,7 @@ function repLabel(rep) {
   if (barriers || water) return [barriers && `${barriers}B`, water && `${water}W`].filter(Boolean).join("/");
   if (rep.rep_type === "distance" || rep.distance_m != null) {
     const distance = number(rep.distance_m);
-    return distance > 0 ? `${distance}m` : null;
+    return distance > 0 ? `${distance}m${isFlying(rep) ? ` ${words.flying}` : ""}` : null;
   }
   const seconds = parseTime(rep.duration);
   if (!(seconds > 0)) return null;
@@ -82,7 +85,7 @@ function blockTerm(block, words) {
   const hills = reps.filter(isHill).length;
   const mixed = hills > 0 && hills < reps.length;
   const terms = reps
-    .map((rep) => ({ label: repLabel(rep), hill: isHill(rep), joins: joinsNext(rep) }))
+    .map((rep) => ({ label: repLabel(rep, words), hill: isHill(rep), joins: joinsNext(rep) }))
     .filter((term) => term.label)
     .map((term) => ({ label: mixed && term.hill ? `${term.label} ${words.hill}` : term.label, joins: term.joins }));
   if (!terms.length) return null;
@@ -174,6 +177,7 @@ function repRow(rep, words) {
     label = storedTime(rep.duration, rep.duration_format || "minutesSeconds") || "–";
   }
   if (isHill(rep)) detail.push(words.hill);
+  if (isFlying(rep)) detail.push(words.flying);
   return { label, detail: detail.join(" ") };
 }
 
